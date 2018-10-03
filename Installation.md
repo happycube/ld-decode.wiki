@@ -15,5 +15,9 @@ Open a terminal and enter the following commands:
 
 `cd ~/github/ld-decode`
 
+To use the encode-ntsc and encode-pal scripts you will also need the following:
+
+`sudo apt install buffer ffmpeg`
+
 `make`
 
