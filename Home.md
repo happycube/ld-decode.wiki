@@ -9,3 +9,9 @@ The decoding process (like a real LaserDisc player) is a multi-stage process.  T
 The resulting TBC output is then run through a comb-filter which recovers the original color as raw RGB.  The raw RGB can then be processed into PNG frames or video files such as mp4 or avi for viewing.
 
 Please see the 'basic usage' guide for instructions on how to use ld-decode (available from the side-bar on the right).
+
+An overview of how a LaserDisc player functions (which can help you to understand the component parts of ld-decode) is available from [this link](https://www.domesday86.com/?page_id=1379).
+
+# Current status
+
+ld-decode is currently under heavy development and is not yet at 'general release' status.  NTSC decoding is mostly complete and PAL decoding is available but lacking a high-quality comb-filter for the final stages.
