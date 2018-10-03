@@ -46,3 +46,5 @@ To convert NTSC video into a series of PNG frames use the following example comm
 The example is similar for PAL:
 
 `convert -size 974x576 -depth 16 rgb:outputpal.rgb ~/decodeout/frame$i.png`
+
+There are two bash script commands included in the repository called encode-ntsc and encode-pal.  These scripts provide an example of how to convert NTSC and PAL video and sound into a viewable AVI file using the ffmpeg command.
