@@ -15,3 +15,5 @@ An overview of how a LaserDisc player functions (which can help you to understan
 # Current status
 
 ld-decode is currently under heavy development and is not yet at 'general release' status.  NTSC decoding is mostly complete and PAL decoding is available but lacking a high-quality comb-filter for the final stages.
+
+For reference purposes, the old ld-decode documentation is available [from this link](https://docs.google.com/document/d/1n5VArQenHNHE6e7Azq5iAt0L0Cr752LGJs7Vu7OYoRg/edit)
