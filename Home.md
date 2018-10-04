@@ -1,5 +1,3 @@
-# ld-decode
-
 ![ld-decode logo](https://raw.githubusercontent.com/happycube/ld-decode/master/wiki/ld-decode%20logo%20512px.png)
 
 Welcome to the ld-decode Wiki.
