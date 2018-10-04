@@ -1,5 +1,7 @@
 # ld-decode
 
+![ld-decode logo](https://raw.githubusercontent.com/happycube/ld-decode/master/wiki/ld-decode%20logo%20512px.png)
+
 Welcome to the ld-decode Wiki.
 
 ld-decode is an open-source effort to provide a "software defined LaserDisc player".  The project aims to take raw RF captures of LaserDiscs (produced by the [Domesday Duplicator](https://www.domesday86.com/?page_id=978) hardware and software) and decode the RF back into usable component parts such as video, analogue audio and, eventually, digital data and audio too.
