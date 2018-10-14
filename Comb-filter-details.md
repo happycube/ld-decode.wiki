@@ -49,4 +49,4 @@ The available command line switches for the NTSC comb-filter are as follows:
 
 # PAL
 
-TBA
+Go to https://github.com/simoninns/ld-colourfilter for the PAL colour filter.
