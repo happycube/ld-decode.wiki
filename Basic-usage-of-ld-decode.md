@@ -2,7 +2,7 @@
 
 The following command example shows how to process a LaserDisc RF.  This command demodulates the sample, frames it and then runs it through the digital TBC.  The output file is suitable for use with a comb-filter:
 
-`python3 lddecode.py input.lds output 0 25`
+`python3 lddecode.py input.lds output -s 0 -l 25`
 
 The syntax is input-file, output-file, start-offset (in frames) and frames-to-decode.  So the example above starts at the beginning of the input file and processes 25 frames.  Note that lddecode.py automatically adds the .tbc extension to the output video file.
 
@@ -10,9 +10,9 @@ In addition to the video file, the lddecode.py command will also output a .pcm f
 
 You can view the output from the lddecode.py using the 'display' command:
 
-NTSC: `display -size 844x505 -depth 16 gray:output.tbc`
+NTSC: `display -size 910x525 -depth 16 gray:output.tbc`
 
-PAL: `display -size 1052x610 -depth 16 gray:pal2.tbc`
+PAL: `display -size 1135x625 -depth 16 gray:pal2.tbc`
 
 # Comb filter
 ## NTSC
