@@ -4,6 +4,10 @@ The following command example shows how to process a LaserDisc RF.  This command
 
 `python3 lddecode.py input.lds output -s 0 -l 25`
 
+`python3 lddecode.py input.lds output --start 0 --length 25`
+
+`python3 lddecode.py input.lds output --pal -start 0 --length 25`
+
 The syntax is input-file, output-file, start-offset (in frames) and frames-to-decode.  So the example above starts at the beginning of the input file and processes 25 frames.  Note that lddecode.py automatically adds the .tbc extension to the output video file.
 
 In addition to the video file, the lddecode.py command will also output a .pcm file containing the analog audio information (if present).  The .pcm audio output file is a raw PCM in 16-bit, 48KHz, 2 channel, little-endian format sound file.
