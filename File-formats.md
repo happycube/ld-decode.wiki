@@ -15,3 +15,14 @@ The 16-bit greyscale values used by the output format are scaled representations
 # comb-ntsc
 
 The NTSC comb filter accepts .tbc files from the lddecode.py application and produces a raw RGB bit-stream with 16 bits per color value in the order RGB16-16-16 giving 48-bits per pixel.  The file extension is .rgb (and can be used by applications such as ffmpeg by specifying the raw RGB format with a depth of 16.
+
+# Example file sizes
+
+The following file sizes show the typical disc usage consumed by an end-to-end capture and decode of a LaserDisc.  Individual decodes will vary from disc-to-disc:
+
+* NPE - PAL CAV disc with 54348 frames
+* NPE - LDS (RF Capture 40MSPS 10-bit packed) = 109.4GB
+* NPE - TBC (Indexed16) = 77.1GB
+* NPE - PCM (48K little Endian 16-bit signed) = 417.4MB
+* NPE - RGB (RGB 16-16-16) = 175.6GB
+* NPE - AVI (36min 13sec mp4) = 4.1GB
