@@ -38,8 +38,8 @@ Note: Capture parameters are user-supplied and could possibly be incorrect.
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | discTitle | String | The disc title |
-| isDiscCav | Integer | 0 = unknown, 1 = source is CAV, 2 = source is CLV |
-| isDiscPal | Integer | 0 = unknown, 1 = source is PAL, 2 = source is NTSC |
+| discType | Integer | 0 = unknown, 1 = source is CAV, 2 = source is CLV |
+| discFormat | Integer | 0 = unknown, 1 = source is PAL, 2 = source is NTSC |
 | discSide | Integer | The disc side |
 | notes | String | User-supplied notes |
 | lddbReference | String | LDDB reference number |
