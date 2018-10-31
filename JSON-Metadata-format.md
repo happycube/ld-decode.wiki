@@ -67,8 +67,8 @@ Note: Capture parameters are user-supplied and could possibly be incorrect.
 | samplesPerUs | Real number | The number of pixel samples per uS of time |
 | frameWidth | Integer | The width of each frame in pixels |
 | frameHeight | Integer | The height of each frame in scan-lines |
-| sampleRate | Integer | The sample rate in Hz |
-| fsc | Integer | The Fsc in Hz |
+| sampleRate | Integer | The sample rate in Hz (17734476 for ld-decode) |
+| fsc | Integer | The Fsc in Hz (4433619 for PAL, 3579545 for NTSC) |
 
 ## pcmAudioParameters
 
