@@ -49,66 +49,76 @@
 
 ## frame
 
-| **Name** | **Type** |
-| --- | --- |
-| sequentialFrameNumber | Integer |
-| vsyncConfidencePercentage | Integer |
-| snr | Real number |
-| line16Vbi | Integer |
-| line17Vbi | Integer |
-| line18Vbi | Integer |
-| decodedVbi | Object decodedVbi |
-| dropOuts | Array dropOut |
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| sequentialFrameNumber | Integer | The unique sequential frame number for the frame |
+| vsyncConfidencePercentage | Integer | 0 = poor, 100 = perfect - The confidence of the sync point determination |
+| snr | Real number | The Signal to Noise Ratio average for the frame |
+| line16Vbi | Integer | The line16 raw VBI data |
+| line17Vbi | Integer | The line17 raw VBI data |
+| line18Vbi | Integer | The line18 raw VBI data |
+| decodedVbi | Object decodedVbi | The decoded VBI information |
+| dropOuts | Array dropOut | The detected RF drop-outs in the frame |
 
 ## decodedVbi
 
-| **Name** | **Type** |
-| --- | --- |
-| discType | Enum discTypes (integer) |
-| isLeadIn | Boolean |
-| isLeadOut | Boolean |
-| userCode | String |
-| pictureNumber | Integer |
-| pictureStopCode | Boolean |
-| chapterNumber | Integer |
-| clvProgrammeTimeCode | Object clvProgrammeTimeCode |
-| programmeStatusCode | Object programmeStatusCode |
-| clvPictureNumber | Object clvPictureNumber |
+Note: See IEC 60857-1986 and IEC 60856-1986 for details.
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| discType | Enum discTypes (integer) | The disc type (CAV or CLV) |
+| isLeadIn | Boolean | true = frame is lead-in |
+| isLeadOut | Boolean | true = frame is lead-out |
+| userCode | String | The reported user-code for the frame |
+| pictureNumber | Integer | The picture number |
+| pictureStopCode | Boolean | true = frame has stop-code set |
+| chapterNumber | Integer | The chapter number |
+| clvProgrammeTimeCode | Object clvProgrammeTimeCode | The CLV programme time code |
+| programmeStatusCode | Object programmeStatusCode | The programme status code |
+| clvPictureNumber | Object clvPictureNumber | The CLV picture number |
 
 ## programmeTimeCode
 
-| **Name** | **Type** |
-| --- | --- |
-| hours | Number (integer) |
-| minutes | Number (integer) |
+Note: See IEC 60857-1986 and IEC 60856-1986 for details.
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| hours | Number (integer) | Current hours value |
+| minutes | Number (integer) | Current seconds value |
 
 ## clvProgrammeTimeCode
 
-| **Name** | **Type** |
-| --- | --- |
-| hours | Number (integer) |
-| minutes | Number (integer) |
+Note: See IEC 60857-1986 and IEC 60856-1986 for details.
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| hours | Number (integer) | Current hours value |
+| minutes | Number (integer) | Current seconds value |
 
 ## programmeStatusCode
 
-| **Name** | **Type** |
-| --- | --- |
-| isCxOn | Boolean |
-| isTwelveInchDisk | Boolean |
-| isFirstSide | Boolean |
-| isTeletextPresent | Boolean |
-| isProgrammeDump | Boolean |
-| isFmFmMultiplex | Boolean |
-| isVideoDigital | Boolean |
-| soundMode | Enum – soundModes (integer) |
-| isParityCorrect | Boolean |
+Note: See IEC 60857-1986 and IEC 60856-1986 for details.
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| isCxOn | Boolean | true - CX is on |
+| isTwelveInchDisk | Boolean | true = disc is 12", false = disc is 8" |
+| isFirstSide | Boolean | true = side 1, false = side 2 |
+| isTeletextPresent | Boolean | true = teletext data is present in the frame |
+| isProgrammeDump | Boolean | See IEC specification |
+| isFmFmMultiplex | Boolean | See IEC specification |
+| isVideoDigital | Boolean | See IEC specification |
+| soundMode | Enum – soundModes (integer) | Current sound mode |
+| isParityCorrect | Boolean | true = parity confirmed as correct, false = parity not confirmed |
 
 ## clvPictureNumber
 
-| **Name** | **Type** |
-| --- | --- |
-| seconds | Number (integer) |
-| pictureNumber | Number (integer) |
+Note: See IEC 60857-1986 and IEC 60856-1986 for details.
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| seconds | Number (integer) | Current seconds value |
+| pictureNumber | Number (integer) | Current frame number (1-25 for PAL, 1-30 for NTSC) |
 
 ## dropOut
 
