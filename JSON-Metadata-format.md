@@ -200,3 +200,71 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 | stereo\_dump | 9 |
 | bilingual\_dump | 10 |
 | futureUse | 11 |
+
+# Examples
+
+## ld-decode output
+
+The following JSON example shows the minimum expected output from ld-decode when processing three frames of PAL RF Capture:
+
+```json
+{
+    "captureParameters": {
+        "discFormat": 1,
+        "discSide": 1,
+        "discTitle": "This is the CAV disc title",
+        "discType": 1,
+        "lddbReference": "Unknown",
+        "notes": "These are some user-generated notes"
+    },
+    "frames": [
+        {
+            "line16Vbi": -1,
+            "line17Vbi": -1,
+            "line18Vbi": -1,
+            "sequentialFrameNumber": 1,
+            "snr": -1,
+            "vsyncConfidencePercentage": -1
+        },
+        {
+            "line16Vbi": -1,
+            "line17Vbi": -1,
+            "line18Vbi": -1,
+            "sequentialFrameNumber": 2,
+            "snr": -1,
+            "vsyncConfidencePercentage": -1
+        },
+        {
+            "line16Vbi": -1,
+            "line17Vbi": -1,
+            "line18Vbi": -1,
+            "sequentialFrameNumber": 3,
+            "snr": -1,
+            "vsyncConfidencePercentage": -1        
+        }
+    ],
+    "pcmAudioParameters": {
+        "bits": 16,
+        "isLittleEndian": true,
+        "isSigned": true,
+        "sampleRate": 48000
+    },
+    "videoParameters": {
+        "activeVideoEnd": 1033,
+        "black16bIre": 16128,
+        "blackLevelEnd": 93,
+        "blackLevelStart": 64,
+        "colourBurstEnd": 55,
+        "colourBurstStart": 15,
+        "frameHeight": 625,
+        "frameWidth": 1135,
+        "fsc": 4433619,
+        "isFrameOrderEvenOdd": true,
+        "isSourcePal": true,
+        "numberOfSequentialFrames": 100,
+        "sampleRate": 17734476,
+        "samplesPerUs": 17.734375,
+        "white16bIre": 54016
+    }
+}
+```
