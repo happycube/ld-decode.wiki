@@ -20,32 +20,32 @@
 
 ## videoParameters
 
-| **Name** | **Type** |
-| --- | --- |
-| numberOfSequentialFrames | Integer |
-| isSourcePal | Boolean |
-| isFrameOrderEvenOdd | Boolean |
-| colourBurstStart | Integer |
-| colourBurstEnd | Integer |
-| blackLevelStart | Integer |
-| blackLevelEnd | Integer |
-| activeVideoEnd | Integer |
-| white16bIre | Integer |
-| black16bIre | Integer |
-| samplesPerUs | Real number |
-| frameWidth | Integer |
-| frameHeight | Integer |
-| sampleRate | Integer |
-| fsc | Integer |
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| numberOfSequentialFrames | Integer | The total number of frames decoded |
+| isSourcePal | Boolean | true = source is PAL, false = source is NTSC |
+| isFrameOrderEvenOdd | Boolean | true = Even-Odd frame order, false Odd-Even |
+| colourBurstStart | Integer | Position (in pixels) of the colour-burst start |
+| colourBurstEnd | Integer | Position (in pixels) of the colour-burst end |
+| blackLevelStart | Integer | Position (in pixels) of the black-level start |
+| blackLevelEnd | Integer | Position (in pixels) of the black-level end |
+| activeVideoEnd | Integer | Position (in pixels) of the end of the active video line |
+| white16bIre | Integer | The white level IRE in a 16-bit scale |
+| black16bIre | Integer | The black level IRE in a 16-bit scale |
+| samplesPerUs | Real number | The number of pixel samples per uS of time |
+| frameWidth | Integer | The width of each frame in pixels |
+| frameHeight | Integer | The height of each frame in scan-lines |
+| sampleRate | Integer | The sample rate in Hz |
+| fsc | Integer | The Fsc in Hz |
 
 ## pcmAudioParameters
 
-| **Name** | **Type** |
-| --- | --- |
-| sampleRate | Integer |
-| isLittleEndian | Boolean |
-| isSigned | Boolean |
-| bits | Integer |
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| sampleRate | Integer | The sample rate in Hz |
+| isLittleEndian | Boolean | true = sample is little endian, false = sample is big endian |
+| isSigned | Boolean | true = sample data is signed, false = sample data is unsigned |
+| bits | Integer | The number of bits used per sample (i.e. 16) |
 
 ## frame
 
