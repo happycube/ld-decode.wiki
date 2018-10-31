@@ -8,11 +8,17 @@
 | Array | Vector | Vector of another type |
 | Boolean | Qbool | Boolean value of true or false |
 
-# File conventions
+# Conventions
+
+##  File names
 
 When producing a JSON metadata file the application/utility will use its normal file extension with '.json' added.  For example, ld-decode producing a .tbc file will also produce a .tbc.json file containing the metadata.
 
 All metadata should be considered as optional.  Each tool will add metadata as appropriate but should be able to handle the case when metadata is not available.
+
+## Invalid fields
+
+A field with a null or -1 value (for integers) should be considered as invalid.
 
 # Objects
 
