@@ -146,6 +146,7 @@ number (32-bit integer)
 soundModes
 number (32-bit integer)
 
+Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 
 | **Name** | **Value** |
 | --- | --- |
