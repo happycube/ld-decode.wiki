@@ -96,6 +96,8 @@ Note: Capture parameters are user-supplied and could possibly be incorrect.
 | decodedVbi | Object decodedVbi | The decoded VBI information |
 | dropOuts | Array dropOut | The detected RF drop-outs in the frame |
 
+Note: If line16Vbi, line17Vbi or line18Vbi is set to -1 the decodedVbi object should be considered invalid.
+
 ## decodedVbi
 
 Note: See IEC 60857-1986 and IEC 60856-1986 for details.
