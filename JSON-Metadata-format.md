@@ -26,9 +26,23 @@ A field with a null or -1 value (for integers) should be considered as invalid.
 
 | **Name** | **Type** |
 | --- | --- |
+| captureParameters | Object captureParameters |
 | videoParameters | Object videoParameters |
 | pcmAudioParameters | Object pcmAudioParameters |
 | frames | Array frame |
+
+## captureParameters
+
+Note: Capture parameters are user-supplied and could possibly be incorrect.
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| discTitle | String | The disc title |
+| isDiscCav | Integer | 0 = unknown, 1 = source is CAV, 2 = source is CLV |
+| isDiscPal | Integer | 0 = unknown, 1 = source is PAL, 2 = source is NTSC |
+| discSide | Integer | The disc side |
+| notes | String | User-supplied notes |
+| lddbReference | String | LDDB reference number |
 
 ## videoParameters
 
