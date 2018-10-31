@@ -18,8 +18,8 @@ NTSC: `display -size 910x525 -depth 16 gray:output.tbc`
 
 PAL: `display -size 1135x625 -depth 16 gray:pal2.tbc`
 
-# Other lddecode options
-## Seeking
+## Other lddecode options
+### Seeking
 The -S option attempts to seek to an exact frame #.  (-s is currently still used in conjunction for the starting raw location, and can be helpful when seeking in a full disk.)
 
 # Comb filter
