@@ -261,7 +261,7 @@ The following JSON example shows the minimum expected output from ld-decode when
         "fsc": 4433619,
         "isFrameOrderEvenOdd": true,
         "isSourcePal": true,
-        "numberOfSequentialFrames": 100,
+        "numberOfSequentialFrames": 3,
         "sampleRate": 17734476,
         "samplesPerUs": 17.734375,
         "white16bIre": 54016
