@@ -1,4 +1,6 @@
-# Supported JSON data types
+# Conventions
+
+## Supported JSON data types
 
 | **Name** | **Qt Equivalent** | **Description** |
 | --- | --- | --- |
@@ -7,8 +9,6 @@
 | JSON object | Object | Object |
 | Array | Vector | Vector of another type |
 | Boolean | Qbool | Boolean value of true or false |
-
-# Conventions
 
 ##  File names
 
