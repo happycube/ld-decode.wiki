@@ -122,11 +122,11 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 
 ## dropOut
 
-| **Name** | **Type** |
-| --- | --- |
-| startx | Integer |
-| endx | Integer |
-| scanLine | Integer |
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| startx | Integer | The start pixel of the detected drop-out |
+| endx | Integer | The end pixel of the detected drop-out |
+| scanLine | Integer | The scan-line on which the drop-out occurs |
 
 # Enums
 
@@ -145,6 +145,7 @@ number (32-bit integer)
 
 soundModes
 number (32-bit integer)
+
 
 | **Name** | **Value** |
 | --- | --- |
