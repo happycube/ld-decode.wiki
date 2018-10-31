@@ -26,6 +26,10 @@ All metadata should be considered as optional.  Each tool will add metadata as a
 
 A field with a null or -1 value (for integers) should be considered as invalid.
 
+## Object numbering
+
+Frame numbers (including unique sequential frame numbers) start from 1 (this is to ensure sequential frame numbering and VBI frame numbering match as appropriate).  Scan-lines start from 1 (i.e. a PAL decode contains scan-lines 1 to 625 and NTSC 1 to 525).  In both cases a value of 0 should be considered as invalid.
+
 # Objects
 
 ## metaData
