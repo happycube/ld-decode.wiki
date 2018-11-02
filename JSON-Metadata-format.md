@@ -270,3 +270,64 @@ The following JSON example shows the minimum expected output from ld-decode when
     }
 }
 ```
+
+## Frame data
+
+The following example shows a full set of frame data including decoded VBI and drop-out information:
+
+```json
+"frames": [
+        {
+            "decodedVbi": {
+                "chapterNumber": -1,
+                "clvPictureNumber": {
+                    "pictureNumber": -1,
+                    "seconds": -1
+                },
+                "clvProgrammeTimeCode": {
+                    "hours": -1,
+                    "minutes": -1
+                },
+                "discType": 2,
+                "isLeadIn": false,
+                "isLeadOut": false,
+                "pictureNumber": 3000,
+                "pictureStopCode": false,
+                "programmeStatusCode": {
+                    "isCxOn": false,
+                    "isFirstSide": true,
+                    "isFmFmMultiplex": false,
+                    "isParityCorrect": false,
+                    "isProgrammeDump": false,
+                    "isTeletextPresent": false,
+                    "isTwelveInchDisk": true,
+                    "isVideoDigital": true,
+                    "soundMode": 0
+                },
+                "userCode": ""
+            },
+            "dropOuts": [
+                {
+                    "endx": 246,
+                    "scanLine": 88,
+                    "startx": 168
+                },
+                {
+                    "endx": 984,
+                    "scanLine": 395,
+                    "startx": 913
+                },
+                {
+                    "endx": 567,
+                    "scanLine": 605,
+                    "startx": 531
+                }
+            ],
+            "line16Vbi": 9150502,
+            "line17Vbi": 15740928,
+            "line18Vbi": 15740928,
+            "sequentialFrameNumber": 1,
+            "snr": -1,
+            "vsyncConfidencePercentage": -1
+        }
+```
