@@ -243,7 +243,7 @@ The following JSON example shows the minimum expected output from ld-decode when
             "line18Vbi": -1,
             "sequentialFrameNumber": 3,
             "snr": -1,
-            "vsyncConfidencePercentage": -1        
+            "vsyncConfidencePercentage": -1
         }
     ],
     "pcmAudioParameters": {
@@ -253,7 +253,8 @@ The following JSON example shows the minimum expected output from ld-decode when
         "sampleRate": 48000
     },
     "videoParameters": {
-        "activeVideoEnd": 1033,
+        "activeVideoEnd": 1025,
+        "activeVideoStart": 102,
         "black16bIre": 16128,
         "blackLevelEnd": 93,
         "blackLevelStart": 64,
@@ -264,7 +265,7 @@ The following JSON example shows the minimum expected output from ld-decode when
         "fsc": 4433619,
         "isFrameOrderEvenOdd": true,
         "isSourcePal": true,
-        "numberOfSequentialFrames": 3,
+        "numberOfSequentialFrames": 100,
         "sampleRate": 17734476,
         "samplesPerUs": 17.734375,
         "white16bIre": 54016
