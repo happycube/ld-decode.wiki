@@ -65,6 +65,7 @@ Note: Capture parameters are user-supplied and could possibly be incorrect.
 | colourBurstEnd | Integer | Position (in pixels) of the colour-burst end |
 | blackLevelStart | Integer | Position (in pixels) of the black-level start |
 | blackLevelEnd | Integer | Position (in pixels) of the black-level end |
+| activeVideoStart | Integer | Position (in pixels) of the start of the active video line |
 | activeVideoEnd | Integer | Position (in pixels) of the end of the active video line |
 | white16bIre | Integer | The white level IRE in a 16-bit scale |
 | black16bIre | Integer | The black level IRE in a 16-bit scale |
