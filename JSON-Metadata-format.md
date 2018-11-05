@@ -93,9 +93,12 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | sequentialFrameNumber | Integer | The unique sequential frame number for the frame |
 | vsyncConfidencePercentage | Integer | 0 = poor, 100 = perfect - The confidence of the sync point determination |
 | snr | Real number | The Signal to Noise Ratio average for the frame |
-| line16Vbi | Integer | The line16 raw VBI data |
-| line17Vbi | Integer | The line17 raw VBI data |
-| line18Vbi | Integer | The line18 raw VBI data |
+| even0Vbi | Integer | The field line 16 raw VBI data (from the even field) |
+| even1Vbi | Integer | The field line 17 raw VBI data (from the even field) |
+| even2Vbi | Integer | The field line 18 raw VBI data (from the even field) |
+| odd0Vbi | Integer | The field line 279/329 raw VBI data (from the odd field NTSC/PAL) |
+| odd1Vbi | Integer | The field line 280/330 raw VBI data (from the odd field NTSC/PAL) |
+| odd2Vbi | Integer | The field line 281/331 raw VBI data (from the odd field NTSC/PAL) |
 | decodedVbi | Object decodedVbi | The decoded VBI information |
 | dropOuts | Array dropOut | The detected RF drop-outs in the frame |
 
@@ -222,25 +225,34 @@ The following JSON example shows the minimum expected output from ld-decode when
     },
     "frames": [
         {
-            "line16Vbi": -1,
-            "line17Vbi": -1,
-            "line18Vbi": -1,
+            "even0Vbi": -1,
+            "even1Vbi": -1,
+            "even2Vbi": -1,
+            "odd0Vbi": -1,
+            "odd1Vbi": -1,
+            "odd2Vbi": -1,
             "sequentialFrameNumber": 1,
             "snr": -1,
             "vsyncConfidencePercentage": -1
         },
         {
-            "line16Vbi": -1,
-            "line17Vbi": -1,
-            "line18Vbi": -1,
+            "even0Vbi": -1,
+            "even1Vbi": -1,
+            "even2Vbi": -1,
+            "odd0Vbi": -1,
+            "odd1Vbi": -1,
+            "odd2Vbi": -1,
             "sequentialFrameNumber": 2,
             "snr": -1,
             "vsyncConfidencePercentage": -1
         },
         {
-            "line16Vbi": -1,
-            "line17Vbi": -1,
-            "line18Vbi": -1,
+            "even0Vbi": -1,
+            "even1Vbi": -1,
+            "even2Vbi": -1,
+            "odd0Vbi": -1,
+            "odd1Vbi": -1,
+            "odd2Vbi": -1,
             "sequentialFrameNumber": 3,
             "snr": -1,
             "vsyncConfidencePercentage": -1
