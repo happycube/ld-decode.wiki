@@ -102,7 +102,7 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | decodedVbi | Object decodedVbi | The decoded VBI information |
 | dropOuts | Array dropOut | The detected RF drop-outs in the frame |
 
-Note: If line16Vbi, line17Vbi or line18Vbi is set to -1 the decodedVbi object should be considered invalid.
+Note: There are 6 VBI lines (3 in the even field and 3 in the odd field) - the exact line numbering is dependent on the input format (NTSC or PAL) so, in the metadata, they are referred to as even0Vbi, even1Vbi and even2Vbi and then the same for the odd field.  If any VBI line is not -1, the VBI should be considered valid.
 
 ## decodedVbi
 
