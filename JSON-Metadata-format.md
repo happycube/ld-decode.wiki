@@ -53,6 +53,7 @@ Note: Capture parameters are user-supplied and could possibly be incorrect.
 | discSide | Integer | The disc side |
 | notes | String | User-supplied notes |
 | lddbReference | String | LDDB reference number |
+| fileName | String | The raw source file name (optional, and usually only correct on the host) |
 
 ## videoParameters
 
@@ -90,8 +91,6 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| fileName | String | The raw source file name used for the frame |
-| fileSample | Integer | The sample # in the file where decoding of the frame begins |
 | sequentialFrameNumber | Integer | The unique sequential frame number for the frame |
 | vsyncConfidencePercentage | Integer | 0 = poor, 100 = perfect - The confidence of the sync point determination |
 | snr | Real number | The Signal to Noise Ratio average for the frame |
@@ -103,6 +102,8 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | odd2Vbi | Integer | The field line 281/331 raw VBI data (from the odd field NTSC/PAL) |
 | decodedVbi | Object decodedVbi | The decoded VBI information |
 | dropOuts | Array dropOut | The detected RF drop-outs in the frame |
+| fileSample | Integer | The sample # in the input file where decoding of the frame begins |
+
 
 Note: There are 6 VBI lines (3 in the even field and 3 in the odd field) - the exact line numbering is dependent on the input format (NTSC or PAL) so, in the metadata, they are referred to as even0Vbi, even1Vbi and even2Vbi and then the same for the odd field.  If any VBI line is not -1, the VBI should be considered valid.
 
