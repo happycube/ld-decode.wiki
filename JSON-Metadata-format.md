@@ -90,6 +90,8 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
+| fileName | String | The raw source file name used for the frame |
+| fileSample | Integer | The sample # in the file where decoding of the frame begins |
 | sequentialFrameNumber | Integer | The unique sequential frame number for the frame |
 | vsyncConfidencePercentage | Integer | 0 = poor, 100 = perfect - The confidence of the sync point determination |
 | snr | Real number | The Signal to Noise Ratio average for the frame |
