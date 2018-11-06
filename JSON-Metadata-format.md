@@ -53,7 +53,7 @@ Note: Capture parameters are user-supplied and could possibly be incorrect.
 | discSide | Integer | The disc side |
 | notes | String | User-supplied notes |
 | lddbReference | String | LDDB reference number |
-| rawFile | String | The raw source file name (optional, and usually only correct on the host) |
+| rawFileName | String | The raw source file name (optional, and usually only correct on the host) |
 
 ## videoParameters
 
