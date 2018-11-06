@@ -107,6 +107,8 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 
 Note: There are 6 VBI lines (3 in the even field and 3 in the odd field) - the exact line numbering is dependent on the input format (NTSC or PAL) so, in the metadata, they are referred to as even0Vbi, even1Vbi and even2Vbi and then the same for the odd field.  If any VBI line is not -1, the VBI should be considered valid.
 
+Note: rawSampleLocation is for debug purposes and should not be used by any applications.
+
 ## decodedVbi
 
 Note: See IEC 60857-1986 and IEC 60856-1986 for details.
