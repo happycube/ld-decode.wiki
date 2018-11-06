@@ -290,7 +290,16 @@ The following JSON example shows the minimum expected output from ld-decode when
 The following example shows a full set of frame data including decoded VBI and drop-out information:
 
 ```json
-"frames": [
+{
+    "captureParameters": {
+        "discFormat": 1,
+        "discSide": 1,
+        "discTitle": "This is the CAV disc title",
+        "discType": 1,
+        "lddbReference": "Unknown",
+        "notes": "These are some user-generated notes"
+    },
+    "frames": [
         {
             "decodedVbi": {
                 "chapterNumber": -1,
@@ -305,7 +314,7 @@ The following example shows a full set of frame data including decoded VBI and d
                 "discType": 2,
                 "isLeadIn": false,
                 "isLeadOut": false,
-                "pictureNumber": 3000,
+                "pictureNumber": 1,
                 "pictureStopCode": false,
                 "programmeStatusCode": {
                     "isCxOn": false,
@@ -322,24 +331,22 @@ The following example shows a full set of frame data including decoded VBI and d
             },
             "dropOuts": [
                 {
-                    "endx": 246,
-                    "scanLine": 88,
-                    "startx": 168
+                    "endx": 116,
+                    "scanLine": 258,
+                    "startx": 80
                 },
                 {
-                    "endx": 984,
-                    "scanLine": 395,
-                    "startx": 913
-                },
-                {
-                    "endx": 567,
-                    "scanLine": 605,
-                    "startx": 531
+                    "endx": 530,
+                    "scanLine": 376,
+                    "startx": 477
                 }
             ],
-            "line16Vbi": 9150502,
-            "line17Vbi": 15740928,
-            "line18Vbi": 15740928,
+            "even0Vbi": 9150502,
+            "even1Vbi": 15728641,
+            "even2Vbi": 15728641,
+            "odd0Vbi": 0,
+            "odd1Vbi": 9150502,
+            "odd2Vbi": 0,
             "sequentialFrameNumber": 1,
             "snr": -1,
             "vsyncConfidencePercentage": -1
