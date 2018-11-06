@@ -150,6 +150,7 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
+| isValid | Boolean | true = programme status code is valid |
 | isCxOn | Boolean | true - CX is on |
 | isTwelveInchDisk | Boolean | true = disc is 12", false = disc is 8" |
 | isFirstSide | Boolean | true = side 1, false = side 2 |
@@ -159,6 +160,8 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 | isVideoDigital | Boolean | See IEC specification |
 | soundMode | Enum – soundModes (integer) | Current sound mode |
 | isParityCorrect | Boolean | true = parity confirmed as correct, false = parity not confirmed |
+
+Note: The contents of this object are only valid if 'isValid' is set to true.
 
 ## clvPictureNumber
 
