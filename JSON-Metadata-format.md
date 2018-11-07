@@ -107,6 +107,7 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 | chapterNumber | Integer | The chapter number |
 | clvProgrammeTimeCode | Object clvProgrammeTimeCode | The CLV programme time code |
 | programmeStatusCode | Object programmeStatusCode | The programme status code |
+| programmeStatusCodeAm2 | Object programmeStatusCodeAm2 | The programme status code (according to IEC amendment 2) |
 | clvPictureNumber | Object clvPictureNumber | The CLV picture number |
 
 ## programmeTimeCode
@@ -141,6 +142,23 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 | isProgrammeDump | Boolean | See IEC specification |
 | isFmFmMultiplex | Boolean | See IEC specification |
 | isVideoDigital | Boolean | See IEC specification |
+| soundMode | Enum – soundModes (integer) | Current sound mode |
+| isParityCorrect | Boolean | true = parity confirmed as correct, false = parity not confirmed |
+
+Note: The contents of this object are only valid if 'isValid' is set to true.
+
+## programmeStatusCodeAm2
+
+Note: See IEC 60857-1986 Amendment 2 and IEC 60856-1986 Amendment 2 for details.
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| isValid | Boolean | true = programme status code is valid |
+| isCxOn | Boolean | true - CX is on |
+| isTwelveInchDisk | Boolean | true = disc is 12", false = disc is 8" |
+| isFirstSide | Boolean | true = side 1, false = side 2 |
+| isTeletextPresent | Boolean | true = teletext data is present on the disc |
+| isCopyAllowed | Boolean | See IEC specification |
 | soundMode | Enum – soundModes (integer) | Current sound mode |
 | isParityCorrect | Boolean | true = parity confirmed as correct, false = parity not confirmed |
 
