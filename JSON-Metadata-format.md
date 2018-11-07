@@ -99,8 +99,8 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | vbi17 | Integer | The field line 17 raw VBI data |
 | vbi18 | Integer | The field line 18 raw VBI data |
 | decodedVbi | Object decodedVbi | The decoded VBI information |
-| dropOuts | Array dropOut | The detected RF drop-outs in the frame |
-| rawSampleLocation | Integer | The sample # in the input file where decoding of the frame begins |
+| dropOuts | Array dropOut | The detected RF drop-outs in the field |
+| rawSampleLocation | Integer | The sample # in the input file where decoding of the field begins |
 
 
 Note: There are 3 VBI lines in each field. If any VBI line is not -1, the VBI should be considered valid.
@@ -114,11 +114,11 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | discType | Enum discTypes (integer) | The disc type (CAV or CLV) |
-| isLeadIn | Boolean | true = frame is lead-in |
-| isLeadOut | Boolean | true = frame is lead-out |
-| userCode | String | The reported user-code for the frame |
+| isLeadIn | Boolean | true = field is lead-in |
+| isLeadOut | Boolean | true = field is lead-out |
+| userCode | String | The reported user-code for the field |
 | pictureNumber | Integer | The picture number |
-| pictureStopCode | Boolean | true = frame has stop-code set |
+| pictureStopCode | Boolean | true = field has stop-code set |
 | chapterNumber | Integer | The chapter number |
 | clvProgrammeTimeCode | Object clvProgrammeTimeCode | The CLV programme time code |
 | programmeStatusCode | Object programmeStatusCode | The programme status code |
@@ -152,7 +152,7 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 | isCxOn | Boolean | true - CX is on |
 | isTwelveInchDisk | Boolean | true = disc is 12", false = disc is 8" |
 | isFirstSide | Boolean | true = side 1, false = side 2 |
-| isTeletextPresent | Boolean | true = teletext data is present in the frame |
+| isTeletextPresent | Boolean | true = teletext data is present on the disc |
 | isProgrammeDump | Boolean | See IEC specification |
 | isFmFmMultiplex | Boolean | See IEC specification |
 | isVideoDigital | Boolean | See IEC specification |
