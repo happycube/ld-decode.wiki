@@ -28,7 +28,7 @@ A field with a null or -1 value (for integers) should be considered as invalid.
 
 ## Object numbering
 
-VBI Frame numbers and sequential field numbers start from 1.  Scan-lines start from 1 (i.e. a PAL decode contains scan-lines 1 to 625 and NTSC 1 to 525).  In both cases a value of 0 should be considered as invalid.
+VBI Frame numbers and sequential field numbers start from 1.  Scan-lines and field-lines start from 1 (i.e. a PAL decode contains scan-lines 1 to 625 and NTSC 1 to 525).  In both cases a value of 0 should be considered as invalid.
 
 # Objects
 
@@ -36,24 +36,9 @@ VBI Frame numbers and sequential field numbers start from 1.  Scan-lines start f
 
 | **Name** | **Type** |
 | --- | --- |
-| captureParameters | Object captureParameters |
 | videoParameters | Object videoParameters |
 | pcmAudioParameters | Object pcmAudioParameters |
 | fields | Array field |
-
-## captureParameters
-
-Note: Capture parameters are user-supplied and could possibly be incorrect.
-
-| **Name** | **Type** | **Description** |
-| --- | --- | --- |
-| discTitle | String | The disc title |
-| discType | Integer | 0 = unknown, 1 = source is CAV, 2 = source is CLV |
-| discFormat | Integer | 0 = unknown, 1 = source is PAL, 2 = source is NTSC |
-| discSide | Integer | The disc side |
-| notes | String | User-supplied notes |
-| lddbReference | String | LDDB reference number |
-| rawFileName | String | The raw source file name (optional, and usually only correct on the host) |
 
 ## videoParameters
 
@@ -92,7 +77,7 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | --- | --- | --- |
 | sequentialFieldNumber | Integer | The unique sequential field number for the field |
 | isFieldEven | Boolean | true = even field, false = odd field |
-| fieldHeight | Integer | The height of the field in scan-lines |
+| fieldHeight | Integer | The number of lines in the field |
 | vsyncConfidencePercentage | Integer | 0 = poor, 100 = perfect - The confidence of the sync point determination |
 | snr | Real number | The Signal to Noise Ratio average for the frame |
 | vbi16 | Integer | The field line 16 raw VBI data |
@@ -176,7 +161,7 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 | --- | --- | --- |
 | startx | Integer | The start pixel of the detected drop-out |
 | endx | Integer | The end pixel of the detected drop-out |
-| scanLine | Integer | The scan-line on which the drop-out occurs |
+| fieldLine | Integer | The field-line on which the drop-out occurs |
 
 # Enums
 
