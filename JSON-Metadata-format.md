@@ -22,13 +22,13 @@ When producing a JSON metadata file the application/utility will use its normal 
 
 All metadata should be considered as optional.  Each tool will add metadata as appropriate but should be able to handle the case when metadata is not available.
 
-## Invalid fields
+## Invalid data fields
 
 A field with a null or -1 value (for integers) should be considered as invalid.
 
 ## Object numbering
 
-Frame numbers (including unique sequential frame numbers) start from 1 (this is to ensure sequential frame numbering and VBI frame numbering match as appropriate).  Scan-lines start from 1 (i.e. a PAL decode contains scan-lines 1 to 625 and NTSC 1 to 525).  In both cases a value of 0 should be considered as invalid.
+VBI Frame numbers and sequential field numbers start from 1.  Scan-lines start from 1 (i.e. a PAL decode contains scan-lines 1 to 625 and NTSC 1 to 525).  In both cases a value of 0 should be considered as invalid.
 
 # Objects
 
@@ -39,7 +39,7 @@ Frame numbers (including unique sequential frame numbers) start from 1 (this is 
 | captureParameters | Object captureParameters |
 | videoParameters | Object videoParameters |
 | pcmAudioParameters | Object pcmAudioParameters |
-| frames | Array frame |
+| fields | Array field |
 
 ## captureParameters
 
@@ -59,9 +59,8 @@ Note: Capture parameters are user-supplied and could possibly be incorrect.
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| numberOfSequentialFrames | Integer | The total number of frames decoded |
+| numberOfSequentialFields | Integer | The total number of fields decoded |
 | isSourcePal | Boolean | true = source is PAL, false = source is NTSC |
-| isFrameOrderEvenOdd | Boolean | true = Even-Odd frame order, false Odd-Even |
 | colourBurstStart | Integer | Position (in pixels) of the colour-burst start |
 | colourBurstEnd | Integer | Position (in pixels) of the colour-burst end |
 | blackLevelStart | Integer | Position (in pixels) of the black-level start |
@@ -87,25 +86,24 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | isSigned | Boolean | true = sample data is signed, false = sample data is unsigned |
 | bits | Integer | The number of bits used per sample (i.e. 16) |
 
-## frame
+## field
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| sequentialFrameNumber | Integer | The unique sequential frame number for the frame |
+| sequentialFieldNumber | Integer | The unique sequential field number for the field |
+| isFieldEven | Boolean | true = even field, false = odd field |
+| fieldHeight | Integer | The height of the field in scan-lines |
 | vsyncConfidencePercentage | Integer | 0 = poor, 100 = perfect - The confidence of the sync point determination |
 | snr | Real number | The Signal to Noise Ratio average for the frame |
-| even0Vbi | Integer | The field line 16 raw VBI data (from the even field) |
-| even1Vbi | Integer | The field line 17 raw VBI data (from the even field) |
-| even2Vbi | Integer | The field line 18 raw VBI data (from the even field) |
-| odd0Vbi | Integer | The field line 279/329 raw VBI data (from the odd field NTSC/PAL) |
-| odd1Vbi | Integer | The field line 280/330 raw VBI data (from the odd field NTSC/PAL) |
-| odd2Vbi | Integer | The field line 281/331 raw VBI data (from the odd field NTSC/PAL) |
+| vbi16 | Integer | The field line 16 raw VBI data |
+| vbi17 | Integer | The field line 17 raw VBI data |
+| vbi18 | Integer | The field line 18 raw VBI data |
 | decodedVbi | Object decodedVbi | The decoded VBI information |
 | dropOuts | Array dropOut | The detected RF drop-outs in the frame |
 | rawSampleLocation | Integer | The sample # in the input file where decoding of the frame begins |
 
 
-Note: There are 6 VBI lines (3 in the even field and 3 in the odd field) - the exact line numbering is dependent on the input format (NTSC or PAL) so, in the metadata, they are referred to as even0Vbi, even1Vbi and even2Vbi and then the same for the odd field.  If any VBI line is not -1, the VBI should be considered valid.
+Note: There are 3 VBI lines in each field. If any VBI line is not -1, the VBI should be considered valid.
 
 Note: rawSampleLocation is for debug purposes and should not be used by any applications.
 
@@ -220,6 +218,8 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 ## ld-decode output
 
 The following JSON example shows the minimum expected output from ld-decode when processing three frames of PAL RF Capture:
+
+Note: These are out of date...
 
 ```json
 {
