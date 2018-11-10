@@ -80,7 +80,7 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | isFieldEven | Boolean | true = even field, false = odd field |
 | fieldHeight | Integer | The number of lines in the field |
 | vsyncConfidencePercentage | Integer | 0 = poor, 100 = perfect - The confidence of the sync point determination |
-| snr | Real number | The Signal to Noise Ratio average for the frame |
+| snr | Real number | The Signal to Noise Ratio average for the field |
 | vbi16 | Integer | The field line 16 raw VBI data |
 | vbi17 | Integer | The field line 17 raw VBI data |
 | vbi18 | Integer | The field line 18 raw VBI data |
