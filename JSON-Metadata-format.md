@@ -159,6 +159,7 @@ Note: See IEC 60857-1986 Amendment 2 and IEC 60856-1986 Amendment 2 for details.
 | isFirstSide | Boolean | true = side 1, false = side 2 |
 | isTeletextPresent | Boolean | true = teletext data is present on the disc |
 | isCopyAllowed | Boolean | See IEC specification |
+| isVideoSignalStandard | Boolean | true = standard, false = future use |
 | soundMode | Enum – soundModes (integer) | Current sound mode |
 | isParityCorrect | Boolean | true = parity confirmed as correct, false = parity not confirmed |
 
