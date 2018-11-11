@@ -220,53 +220,46 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 
 ## ld-decode output
 
-The following JSON example shows the minimum expected output from ld-decode when processing three frames of PAL RF Capture:
-
-Note: These are out of date...
+The following JSON example shows the minimum expected output from ld-decode when processing two frames of PAL RF Capture:
 
 ```json
 {
-    "captureParameters": {
-        "discFormat": 1,
-        "discSide": 1,
-        "discTitle": "This is the CAV disc title",
-        "discType": 1,
-        "lddbReference": "Unknown",
-        "notes": "These are some user-generated notes"
-    },
-    "frames": [
+    "fields": [
         {
-            "even0Vbi": -1,
-            "even1Vbi": -1,
-            "even2Vbi": -1,
-            "odd0Vbi": -1,
-            "odd1Vbi": -1,
-            "odd2Vbi": -1,
-            "sequentialFrameNumber": 1,
-            "snr": -1,
-            "vsyncConfidencePercentage": -1
+            "isFieldEven": false,
+            "sequentialFieldNumber": 1,
+            "snr": 45,
+            "vbi16": -1,
+            "vbi17": -1,
+            "vbi18": -1,
+            "vsyncConfidencePercentage": 75
         },
         {
-            "even0Vbi": -1,
-            "even1Vbi": -1,
-            "even2Vbi": -1,
-            "odd0Vbi": -1,
-            "odd1Vbi": -1,
-            "odd2Vbi": -1,
-            "sequentialFrameNumber": 2,
-            "snr": -1,
-            "vsyncConfidencePercentage": -1
+            "isFieldEven": true,
+            "sequentialFieldNumber": 2,
+            "snr": 45,
+            "vbi16": -1,
+            "vbi17": -1,
+            "vbi18": -1,
+            "vsyncConfidencePercentage": 75
         },
         {
-            "even0Vbi": -1,
-            "even1Vbi": -1,
-            "even2Vbi": -1,
-            "odd0Vbi": -1,
-            "odd1Vbi": -1,
-            "odd2Vbi": -1,
-            "sequentialFrameNumber": 3,
-            "snr": -1,
-            "vsyncConfidencePercentage": -1
+            "isFieldEven": false,
+            "sequentialFieldNumber": 3,
+            "snr": 45,
+            "vbi16": -1,
+            "vbi17": -1,
+            "vbi18": -1,
+            "vsyncConfidencePercentage": 75
+        },
+        {
+            "isFieldEven": true,
+            "sequentialFieldNumber": 4,
+            "snr": 45,
+            "vbi16": -1,
+            "vbi17": -1,
+            "vbi18": -1,
+            "vsyncConfidencePercentage": 75
         }
     ],
     "pcmAudioParameters": {
@@ -283,12 +276,12 @@ Note: These are out of date...
         "blackLevelStart": 64,
         "colourBurstEnd": 55,
         "colourBurstStart": 15,
-        "frameHeight": 625,
-        "frameWidth": 1135,
+        "fieldHeight": 313,
+        "fieldWidth": 1135,
         "fsc": 4433619,
-        "isFrameOrderEvenOdd": true,
+        "isFieldOrderEvenOdd": false,
         "isSourcePal": true,
-        "numberOfSequentialFrames": 100,
+        "numberOfSequentialFields": 200,
         "sampleRate": 17734476,
         "samplesPerUs": 17.734375,
         "white16bIre": 54016
@@ -299,6 +292,8 @@ Note: These are out of date...
 ## Frame data
 
 The following example shows a full set of frame data including decoded VBI and drop-out information:
+
+Note: Out of date
 
 ```json
 {
