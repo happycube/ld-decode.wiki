@@ -56,8 +56,8 @@ VBI Frame numbers and sequential field numbers start from 1.  Scan-lines and fie
 | white16bIre | Integer | The white level IRE in a 16-bit scale |
 | black16bIre | Integer | The black level IRE in a 16-bit scale |
 | samplesPerUs | Real number | The number of pixel samples per uS of time |
-| frameWidth | Integer | The width of each frame in pixels |
-| frameHeight | Integer | The height of each frame in scan-lines |
+| fieldWidth | Integer | The width of each field in pixels |
+| fieldHeight | Integer | The height of each field in scan-lines |
 | sampleRate | Integer | The sample rate in Hz (17734476 for ld-decode) |
 | fsc | Integer | The Fsc in Hz (4433619 for PAL, 3579545 for NTSC) |
 
@@ -78,7 +78,6 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | --- | --- | --- |
 | sequentialFieldNumber | Integer | The unique sequential field number for the field |
 | isFieldEven | Boolean | true = even field, false = odd field |
-| fieldHeight | Integer | The number of lines in the field |
 | vsyncConfidencePercentage | Integer | 0 = poor, 100 = perfect - The confidence of the sync point determination |
 | snr | Real number | The Signal to Noise Ratio average for the field |
 | vbi16 | Integer | The field line 16 raw VBI data |
