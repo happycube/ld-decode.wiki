@@ -297,60 +297,59 @@ The following JSON example shows the minimum expected output from ld-decode when
 The following example shows a full set of field data including decoded VBI and drop-out information:
 
 ```json
-    "fields": [
+{
+    "decodedVbi": {
+        "chapterNumber": -1,
+        "clvPictureNumber": {
+            "pictureNumber": -1,
+            "seconds": -1
+        },
+        "clvProgrammeTimeCode": {
+            "hours": -1,
+            "minutes": -1
+        },
+        "discType": 2,
+        "isLeadIn": false,
+        "isLeadOut": false,
+        "pictureNumber": 18240,
+        "pictureStopCode": false,
+        "programmeStatusCode": {
+            "isCxOn": true,
+            "isFirstSide": true,
+            "isFmFmMultiplex": false,
+            "isParityCorrect": false,
+            "isProgrammeDump": false,
+            "isTeletextPresent": false,
+            "isTwelveInchDisk": true,
+            "isValid": true,
+            "isVideoDigital": false,
+            "soundMode": 1
+        },
+        "programmeStatusCodeAm2": {
+            "isCopyAllowed": false,
+            "isCxOn": true,
+            "isFirstSide": true,
+            "isTeletextPresent": false,
+            "isTwelveInchDisk": true,
+            "isValid": true,
+            "isVideoSignalStandard": true,
+            "soundMode": 1
+        },
+        "userCode": ""
+    },
+    "dropOuts": [
         {
-            "decodedVbi": {
-                "chapterNumber": -1,
-                "clvPictureNumber": {
-                    "pictureNumber": -1,
-                    "seconds": -1
-                },
-                "clvProgrammeTimeCode": {
-                    "hours": -1,
-                    "minutes": -1
-                },
-                "discType": 2,
-                "isLeadIn": false,
-                "isLeadOut": false,
-                "pictureNumber": -1,
-                "pictureStopCode": false,
-                "programmeStatusCode": {
-                    "isCxOn": false,
-                    "isFirstSide": true,
-                    "isFmFmMultiplex": false,
-                    "isParityCorrect": false,
-                    "isProgrammeDump": false,
-                    "isTeletextPresent": false,
-                    "isTwelveInchDisk": true,
-                    "isValid": true,
-                    "isVideoDigital": false,
-                    "soundMode": 11
-                },
-                "programmeStatusCodeAm2": {
-                    "isCopyAllowed": false,
-                    "isCxOn": false,
-                    "isFirstSide": true,
-                    "isTeletextPresent": false,
-                    "isTwelveInchDisk": true,
-                    "isValid": true,
-                    "isVideoSignalStandard": false,
-                    "soundMode": 11
-                },
-                "userCode": ""
-            },
-            "dropOuts": [
-                {
-                    "endx": 311,
-                    "fieldLine": 26,
-                    "startx": 275
-                }
-            ],
-            "isFieldEven": false,
-            "sequentialFieldNumber": 1,
-            "snr": 45,
-            "vbi16": 9150502,
-            "vbi17": 0,
-            "vbi18": 0,
-            "vsyncConfidencePercentage": 75
+            "endx": 473,
+            "fieldLine": 192,
+            "startx": 437
         }
+    ],
+    "isFieldEven": false,
+    "sequentialFieldNumber": 98,
+    "snr": 45,
+    "vbi16": 9289758,
+    "vbi17": 16351808,
+    "vbi18": 16351808,
+    "vsyncConfidencePercentage": 75
+}
 ```
