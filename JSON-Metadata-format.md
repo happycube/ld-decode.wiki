@@ -228,7 +228,7 @@ The following JSON example shows the minimum expected output from ld-decode when
 {
     "fields": [
         {
-            "isFieldEven": false,
+            "isFieldEven": true,
             "sequentialFieldNumber": 1,
             "snr": 45,
             "vbi16": -1,
@@ -237,7 +237,7 @@ The following JSON example shows the minimum expected output from ld-decode when
             "vsyncConfidencePercentage": 75
         },
         {
-            "isFieldEven": true,
+            "isFieldEven": false,
             "sequentialFieldNumber": 2,
             "snr": 45,
             "vbi16": -1,
@@ -246,7 +246,7 @@ The following JSON example shows the minimum expected output from ld-decode when
             "vsyncConfidencePercentage": 75
         },
         {
-            "isFieldEven": false,
+            "isFieldEven": true,
             "sequentialFieldNumber": 3,
             "snr": 45,
             "vbi16": -1,
@@ -255,7 +255,7 @@ The following JSON example shows the minimum expected output from ld-decode when
             "vsyncConfidencePercentage": 75
         },
         {
-            "isFieldEven": true,
+            "isFieldEven": false,
             "sequentialFieldNumber": 4,
             "snr": 45,
             "vbi16": -1,
@@ -271,21 +271,22 @@ The following JSON example shows the minimum expected output from ld-decode when
         "sampleRate": 48000
     },
     "videoParameters": {
-        "activeVideoEnd": 1025,
-        "activeVideoStart": 102,
+        "activeVideoEnd": 821,
+        "activeVideoStart": 67,
         "black16bIre": 16128,
-        "blackLevelEnd": 93,
-        "blackLevelStart": 64,
-        "colourBurstEnd": 55,
-        "colourBurstStart": 15,
-        "fieldHeight": 313,
-        "fieldWidth": 1135,
+        "blackLevelEnd": 70,
+        "blackLevelStart": 60,
+        "colourBurstEnd": 51,
+        "colourBurstStart": 14,
+        "fieldHeight": 263,
+        "fieldWidth": 910,
         "fsc": 4433619,
-        "isFieldOrderEvenOdd": false,
-        "isSourcePal": true,
-        "numberOfSequentialFields": 4,
+        "isFieldOrderEvenOdd": true,
+        "isFieldOrderValid": false,
+        "isSourcePal": false,
+        "numberOfSequentialFields": 250,
         "sampleRate": 17734476,
-        "samplesPerUs": 17.734375,
+        "samplesPerUs": 14.330708661417322,
         "white16bIre": 54016
     }
 }
