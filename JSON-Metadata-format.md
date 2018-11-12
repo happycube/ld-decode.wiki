@@ -46,6 +46,7 @@ VBI Frame numbers and sequential field numbers start from 1.  Scan-lines and fie
 | --- | --- | --- |
 | numberOfSequentialFields | Integer | The total number of fields decoded |
 | isSourcePal | Boolean | true = source is PAL, false = source is NTSC |
+| isFieldOrderValid | Boolean | true = isFieldOrderEvenOdd is valid, false = isFieldOrderEvenOdd is invalid |
 | isFieldOrderEvenOdd | Boolean | true = field order is even/odd, false = odd/even |
 | colourBurstStart | Integer | Position (in pixels) of the colour-burst start |
 | colourBurstEnd | Integer | Position (in pixels) of the colour-burst end |
