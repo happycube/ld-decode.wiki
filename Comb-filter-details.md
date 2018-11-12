@@ -45,7 +45,7 @@ The available command line switches for the NTSC comb-filter are as follows:
 
 -m    Monitor mode - displays frames as they are decoded.
 
--F    do not use optical flow motion detection.
+-F    do not use optical flow motion detection (3d comb filter only).
 
 # PAL
 
