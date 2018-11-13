@@ -81,9 +81,6 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | isFieldEven | Boolean | true = even field, false = odd field |
 | vsyncConfidencePercentage | Integer | 0 = poor, 100 = perfect - The confidence of the sync point determination |
 | snr | Real number | The Signal to Noise Ratio average for the field |
-| vbi16 | Integer | The field line 16 raw VBI data |
-| vbi17 | Integer | The field line 17 raw VBI data |
-| vbi18 | Integer | The field line 18 raw VBI data |
 | decodedVbi | Object decodedVbi | The decoded VBI information |
 | dropOuts | Array dropOut | The detected RF drop-outs in the field |
 | rawSampleLocation | Integer | The sample # in the input file where decoding of the field begins |
@@ -99,6 +96,9 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
+| vbi16 | Integer | The field line 16 raw VBI data |
+| vbi17 | Integer | The field line 17 raw VBI data |
+| vbi18 | Integer | The field line 18 raw VBI data |
 | discType | Enum discTypes (integer) | The disc type (CAV or CLV) |
 | isLeadIn | Boolean | true = field is lead-in |
 | isLeadOut | Boolean | true = field is lead-out |
