@@ -80,13 +80,23 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | sequentialFieldNumber | Integer | The unique sequential field number for the field |
 | isFieldEven | Boolean | true = even field, false = odd field |
 | vsyncConfidencePercentage | Integer | 0 = poor, 100 = perfect - The confidence of the sync point determination |
-| snr | Real number | The Signal to Noise Ratio average for the field |
+| vits | Object vits | The VITS information |
 | vbi | Object vbi | The VBI information |
 | ntscSpecific | Object ntscSpecific | NTSC specific information |
 | dropOuts | Array dropOut | The detected RF drop-outs in the field |
 | rawSampleLocation | Integer | The sample # in the input file where decoding of the field begins |
 
 Note: rawSampleLocation is for debug purposes and should not be used by any applications.
+
+## vits
+
+Note: The VITS object contains data obtained by analysing the VITS field lines
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| snr | real number | The Signal to Noise ratio for the field |
+
+Note: This object is incomplete; more fields will be added.
 
 ## vbi
 
