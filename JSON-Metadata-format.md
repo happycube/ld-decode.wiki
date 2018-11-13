@@ -81,13 +81,14 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | isFieldEven | Boolean | true = even field, false = odd field |
 | vsyncConfidencePercentage | Integer | 0 = poor, 100 = perfect - The confidence of the sync point determination |
 | snr | Real number | The Signal to Noise Ratio average for the field |
-| decodedVbi | Object decodedVbi | The decoded VBI information |
+| vbi | Object vbi | The VBI information |
+| ntscSpecific | Object ntscSpecific | NTSC specific information |
 | dropOuts | Array dropOut | The detected RF drop-outs in the field |
 | rawSampleLocation | Integer | The sample # in the input file where decoding of the field begins |
 
 Note: rawSampleLocation is for debug purposes and should not be used by any applications.
 
-## decodedVbi
+## vbi
 
 Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 
@@ -171,6 +172,19 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 | --- | --- | --- |
 | seconds | Number (integer) | Current seconds value |
 | pictureNumber | Number (integer) | Current frame number (1-25 for PAL, 1-30 for NTSC) |
+
+## ntscSpecific
+
+Note: This object contains the field data that is specific to NTSC (and not present in the PAL IEC specifications)
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| fmCode | Number (integer) | The 40-bit FM code data |
+| isLeadIn | Boolean | true = field is lead-in |
+| isLeadOut | Boolean | true = field is lead-out |
+| whiteFlag | Boolean | true = white flag inserted, false = white flag not inserted |
+| pictureNumber | Integer | The CAV picture number |
+| programmeTimeCode | TBA | TBA |
 
 ## dropOut
 
