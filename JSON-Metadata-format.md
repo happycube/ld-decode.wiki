@@ -85,9 +85,6 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | dropOuts | Array dropOut | The detected RF drop-outs in the field |
 | rawSampleLocation | Integer | The sample # in the input file where decoding of the field begins |
 
-
-Note: There are 3 VBI lines in each field. If any VBI line is not -1, the VBI should be considered valid.
-
 Note: rawSampleLocation is for debug purposes and should not be used by any applications.
 
 ## decodedVbi
