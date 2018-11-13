@@ -243,45 +243,29 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 
 ## ld-decode output
 
-The following JSON example shows the minimum expected output from ld-decode when processing two frames of PAL RF Capture:
+The following JSON example shows the minimum expected output from ld-decode when processing two frames of RF Capture:
 
 ```json
 {
     "fields": [
         {
-            "isFieldEven": true,
+            "isFieldEven": false,
             "sequentialFieldNumber": 1,
-            "snr": 45,
-            "vbi16": -1,
-            "vbi17": -1,
-            "vbi18": -1,
-            "vsyncConfidencePercentage": 75
-        },
-        {
-            "isFieldEven": false,
-            "sequentialFieldNumber": 2,
-            "snr": 45,
-            "vbi16": -1,
-            "vbi17": -1,
-            "vbi18": -1,
             "vsyncConfidencePercentage": 75
         },
         {
             "isFieldEven": true,
-            "sequentialFieldNumber": 3,
-            "snr": 45,
-            "vbi16": -1,
-            "vbi17": -1,
-            "vbi18": -1,
+            "sequentialFieldNumber": 2,
             "vsyncConfidencePercentage": 75
         },
         {
             "isFieldEven": false,
+            "sequentialFieldNumber": 3,
+            "vsyncConfidencePercentage": 75
+        },
+        {
+            "isFieldEven": true,
             "sequentialFieldNumber": 4,
-            "snr": 45,
-            "vbi16": -1,
-            "vbi17": -1,
-            "vbi18": -1,
             "vsyncConfidencePercentage": 75
         }
     ],
@@ -305,7 +289,7 @@ The following JSON example shows the minimum expected output from ld-decode when
         "isFieldOrderEvenOdd": true,
         "isFieldOrderValid": false,
         "isSourcePal": false,
-        "numberOfSequentialFields": 250,
+        "numberOfSequentialFields": 4,
         "sampleRate": 17734476,
         "samplesPerUs": 14.330708661417322,
         "white16bIre": 54016
