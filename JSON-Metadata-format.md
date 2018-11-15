@@ -189,12 +189,9 @@ Note: This object contains the field data that is specific to NTSC (and not pres
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| fmCode | Number (integer) | The 40-bit FM code data |
-| isLeadIn | Boolean | true = field is lead-in |
-| isLeadOut | Boolean | true = field is lead-out |
-| whiteFlag | Boolean | true = white flag inserted, false = white flag not inserted |
-| pictureNumber | Integer | The CAV picture number |
-| programmeTimeCode | TBA | TBA |
+| isFmCodeDataValid | Boolean | true = FM code data is valid, false = FM code data is invalid |
+| fmCodeData | Number (integer) | The 20-bit FM code data payload (X5 to X1) |
+| whiteFlag | Boolean | true = white flag, false = white flag not present |
 
 ## dropOut
 
