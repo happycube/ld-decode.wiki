@@ -301,7 +301,22 @@ The following example shows a full set of field data including decoded VBI and d
 
 ```json
 {
-    "decodedVbi": {
+    "dropOuts": [
+        {
+            "endx": 473,
+            "fieldLine": 193,
+            "startx": 437
+        }
+    ],
+    "isFieldEven": true,
+    "ntscSpecific": {
+        "fieldFlag": false,
+        "fmCodeData": 640024,
+        "isFmCodeDataValid": true,
+        "whiteFlag": true
+    },
+    "sequentialFieldNumber": 98,
+    "vbi": {
         "chapterNumber": -1,
         "clvPictureNumber": {
             "pictureNumber": -1,
@@ -320,7 +335,7 @@ The following example shows a full set of field data including decoded VBI and d
             "isCxOn": true,
             "isFirstSide": true,
             "isFmFmMultiplex": false,
-            "isParityCorrect": false,
+            "isParityCorrect": true,
             "isProgrammeDump": false,
             "isTeletextPresent": false,
             "isTwelveInchDisk": true,
@@ -332,27 +347,18 @@ The following example shows a full set of field data including decoded VBI and d
             "isCopyAllowed": false,
             "isCxOn": true,
             "isFirstSide": true,
+            "isParityCorrect": true,
             "isTeletextPresent": false,
             "isTwelveInchDisk": true,
             "isValid": true,
             "isVideoSignalStandard": true,
             "soundMode": 1
         },
-        "userCode": ""
+        "userCode": "",
+        "vbi16": 9289758,
+        "vbi17": 16351808,
+        "vbi18": 16351808
     },
-    "dropOuts": [
-        {
-            "endx": 473,
-            "fieldLine": 192,
-            "startx": 437
-        }
-    ],
-    "isFieldEven": false,
-    "sequentialFieldNumber": 98,
-    "snr": 45,
-    "vbi16": 9289758,
-    "vbi17": 16351808,
-    "vbi18": 16351808,
     "vsyncConfidencePercentage": 75
 }
 ```
