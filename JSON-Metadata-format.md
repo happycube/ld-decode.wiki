@@ -77,12 +77,12 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| sequentialFieldNumber | Integer | The unique sequential field number for the field |
-| isFieldEven | Boolean | true = even field, false = odd field |
-| vsyncConfidencePercentage | Integer | 0 = poor, 100 = perfect - The confidence of the sync point determination |
+| seqNo | Integer | The unique sequential field number for the field |
+| isEven | Boolean | true = even field, false = odd field |
+| syncConf | Integer | 0 = poor, 100 = perfect - The percentage confidence of the sync point determination |
 | vits | Object vits | The VITS information |
 | vbi | Object vbi | The VBI information |
-| ntscSpecific | Object ntscSpecific | NTSC specific information |
+| ntsc | Object ntsc | NTSC specific information |
 | dropOuts | Array dropOut | The detected RF drop-outs in the field |
 | rawSampleLocation | Integer | The sample # in the input file where decoding of the field begins |
 
