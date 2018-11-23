@@ -134,16 +134,16 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| isValid | Boolean | true = programme status code is valid |
-| isCxOn | Boolean | true - CX is on |
-| isTwelveInchDisk | Boolean | true = disc is 12", false = disc is 8" |
-| isFirstSide | Boolean | true = side 1, false = side 2 |
-| isTeletextPresent | Boolean | true = teletext data is present on the disc |
-| isProgrammeDump | Boolean | See IEC specification |
-| isFmFmMultiplex | Boolean | See IEC specification |
-| isVideoDigital | Boolean | See IEC specification |
+| valid | Boolean | true = programme status code is valid |
+| cx | Boolean | true - CX is on |
+| size | Boolean | true = disc is 12", false = disc is 8" |
+| side | Boolean | true = side 1, false = side 2 |
+| teletext | Boolean | true = teletext data is present on the disc |
+| dump | Boolean | true = programme dump - See IEC specification |
+| fm | Boolean | true = FM-FM Multiplex - See IEC specification |
+| digital | Boolean | true = Video contents are digital - See IEC specification |
 | soundMode | Enum – soundModes (integer) | Current sound mode |
-| isParityCorrect | Boolean | true = parity confirmed as correct, false = parity not confirmed |
+| parity | Boolean | true = parity confirmed as correct, false = parity not confirmed |
 
 Note: The contents of this object are only valid if 'isValid' is set to true.
 
@@ -153,15 +153,15 @@ Note: See IEC 60857-1986 Amendment 2 and IEC 60856-1986 Amendment 2 for details.
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| isValid | Boolean | true = programme status code is valid |
-| isCxOn | Boolean | true - CX is on |
-| isTwelveInchDisk | Boolean | true = disc is 12", false = disc is 8" |
-| isFirstSide | Boolean | true = side 1, false = side 2 |
-| isTeletextPresent | Boolean | true = teletext data is present on the disc |
-| isCopyAllowed | Boolean | See IEC specification |
-| isVideoSignalStandard | Boolean | true = standard, false = future use |
+| valid | Boolean | true = programme status code is valid |
+| cx | Boolean | true - CX is on |
+| size | Boolean | true = disc is 12", false = disc is 8" |
+| side | Boolean | true = side 1, false = side 2 |
+| teletext | Boolean | true = teletext data is present on the disc |
+| copy | Boolean | true = copying is allowed - See IEC specification |
+| standard | Boolean | true = video signal is standard, false = future use |
 | soundMode | Enum – soundModes (integer) | Current sound mode |
-| isParityCorrect | Boolean | true = parity confirmed as correct, false = parity not confirmed |
+| parity | Boolean | true = parity confirmed as correct, false = parity not confirmed |
 
 Note: The contents of this object are only valid if 'isValid' is set to true.
 
