@@ -198,9 +198,9 @@ Note: This object contains the field data that is specific to NTSC (and not pres
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| startx | Integer | The start pixel of the detected drop-out |
-| endx | Integer | The end pixel of the detected drop-out |
-| fieldLine | Integer | The field-line on which the drop-out occurs |
+| sx | Integer | The start pixel of the detected drop-out |
+| ex | Integer | The end pixel of the detected drop-out |
+| fl | Integer | The field-line on which the drop-out occurs |
 
 # Enums
 
