@@ -107,37 +107,28 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 | vbi16 | Integer | The field line 16 raw VBI data |
 | vbi17 | Integer | The field line 17 raw VBI data |
 | vbi18 | Integer | The field line 18 raw VBI data |
-| discType | Enum discTypes (integer) | The disc type (CAV or CLV) |
-| isLeadIn | Boolean | true = field is lead-in |
-| isLeadOut | Boolean | true = field is lead-out |
+| type | Enum discTypes (integer) | The disc type (CAV or CLV) |
+| leadIn | Boolean | true = field is lead-in |
+| leadOut | Boolean | true = field is lead-out |
 | userCode | String | The reported user-code for the field |
-| pictureNumber | Integer | The picture number |
-| pictureStopCode | Boolean | true = field has stop-code set |
-| chapterNumber | Integer | The chapter number |
-| clvProgrammeTimeCode | Object clvProgrammeTimeCode | The CLV programme time code |
-| programmeStatusCode | Object programmeStatusCode | The programme status code |
-| programmeStatusCodeAm2 | Object programmeStatusCodeAm2 | The programme status code (according to IEC amendment 2) |
-| clvPictureNumber | Object clvPictureNumber | The CLV picture number |
+| picNo | Integer | The picture number |
+| picStop | Boolean | true = field has stop-code set |
+| chNo | Integer | The chapter number |
+| timeCode | Object timeCode | The CLV programme time code |
+| statusCode | Object statusCode | The programme status code |
+| statusCodeAm2 | Object statusCodeAm2 | The programme status code (according to IEC amendment 2) |
+| clvPicNo | Object clvPicNo | The CLV picture number |
 
-## programmeTimeCode
-
-Note: See IEC 60857-1986 and IEC 60856-1986 for details.
-
-| **Name** | **Type** | **Description** |
-| --- | --- | --- |
-| hours | Number (integer) | Current hours value |
-| minutes | Number (integer) | Current seconds value |
-
-## clvProgrammeTimeCode
+## timeCode
 
 Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| hours | Number (integer) | Current hours value |
-| minutes | Number (integer) | Current seconds value |
+| hr | Number (integer) | Current hours value |
+| min | Number (integer) | Current seconds value |
 
-## programmeStatusCode
+## statusCode
 
 Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 
@@ -156,7 +147,7 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 
 Note: The contents of this object are only valid if 'isValid' is set to true.
 
-## programmeStatusCodeAm2
+## statusCodeAm2
 
 Note: See IEC 60857-1986 Amendment 2 and IEC 60856-1986 Amendment 2 for details.
 
@@ -174,7 +165,7 @@ Note: See IEC 60857-1986 Amendment 2 and IEC 60856-1986 Amendment 2 for details.
 
 Note: The contents of this object are only valid if 'isValid' is set to true.
 
-## clvPictureNumber
+## clvPicNo
 
 Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 
@@ -183,7 +174,7 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 | seconds | Number (integer) | Current seconds value |
 | pictureNumber | Number (integer) | Current frame number (1-25 for PAL, 1-30 for NTSC) |
 
-## ntscSpecific
+## ntsc
 
 Note: This object contains the field data that is specific to NTSC (and not present in the PAL IEC specifications)
 
