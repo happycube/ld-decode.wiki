@@ -171,8 +171,8 @@ Note: See IEC 60857-1986 and IEC 60856-1986 for details.
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| seconds | Number (integer) | Current seconds value |
-| pictureNumber | Number (integer) | Current frame number (1-25 for PAL, 1-30 for NTSC) |
+| sec | Number (integer) | Current seconds value |
+| picNo | Number (integer) | Current frame number (1-25 for PAL, 1-30 for NTSC) |
 
 ## ntsc
 
