@@ -238,24 +238,24 @@ The following JSON example shows the minimum expected output from ld-decode when
 {
     "fields": [
         {
-            "isFieldEven": false,
-            "sequentialFieldNumber": 1,
-            "vsyncConfidencePercentage": 75
+            "isEven": false,
+            "seqNo": 1,
+            "syncConf": 75
         },
         {
-            "isFieldEven": true,
-            "sequentialFieldNumber": 2,
-            "vsyncConfidencePercentage": 75
+            "isEven": true,
+            "seqNo": 2,
+            "syncConf": 75
         },
         {
-            "isFieldEven": false,
-            "sequentialFieldNumber": 3,
-            "vsyncConfidencePercentage": 75
+            "isEven": false,
+            "seqNo": 3,
+            "syncConf": 75
         },
         {
-            "isFieldEven": true,
-            "sequentialFieldNumber": 4,
-            "vsyncConfidencePercentage": 75
+            "isEven": true,
+            "seqNo": 4,
+            "syncConf": 75
         }
     ],
     "pcmAudioParameters": {
@@ -265,22 +265,22 @@ The following JSON example shows the minimum expected output from ld-decode when
         "sampleRate": 48000
     },
     "videoParameters": {
-        "activeVideoEnd": 821,
-        "activeVideoStart": 67,
+        "activeVideoEnd": 1025,
+        "activeVideoStart": 102,
         "black16bIre": 16128,
-        "blackLevelEnd": 70,
-        "blackLevelStart": 60,
-        "colourBurstEnd": 51,
-        "colourBurstStart": 14,
-        "fieldHeight": 263,
-        "fieldWidth": 910,
+        "blackLevelEnd": 93,
+        "blackLevelStart": 64,
+        "colourBurstEnd": 55,
+        "colourBurstStart": 15,
+        "fieldHeight": 313,
+        "fieldWidth": 1135,
         "fsc": 4433619,
-        "isFieldOrderEvenOdd": true,
+        "isFieldOrderEvenOdd": false,
         "isFieldOrderValid": false,
-        "isSourcePal": false,
+        "isSourcePal": true,
         "numberOfSequentialFields": 4,
         "sampleRate": 17734476,
-        "samplesPerUs": 14.330708661417322,
+        "samplesPerUs": 17.734375,
         "white16bIre": 54016
     }
 }
