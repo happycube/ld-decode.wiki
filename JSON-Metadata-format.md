@@ -83,7 +83,7 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | vits | Object vits | The VITS information |
 | vbi | Object vbi | The VBI information |
 | ntsc | Object ntsc | NTSC specific information |
-| dropOuts | Array dropOut | The detected RF drop-outs in the field |
+| dropOuts | Object dropOuts | The detected RF drop-outs in the field |
 | rawSampleLocation | Integer | The sample # in the input file where decoding of the field begins |
 
 Note: rawSampleLocation is for debug purposes and should not be used by any applications.
@@ -185,13 +185,13 @@ Note: This object contains the field data that is specific to NTSC (and not pres
 | fieldFlag | Boolean | true = first video field, false = not first video field |
 | whiteFlag | Boolean | true = white flag, false = white flag not present |
 
-## dropOut
+## dropOuts
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| sx | Integer | The start pixel of the detected drop-out |
-| ex | Integer | The end pixel of the detected drop-out |
-| fl | Integer | The field-line on which the drop-out occurs |
+| startx| Integer Array | An array of start pixels for the detected drop-outs |
+| endx | Integer Array | An array of end pixels for the detected drop-outs |
+| fieldLine | Integer Array | An array of field-lines on which the drop-outs occur |
 
 # Enums
 
