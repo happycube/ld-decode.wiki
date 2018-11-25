@@ -292,64 +292,65 @@ The following example shows a full set of field data including decoded VBI and d
 
 ```json
 {
-    "dropOuts": [
-        {
-            "endx": 473,
-            "fieldLine": 193,
-            "startx": 437
-        }
-    ],
-    "isFieldEven": true,
-    "ntscSpecific": {
-        "fieldFlag": false,
-        "fmCodeData": 640024,
-        "isFmCodeDataValid": true,
-        "whiteFlag": true
+    "dropOuts": {
+        "endx": [
+            802,
+            687
+        ],
+        "fieldLine": [
+            40,
+            190
+        ],
+        "startx": [
+            766,
+            646
+        ]
     },
-    "sequentialFieldNumber": 98,
+    "isEven": true,
+    "seqNo": 4,
+    "syncConf": 75,
     "vbi": {
-        "chapterNumber": -1,
-        "clvPictureNumber": {
-            "pictureNumber": -1,
-            "seconds": -1
+        "chNo": -1,
+        "clvPicNo": {
+            "picNo": -1,
+            "sec": -1
         },
-        "clvProgrammeTimeCode": {
-            "hours": -1,
-            "minutes": -1
+        "leadIn": false,
+        "leadOut": false,
+        "picNo": 1,
+        "picStop": false,
+        "statusCode": {
+            "cx": false,
+            "digital": true,
+            "dump": false,
+            "fm": false,
+            "parity": false,
+            "side": true,
+            "size": true,
+            "soundMode": 11,
+            "teletext": false,
+            "valid": true
         },
-        "discType": 2,
-        "isLeadIn": false,
-        "isLeadOut": false,
-        "pictureNumber": 18240,
-        "pictureStopCode": false,
-        "programmeStatusCode": {
-            "isCxOn": true,
-            "isFirstSide": true,
-            "isFmFmMultiplex": false,
-            "isParityCorrect": true,
-            "isProgrammeDump": false,
-            "isTeletextPresent": false,
-            "isTwelveInchDisk": true,
-            "isValid": true,
-            "isVideoDigital": false,
-            "soundMode": 1
+        "statusCodeAm2": {
+            "copy": false,
+            "cx": false,
+            "parity": false,
+            "side": true,
+            "size": true,
+            "soundMode": 11,
+            "standard": false,
+            "teletext": false,
+            "valid": true
         },
-        "programmeStatusCodeAm2": {
-            "isCopyAllowed": false,
-            "isCxOn": true,
-            "isFirstSide": true,
-            "isParityCorrect": true,
-            "isTeletextPresent": false,
-            "isTwelveInchDisk": true,
-            "isValid": true,
-            "isVideoSignalStandard": true,
-            "soundMode": 1
+        "timeCode": {
+            "hr": -1,
+            "min": -1
         },
+        "type": 0,
         "userCode": "",
-        "vbi16": 9289758,
-        "vbi17": 16351808,
-        "vbi18": 16351808
-    },
-    "vsyncConfidencePercentage": 75
+        "vbi16": 9150502,
+        "vbi17": 15728641,
+        "vbi18": 15728641
+    }
 }
 ```
