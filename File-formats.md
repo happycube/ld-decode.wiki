@@ -39,4 +39,4 @@ Decode:
 
 flac -d --force-raw-format --endian=little --sign=signed --output-name=- ralf.oga | dddconv -p -o ralf.oga.lds
 
-Note: the dddconv application is part of the DomesdayDuplicator GUI.
+Note: the dddconv application is part of the DomesdayDuplicator GUI.  It is recommended to use md5 checksumming to ensure that FLAC compression works successfully.
