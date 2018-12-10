@@ -26,3 +26,17 @@ The following file sizes show the typical disc usage consumed by an end-to-end c
 * NPE - PCM (48K little Endian 16-bit signed) = 417.4MB
 * NPE - RGB (RGB 16-16-16) = 175.6GB
 * NPE - AVI (36min 13sec mp4) = 4.1GB
+
+# FLAC compression
+
+The following commands can be used to perform FLAC compression of .lds files (produced by the capture application):
+
+Encode:
+
+dddconv -u -i ralf.lds |  ffmpeg -f s16le -ar 40k -ac 1 -i - -compression_level 11 ralf.raw.oga
+
+Decode:
+
+flac -d --force-raw-format --endian=little --sign=signed --output-name=- ralf.oga | dddconv -p -o ralf.oga.lds
+
+Note: the dddconv application is part of the DomesdayDuplicator GUI.
