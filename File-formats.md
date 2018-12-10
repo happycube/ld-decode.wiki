@@ -33,7 +33,7 @@ The following commands can be used to perform FLAC compression of .lds files (pr
 
 Encode:
 
-dddconv -u -i ralf.lds |  ffmpeg -f s16le -ar 40k -ac 1 -i - -compression_level 11 ralf.raw.oga
+dddconv -u -i ralf.lds | ffmpeg -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 11 ralf.raw.oga
 
 Decode:
 
