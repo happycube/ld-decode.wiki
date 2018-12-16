@@ -161,7 +161,6 @@ Note: See IEC 60857-1986 Amendment 2 and IEC 60856-1986 Amendment 2 for details.
 | copy | Boolean | true = copying is allowed - See IEC specification |
 | standard | Boolean | true = video signal is standard, false = future use |
 | soundMode | Enum – soundModes (integer) | Current sound mode |
-| parity | Boolean | true = parity confirmed as correct, false = parity not confirmed |
 
 Note: The contents of this object are only valid if 'isValid' is set to true.
 
