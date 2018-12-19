@@ -84,10 +84,9 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | vbi | Object vbi | The VBI information |
 | ntsc | Object ntsc | NTSC specific information |
 | dropOuts | Object dropOuts | The detected RF drop-outs in the field |
-| rawSampleLocation | Integer | The sample # in the input file where decoding of the field begins |
 | medianBurstIRE | Real number | The median point of the colour burst (in IRE) |
+| fieldPhaseID | Integer | The phase of the first field line (currently NTSC only) |
 
-Note: rawSampleLocation is for debug purposes and should not be used by any applications.
 
 ## vits
 
