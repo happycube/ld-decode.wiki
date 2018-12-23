@@ -46,8 +46,6 @@ VBI Frame numbers and sequential field numbers start from 1.  Scan-lines and fie
 | --- | --- | --- |
 | numberOfSequentialFields | Integer | The total number of fields decoded |
 | isSourcePal | Boolean | true = source is PAL, false = source is NTSC |
-| isFieldOrderValid | Boolean | true = isFieldOrderEvenOdd is valid, false = isFieldOrderEvenOdd is invalid |
-| isFieldOrderEvenOdd | Boolean | true = field order is even/odd, false = odd/even |
 | colourBurstStart | Integer | Position (in pixels) of the colour-burst start |
 | colourBurstEnd | Integer | Position (in pixels) of the colour-burst end |
 | blackLevelStart | Integer | Position (in pixels) of the black-level start |
@@ -78,7 +76,7 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | seqNo | Integer | The unique sequential field number for the field |
-| isEven | Boolean | true = even field, false = odd field |
+| isFirstField | Boolean | true = first field, false = second field |
 | syncConf | Integer | 0 = poor, 100 = perfect - The percentage confidence of the sync point determination |
 | vits | Object vits | The VITS information |
 | vbi | Object vbi | The VBI information |
