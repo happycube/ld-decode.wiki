@@ -170,6 +170,8 @@ Available options are:
   --start - Specify the start frame
 
   --length - Specify the maximum number of frames to process
+
+  --black16IRE \<0 to 65535> - Override the black16IRE (from JSON)
     
   --help - show help text
   
