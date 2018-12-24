@@ -36,7 +36,7 @@ or the following command for a 3D filter:
 
 You can view the raw RGB (NTSC) output from the comb filter using the following command:
 
-`display -size 744x480 -depth 16 rgb:output.rgb`
+`display -size 754x482 -depth 16 rgb:output.rgb`
 
 ## PAL
 To process the output file from ld-decode.py into a raw RGB file use the following command (for a 2D filter):
@@ -45,15 +45,15 @@ To process the output file from ld-decode.py into a raw RGB file use the followi
 
 You can view the raw RGB (PAL) output from the comb filter using the following command:
 
-`display -size 974x576 -depth 16 rgb:output.rgb`
+`display -size 922x572 -depth 16 rgb:output.rgb`
 
 # Converting the RGB output into standard format pictures and video
 
 To convert NTSC video into a series of PNG frames use the following example command:
 
-`convert -size 744x480 -depth 16 rgb:outputntsc.rgb ~/decodeout/frame$i.png`
+`convert -size 754x482 -depth 16 rgb:outputntsc.rgb ~/decodeout/frame$i.png`
 
 The example is similar for PAL:
 
-`convert -size 974x576 -depth 16 rgb:outputpal.rgb ~/decodeout/frame$i.png`
+`convert -size 922x572 -depth 16 rgb:outputpal.rgb ~/decodeout/frame$i.png`
 
