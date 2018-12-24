@@ -1,5 +1,7 @@
 # Ubuntu 18.04
 
+Note: The required installation environment for ld-deocde is Ubuntu 18.04 LTS.
+
 Open a terminal and enter the following commands:
 
 
@@ -17,8 +19,13 @@ Open a terminal and enter the following commands:
 
 `make`
 
-To use the encode-ntsc and encode-pal scripts you will also need the following:
+`cd tools/`
 
-`sudo apt install buffer ffmpeg`
+`qmake`
+
+`make all`
+
+`sudo make install`
+
 
 
