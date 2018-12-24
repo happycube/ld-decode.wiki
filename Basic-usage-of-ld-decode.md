@@ -10,7 +10,7 @@ The following command example shows how to process a LaserDisc RF image (.lds fi
 
 The syntax is input-file, output-file, start-offset (in frames) and frames-to-decode.  So the example above starts at the beginning of the input file and processes 25 frames.  Note that ld-decode.py automatically adds the .tbc extension to the output video file.
 
-Note that, without --pal specified the input video source is expected to be NTSC (US) witha black level of 7.5IRE.  To process a Japanese NTSC disc (NTSC-J) use the command option --NTSCJ to set the expected black level to 0IRE.
+Note that, without --pal specified the input video source is expected to be NTSC (US) with a black level of 7.5IRE.  To process a Japanese NTSC disc (NTSC-J) use the command option --NTSCJ to set the expected black level to 0IRE.
 
 In addition to the video file, the ld-decode.py command will also output a .pcm file containing the analog audio information (if present).  The .pcm audio output file is a raw PCM in 16-bit, 48KHz, 2 channel, little-endian format sound file.
 
