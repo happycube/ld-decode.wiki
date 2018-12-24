@@ -1,18 +1,20 @@
 # Decoding a raw RF LaserDisc sample
 
-The following command example shows how to process a LaserDisc RF.  This command demodulates the sample, frames it and then runs it through the digital TBC.  The output file is suitable for use with a comb-filter:
+The following command example shows how to process a LaserDisc RF image (.lds file).  This command demodulates the sample, separates it into fields and then performs a digital time-base correction.  The output file is suitable for use with a comb-filter included in the tools subdirectory:
 
-`python3 lddecode.py input.lds output -s 0 -l 25`
+`python3 ld-decode.py input.lds output -s 1 -l 25`
 
-`python3 lddecode.py input.lds output --start 0 --length 25`
+`python3 ld-decode.py input.lds output --start 1 --length 25`
 
-`python3 lddecode.py input.lds output --pal -start 0 --length 25`
+`python3 ld-decode.py input.lds output --pal -start 1 --length 25`
 
-The syntax is input-file, output-file, start-offset (in frames) and frames-to-decode.  So the example above starts at the beginning of the input file and processes 25 frames.  Note that lddecode.py automatically adds the .tbc extension to the output video file.
+The syntax is input-file, output-file, start-offset (in frames) and frames-to-decode.  So the example above starts at the beginning of the input file and processes 25 frames.  Note that ld-decode.py automatically adds the .tbc extension to the output video file.
 
-In addition to the video file, the lddecode.py command will also output a .pcm file containing the analog audio information (if present).  The .pcm audio output file is a raw PCM in 16-bit, 48KHz, 2 channel, little-endian format sound file.
+In addition to the video file, the ld-decode.py command will also output a .pcm file containing the analog audio information (if present).  The .pcm audio output file is a raw PCM in 16-bit, 48KHz, 2 channel, little-endian format sound file.
 
-You can view the output from the lddecode.py using the 'display' command:
+When processing a .lds file into .tbc ld-decode will also produce a .tbc.json file containing JSON metadata used by the ld-decode-tools (in the tools/ directory) when further processing the output.
+
+You can view the raw output from ld-decode.py using the 'display' command:
 
 NTSC: `display -size 910x525 -depth 16 gray:output.tbc`
 
@@ -24,22 +26,22 @@ The -S option attempts to seek to an exact frame #.  (-s is currently still used
 
 # Comb filter
 ## NTSC
-To process the output file from lddecode.py into a raw RGB file use the following command (for a 2D filter):
+To process the output file from ld-decode.py into a raw RGB file use the following command (for a 2D filter):
 
-`cat outputntsc.tbc | ./comb-ntsc -d 2 > outputntsc.rgb`
+`ld-comb-ntsc outputntsc.tbc outputntsc.rgb`
 
 or the following command for a 3D filter:
 
-`cat outputntsc.tbc | ./comb-ntsc -d 3 > outputntsc.rgb`
+`ld-comb-ntsc --filterdepth 3 outputntsc.tbc outputntsc.rgb`
 
 You can view the raw RGB (NTSC) output from the comb filter using the following command:
 
 `display -size 744x480 -depth 16 rgb:output.rgb`
 
 ## PAL
-To process the output file from lddecode.py into a raw RGB file use the following command (for a 2D filter):
+To process the output file from ld-decode.py into a raw RGB file use the following command (for a 2D filter):
 
-`cat outputpal.tbc | ./comb-pal -d 2 > outputpal.rgb`
+`ld-comb-pal outputpal.tbc outputpal.rgb`
 
 You can view the raw RGB (PAL) output from the comb filter using the following command:
 
@@ -55,4 +57,3 @@ The example is similar for PAL:
 
 `convert -size 974x576 -depth 16 rgb:outputpal.rgb ~/decodeout/frame$i.png`
 
-There are two bash script commands included in the repository called encode-ntsc and encode-pal.  These scripts provide an example of how to convert NTSC and PAL video and sound into a viewable AVI file using the ffmpeg command.
