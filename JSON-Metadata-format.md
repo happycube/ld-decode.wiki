@@ -99,77 +99,39 @@ Note: This object is incomplete; more fields will be added.
 ## vbi
 
 Note: See IEC 60857-1986 and IEC 60856-1986 for details.
-
-| **Name** | **Type** | **Description** |
-| --- | --- | --- |
-| vbi16 | Integer | The field line 16 raw VBI data |
-| vbi17 | Integer | The field line 17 raw VBI data |
-| vbi18 | Integer | The field line 18 raw VBI data |
-| type | Enum discTypes (integer) | The disc type (CAV or CLV) |
-| leadIn | Boolean | true = field is lead-in |
-| leadOut | Boolean | true = field is lead-out |
-| userCode | String | The reported user-code for the field |
-| picNo | Integer | The picture number |
-| picStop | Boolean | true = field has stop-code set |
-| chNo | Integer | The chapter number |
-| timeCode | Object timeCode | The CLV programme time code |
-| statusCode | Object statusCode | The programme status code |
-| statusCodeAm2 | Object statusCodeAm2 | The programme status code (according to IEC amendment 2) |
-| clvPicNo | Object clvPicNo | The CLV picture number |
-
-## timeCode
-
-Note: See IEC 60857-1986 and IEC 60856-1986 for details.
-
-| **Name** | **Type** | **Description** |
-| --- | --- | --- |
-| hr | Number (integer) | Current hours value |
-| min | Number (integer) | Current seconds value |
-
-## statusCode
-
-Note: See IEC 60857-1986 and IEC 60856-1986 for details.
-
-| **Name** | **Type** | **Description** |
-| --- | --- | --- |
-| valid | Boolean | true = programme status code is valid |
-| cx | Boolean | true - CX is on |
-| size | Boolean | true = disc is 12", false = disc is 8" |
-| side | Boolean | true = side 1, false = side 2 |
-| teletext | Boolean | true = teletext data is present on the disc |
-| dump | Boolean | true = programme dump - See IEC specification |
-| fm | Boolean | true = FM-FM Multiplex - See IEC specification |
-| digital | Boolean | true = Video contents are digital - See IEC specification |
-| soundMode | Enum – soundModes (integer) | Current sound mode |
-| parity | Boolean | true = parity confirmed as correct, false = parity not confirmed |
-
-Note: The contents of this object are only valid if 'isValid' is set to true.
-
-## statusCodeAm2
-
 Note: See IEC 60857-1986 Amendment 2 and IEC 60856-1986 Amendment 2 for details.
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| valid | Boolean | true = programme status code is valid |
-| cx | Boolean | true - CX is on |
-| size | Boolean | true = disc is 12", false = disc is 8" |
-| side | Boolean | true = side 1, false = side 2 |
-| teletext | Boolean | true = teletext data is present on the disc |
-| copy | Boolean | true = copying is allowed - See IEC specification |
-| standard | Boolean | true = video signal is standard, false = future use |
-| soundMode | Enum – soundModes (integer) | Current sound mode |
+| vbi16 | Array | The field line 16, 17 and 18 raw VBI data |
+| type | Enum discTypes (integer) | The disc type (CAV or CLV) |
+| userCode | String | The reported user-code for the field |
+| picNo | Integer | The picture number |
+| chNo | Integer | The chapter number |
+| time_hr | Number (integer) | CLV programme time code hours |
+| time_min | Number (integer) | CLV programme time code seconds |
+| clvSec | Number (integer) | CLV Current seconds value |
+| clvPicNo | Number (integer) | CLV Current frame number (1-25 for PAL, 1-30 for NTSC) |
+| soundMode | Enum – Programme status - soundModes (integer) | Current sound mode |
+| soundModeAm2 | Enum – soundModes (integer) | Am2 Current sound mode |
+| flags | Integer | 12-bit word of boolean flags (see below) |
 
-Note: The contents of this object are only valid if 'isValid' is set to true.
+Flags (bit 0 is LSB):
 
-## clvPicNo
-
-Note: See IEC 60857-1986 and IEC 60856-1986 for details.
-
-| **Name** | **Type** | **Description** |
-| --- | --- | --- |
-| sec | Number (integer) | Current seconds value |
-| picNo | Number (integer) | Current frame number (1-25 for PAL, 1-30 for NTSC) |
+| **bit** | **Name** | **Description** |
+| 0 | leadIn | true = field is lead-in |
+| 1 | leadOut | true = field is lead-out |
+| 2 | picStop | true = field has stop-code set |
+| 3 | cx | Programme status - true = CX is on |
+| 4 | size | Programme status - true = disc is 12", false = disc is 8" |
+| 5 | side | Programme status - true = side 1, false = side 2 |
+| 6 | teletext | Programme status - true = teletext data is present on the disc |
+| 7 | dump | Programme status - true = programme dump - See IEC specification |
+| 8 | fm | Programme status - true = FM-FM Multiplex - See IEC specification |
+| 9 | digital | Programme status - true = Video contents are digital - See IEC specification |
+| 10 | parity | Programme status - true = parity confirmed as correct, false = parity not confirmed |
+| 11 | copyAm2  | true = copying is allowed - See IEC Am2 specification |
+| 12 | standardAm2 | Am2 true = video signal is standard, false = future use |
 
 ## ntsc
 
@@ -201,7 +163,7 @@ number (32-bit integer)
 | --- | --- |
 | unknownDiscType | 0 |
 | clv | 1 |
-| cav                 | 2 |
+| cav | 2 |
 
 ## VBI Sound Modes
 
