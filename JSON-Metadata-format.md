@@ -119,6 +119,7 @@ Note: See IEC 60857-1986 Amendment 2 and IEC 60856-1986 Amendment 2 for details.
 Flags (bit 0 is LSB):
 
 | **bit** | **Name** | **Description** |
+| --- | --- | --- |
 | 0 | leadIn | true = field is lead-in |
 | 1 | leadOut | true = field is lead-out |
 | 2 | picStop | true = field has stop-code set |
