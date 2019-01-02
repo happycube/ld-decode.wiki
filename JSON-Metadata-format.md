@@ -99,6 +99,7 @@ Note: This object is incomplete; more fields will be added.
 ## vbi
 
 Note: See IEC 60857-1986 and IEC 60856-1986 for details.
+
 Note: See IEC 60857-1986 Amendment 2 and IEC 60856-1986 Amendment 2 for details.
 
 | **Name** | **Type** | **Description** |
