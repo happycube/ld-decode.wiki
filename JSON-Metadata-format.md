@@ -104,7 +104,7 @@ Note: See IEC 60857-1986 Amendment 2 and IEC 60856-1986 Amendment 2 for details.
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| vbi16 | Array | The field line 16, 17 and 18 raw VBI data |
+| vbiData | Array | The field line 16, 17 and 18 raw VBI data |
 | type | Enum discTypes (integer) | The disc type (CAV or CLV) |
 | userCode | String | The reported user-code for the field |
 | picNo | Integer | The picture number |
