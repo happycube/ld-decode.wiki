@@ -109,8 +109,8 @@ Note: See IEC 60857-1986 Amendment 2 and IEC 60856-1986 Amendment 2 for details.
 | userCode | String | The reported user-code for the field |
 | picNo | Integer | The picture number |
 | chNo | Integer | The chapter number |
-| time_hr | Number (integer) | CLV programme time code hours |
-| time_min | Number (integer) | CLV programme time code seconds |
+| clvHr | Number (integer) | CLV programme time code hours |
+| clvMin | Number (integer) | CLV programme time code seconds |
 | clvSec | Number (integer) | CLV Current seconds value |
 | clvPicNo | Number (integer) | CLV Current frame number (1-25 for PAL, 1-30 for NTSC) |
 | soundMode | Enum – Programme status - soundModes (integer) | Current sound mode |
