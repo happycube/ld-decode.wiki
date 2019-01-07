@@ -84,6 +84,7 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | dropOuts | Object dropOuts | The detected RF drop-outs in the field |
 | medianBurstIRE | Real number | The median point of the colour burst (in IRE) |
 | fieldPhaseID | Integer | The phase of the first field line (currently NTSC only) |
+| audioSamples | Integer | The number of audio samples corresponding to the video field |
 
 
 ## vits
