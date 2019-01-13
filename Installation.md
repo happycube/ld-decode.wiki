@@ -21,6 +21,8 @@ Open a terminal and enter the following commands:
 
 `cd tools/`
 
+`sudo apt install libqt5charts5 libqt5charts5-dev`
+
 `qmake`
 
 `make all`
