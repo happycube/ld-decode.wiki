@@ -8,8 +8,6 @@ From the tools directory (of the ld-decode repo) type 'qmake' followed by 'make 
 
 Note: The ld-decode-tools.pro qmake project file is designed only for command line compilation with Ubuntu.  The individual application .pro files can be used within the Qt Creator IDE (you should build ld-decode-shared first in order to make a local copy of the required shared libraries).
 
-The suggested tool order is ld-process-vbi and ld-dropoutdetect in order to fill out the metadata.  ld-analyse can then be used to examine the result.
-
 So if, for example, your .tbc output file is test_video.tbc (and is NTSC):
 
 ```
