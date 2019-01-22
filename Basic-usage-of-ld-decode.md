@@ -16,11 +16,11 @@ In addition to the video file, the ld-decode.py command will also output a .pcm 
 
 When processing a .lds file into .tbc ld-decode will also produce a .tbc.json file containing JSON metadata used by the ld-decode-tools (in the tools/ directory) when further processing the output.
 
-You can view the raw output from ld-decode.py using the 'display' command:
+You can view the raw field output from ld-decode.py using the 'display' command:
 
-NTSC: `display -size 910x525 -depth 16 gray:output.tbc`
+NTSC: `display -size 910x263 -depth 16 gray:output.tbc`
 
-PAL: `display -size 1135x625 -depth 16 gray:pal2.tbc`
+PAL: `display -size 1135x313 -depth 16 gray:output.tbc`
 
 ## Other lddecode options
 ### Seeking
@@ -34,11 +34,11 @@ To process the output file from ld-decode.py into a raw RGB file use the followi
 
 or the following command for a 3D filter:
 
-`ld-comb-ntsc --filterdepth 3 outputntsc.tbc outputntsc.rgb`
+`ld-comb-ntsc --3dfilter outputntsc.tbc outputntsc.rgb`
 
 You can view the raw RGB (NTSC) output from the comb filter using the following command:
 
-`display -size 754x482 -depth 16 rgb:output.rgb`
+`display -size 754x486 -depth 16 rgb:output.rgb`
 
 ## PAL
 To process the output file from ld-decode.py into a raw RGB file use the following command (for a 2D filter):
@@ -47,15 +47,15 @@ To process the output file from ld-decode.py into a raw RGB file use the followi
 
 You can view the raw RGB (PAL) output from the comb filter using the following command:
 
-`display -size 922x572 -depth 16 rgb:output.rgb`
+`display -size 922x576 -depth 16 rgb:output.rgb`
 
 # Converting the RGB output into standard format pictures and video
 
 To convert NTSC video into a series of PNG frames use the following example command:
 
-`convert -size 754x482 -depth 16 rgb:outputntsc.rgb ~/decodeout/frame$i.png`
+`convert -size 754x486 -depth 16 rgb:outputntsc.rgb ~/decodeout/frame$i.png`
 
 The example is similar for PAL:
 
-`convert -size 922x572 -depth 16 rgb:outputpal.rgb ~/decodeout/frame$i.png`
+`convert -size 922x576 -depth 16 rgb:outputpal.rgb ~/decodeout/frame$i.png`
 
