@@ -15,10 +15,6 @@ So if, for example, your .tbc output file is test_video.tbc (and is NTSC):
 ```
 ld-process-vbi test_video.tbc (add in the VBI data and determine the field order)
 
-ld-process-ntsc test_video.tbc (add in white flag detection and 40-bit FM decode)
-
-ld-dropout-detect test_video.tbc (perform drop-out detection)
-
 ld-dropout-correct test_video.tbc test_video_doc.tbc (correct the dropouts and create a new .tbc)
 
 ld-analyse test_video_doc.tbc & (view the corrected .tbc)
@@ -29,8 +25,6 @@ ld-comb-ntsc test_video_doc.tbc test_video_doc.rgb (convert the .tbc to RGB 16-1
 For a PAL .tbc output file a typical sequence would be:
 ```
 ld-process-vbi test_video.tbc (add in the VBI data and determine the field order)
-
-ld-dropout-detect test_video.tbc (perform drop-out detection)
 
 ld-dropout-correct test_video.tbc test_video_doc.tbc (correct the dropouts and create a new .tbc)
 
@@ -45,6 +39,8 @@ Note that the VBI processing, NTSC processing, drop-out detection and correction
 ## ld-process-vbi
 This application examines the input TBC file and determines the available VBI data for each available frame.  The VBI data is stored as both the raw data value for the 3 VBI lines as well as a full decode of the VBI according to the IEC specifications.  The resulting information is written back into the JSON metadata file for the TBC output.
 
+For NTSC sources this application also processes items from the IEC NTSC specification that are specific to NTSC LaserDiscs such as 40-bit FM codes, white flags, etc.
+
 Syntax:
 
 ld-process-vbi \<options> \<input file name>
@@ -56,26 +52,12 @@ Available options are:
   --help - show help text
   
   --version - show version text
-  
 
-## ld-dropout-detect
-This application examines the input TBC file and performs drop-out detection on each of the available frames.  The detected drop-outs are written into the JSON metadata file for the TBC output.  Note: This application does not perform dropout correction and no change is made to the input TBC video.
-
-Syntax:
-
-ld-dropout-detect \<options> \<input file name>
-  
-Available options are:
-
-  --debug - Show full debug output
-    
-  --help - show help text
-  
-  --version - show version text
+  --correction - Perform automatic VBI frame number, time-code and sound mode correction (experimental).  Note: this will not function correctly on NTSC pull-down sources.  You must run ld-process-vbi on the TBC file without this option first to populate the required metadata.
   
 
 ## ld-dropout-correct
-This application uses the drop-out information in the JSON metadata file to perform dropout correction on the input TBC file and produces a new output file.
+This application uses the drop-out information in the JSON metadata file to perform dropout correction on the input TBC file and produces a new output file.  The current version of the corrector uses framing in order to provide inter-field correction.  Note that inter-field correction may not function correctly for NTSC pull-down sources.
 
 Syntax:
 
@@ -88,6 +70,8 @@ Available options are:
   --help - show help text
   
   --version - show version text
+
+  --reverse - Reverse the field order to second/first (default first/second)
 
 
 ## ld-comb-pal
@@ -105,7 +89,9 @@ Available options are:
 
   --length - Specify the maximum number of frames to process
 
-  --crop - Crop the video output to match the output of a VP415 LaserDisc player
+  --reverse - Reverse the field order to second/first (default first/second)
+
+  --blackandwhite - Output in black and white (only outputs Y and ignores UV)
     
   --help - show help text
   
@@ -130,22 +116,6 @@ Available options are:
   --version - show version text
 
 
-## ld-process-ntsc
-This application processes items from the IEC NTSC specification that are specific to NTSC LaserDiscs such as 40-bit FM codes, white flags, etc.
-
-Syntax:
-
-ld-process-ntsc \<options> \<input file name>
-  
-Available options are:
-
-  --debug - Show full debug output
-    
-  --help - show help text
-  
-  --version - show version text
-
-
 ## ld-comb-ntsc
 This application takes the NTSC TBC input video and colourises it.  Output is a sequence of RGB 16-16-16 video frames.
 
@@ -157,22 +127,38 @@ Available options are:
 
   --debug - Show full debug output
 
-  --filterdepth \<1 to 3> - 1D, 2D or 3D filtering
+  --3dfilter - Use 3D filtering (default is 2D)
 
   --blackandwhite - Output video frames in black and white
 
-  --noadaptive2d - Do not use adaptive 2D processing with 3D filter depth
+  --reverse - Reverse the field order to second/first (default first/second)
 
-  --noopticalflow - Do not use optical flow detection with 3D filter depth
+  --white - Use a 75% white-point (default is 100%)
 
-  --crop - Crop the output video to a typical LaserDisc player output
+  --oftest - Superimpose the optical flow map (generated for 3D processing) over the output RGB image (Note: this option is for testing purposes)
 
   --start - Specify the start frame
 
   --length - Specify the maximum number of frames to process
-
-  --black16IRE \<0 to 65535> - Override the black16IRE (from JSON)
     
   --help - show help text
   
   --version - show version text
+
+
+## ld-combine
+This application combines two TBC source files using quality and drop-out metadata to decide which source contains the best image data.  For lines containing dropouts the application will replace the whole line (if a perfect replacement is available) or the individual dropouts where replacement data is available in the secondary source.  Output is a new TBC file with dropout metadata for any dropouts that could not be replaced.
+
+Syntax:
+
+ld-combine \<options> \<primary file name> \<secondary file name> \<output file name>
+  
+Available options are:
+
+  --debug - Show full debug output
+    
+  --help - show help text
+  
+  --version - show version text
+
+  --reverse - Reverse the field order to second/first (default first/second)
