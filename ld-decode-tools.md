@@ -125,7 +125,7 @@ Available options are:
 
   --debug - Show full debug output
 
-  --3dfilter - Use 3D filtering (default is 2D)
+  --3d - Use 3D filtering (default is 2D)
 
   --blackandwhite - Output video frames in black and white
 
