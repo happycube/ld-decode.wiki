@@ -103,7 +103,7 @@ The VITS object contains data obtained by analysing the VITS field lines
 | ntscLine19Burst0IRE | real number | NTSC Line 19 Color burst level after TBC/scaling (typically lower than burst median) |
 | ntscLine19Burst70IRE | real number | NTSC Line 19 70IRE burst level |
 
-Note: This object is preliminary, fields may change after rev4.
+Note: This object is preliminary, and may change.  More metrics are likely in future releases.
 
 ## vbi
 
