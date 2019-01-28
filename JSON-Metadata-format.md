@@ -87,15 +87,23 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | audioSamples | Integer | The number of audio samples corresponding to the video field |
 
 
-## vits
+## vitsMetrics
 
-Note: The VITS object contains data obtained by analysing the VITS field lines
+The VITS object contains data obtained by analysing the VITS field lines
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| snr | real number | The Signal to Noise ratio for the field |
+| whiteSNR | real number | The Signal to Noise ratio of a white (100IRE) area of the field |
+| blackLineF1PreTBCIRE | real number | The field 1 black line IRE, before TBC/wow-flutter correction |
+| blackLineF2PreTBCIRE | real number | The field 2 black line IRE, before TBC/wow-flutter correction |
+| blackLineF1PostTBCIRE | real number | The field 1 black line IRE, before TBC/wow-flutter correction |
+| blackLineF2PostTBCIRE | real number | The field 2 black line IRE, after TBC/wow-flutter correction |
+| blackLineF1PSNR | real number | The field 1 black line PSNR (not conventional SNR) |
+| blackLineF2PSNR | real number | The field 2 black line PSNR (not conventional SNR) |
+| ntscLine19Burst0IRE | real number | NTSC Line 19 Color burst level after TBC/scaling (typically lower than burst median) |
+| ntscLine19Burst70IRE | real number | NTSC Line 19 70IRE burst level |
 
-Note: This object is incomplete; more fields will be added.
+Note: This object is preliminary, fields may change after rev4.
 
 ## vbi
 
