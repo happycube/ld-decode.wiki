@@ -102,6 +102,7 @@ The VITS object contains data obtained by analysing the VITS field lines
 | blackLineF2PSNR | real number | The field 2 black line PSNR (not conventional SNR) |
 | ntscLine19Burst0IRE | real number | NTSC Line 19 Color burst level after TBC/scaling (typically lower than burst median) |
 | ntscLine19Burst70IRE | real number | NTSC Line 19 70IRE burst level |
+| ntscWhiteFlagSNR | real number | The Signal to Noise ratio of the white flag, if it exists in this frame |
 
 Note: This object is preliminary, and may change.  More metrics are likely in future releases.
 
