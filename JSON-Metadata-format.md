@@ -96,7 +96,7 @@ The VITS object contains data obtained by analysing the VITS field lines
 | whiteSNR | real number | The Signal to Noise ratio of a white (100IRE) area of the field |
 | blackLineF1PreTBCIRE | real number | The field 1 black line IRE, before TBC/wow-flutter correction |
 | blackLineF2PreTBCIRE | real number | The field 2 black line IRE, before TBC/wow-flutter correction |
-| blackLineF1PostTBCIRE | real number | The field 1 black line IRE, before TBC/wow-flutter correction |
+| blackLineF1PostTBCIRE | real number | The field 1 black line IRE, after TBC/wow-flutter correction |
 | blackLineF2PostTBCIRE | real number | The field 2 black line IRE, after TBC/wow-flutter correction |
 | blackLineF1PSNR | real number | The field 1 black line PSNR (not conventional SNR) |
 | blackLineF2PSNR | real number | The field 2 black line PSNR (not conventional SNR) |
