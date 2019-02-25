@@ -103,8 +103,12 @@ The VITS object contains data obtained by analysing the VITS field lines
 | ntscLine19Burst0IRE | real number | NTSC Line 19 Color burst level after TBC/scaling (typically lower than burst median) |
 | ntscLine19Burst70IRE | real number | NTSC Line 19 70IRE burst level |
 | ntscWhiteFlagSNR | real number | The Signal to Noise ratio of the white flag, if it exists in this frame |
+| ntscFXLine19ColorPhase | real number | The field X color phase |
+| ntscFXLine19ColorRawSNR | real number | The field X raw SNR.  This is unfiltered and should be lower than any post-processing chroma SNR |
+| ntscFXLine19ColorPhase | real number | The "3D comb filtered" color phase |
+| ntscLine19ColorRawSNR | real number | The "3D comb filtered" raw SNR.  This is higher than the per-field values, but still should be below real-world chroma SNR. |
 
-Note: This object is preliminary, and may change.  More metrics are likely in future releases.
+Note: This object is preliminary, and may change.  More metrics are likely in future releases.  Lines after ntscWhiteFlagSNR are rev5 additions.
 
 ## vbi
 
