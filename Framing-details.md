@@ -4,13 +4,17 @@
 
 Common background for both NTSC and PAL:
 
-The VSYNC period begins and ends with six equalizing pulses, which are basically half lines (2.3-2.35usec sync pulses, followed by .5H-2.3xusec of 0IRE)
+The VSYNC period consists of these three components:
 
-Then there are six main vertical sync pulses (also called broad pulses [DOC:TEK:glossary], which are .5H-4.7usec long each.
+- A set of equalizing pulses, which are basically half-lines.  (2.3-2.35usec of sync pulse, then 0IRE for the rest of the .5H)
 
-After the last six equalizing pulses, there are then several vertical interval lines that are not displayed, and which are used for test signals and laserdisc metadata.
+- A set of vertical sync pulses, which contain "broad pulses" that are .5H - 4.7usec long, followed by 4.7usec at 0IRE.
 
-Interlacing/field order is determined by where the first and last equalization pulses are relative to their respective display lines.
+- One more set of equalizing pulses.
+
+After the last  equalizing pulses, there are then several vertical interval lines that are not displayed, which have vertical interval test signals and laserdisc metadata.
+
+Interlacing/field order is determined by where the VSYNC block is relative to the field's actual display lines.
 
 ### Terms
 
@@ -22,6 +26,7 @@ Field ordering and line number counting gets very confusing, especially since PA
 
 ### NTSC
 
+- Each set of equalization and vsync pulses are 6 cycles (3H) long.
 - Line numbering begins with the equalization pulse 1H after the last display HSYNC.
 - The first field has it's final EQ pulse at 9.5H, second at 9.0H.
 - Vertical blank interval is officially 20H.
@@ -35,6 +40,7 @@ For color NTSC, there is a 4 field sequence:  (table goes here)
 
 ### PAL
 
+- Each set of equalization and vsync pulses are 5 cycles (2.5H) long.
 - Line counting begins with the first vertical sync pulse.
   - The first field has it's final EQ pulse at 5.5H (ld-decode: 7.5H)
   - And the second at line 318 (ld-decode: 8H)
