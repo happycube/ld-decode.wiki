@@ -4,15 +4,17 @@
 
 Common background for both NTSC and PAL:
 
-- A normal line starts with a 4.7usec HSYNC pulse, followed by the front porch and color burst, ending with the back porch.
-- The vertical sync period begins and ends with equalization pulses, which are essentially half-lines.  The HSYNC pulse is 2.3usec for NTSC, 2.35 for PAL.
-- The main vertical sync pulses are basically the inverse of the equalization pulses.
-- Interlacing/field order is determined by where the first and last equalization pulses are relative to their respective display lines.
+The VSYNC period begins and ends with six equalizing pulses, which are basically half lines (2.3-2.35usec sync pulses, followed by .5H-2.3xusec of 0IRE)
+
+Then there are six main vertical sync pulses (also called broad pulses [DOC:TEK:glossary], which are .5H-4.7usec long each.
+
+After the last six equalizing pulses, there are then several vertical interval lines that are not displayed, and which are used for test signals and laserdisc metadata.
+
+Interlacing/field order is determined by where the first and last equalization pulses are relative to their respective display lines.
 
 ### Terms
 
-- #H - a multiple of the regular horizontal frequency.
-
+- [number]H - a multiple of the regular horizontal frequency.
 
 ## Standard-specific details
 
@@ -21,33 +23,47 @@ Field ordering and line number counting gets very confusing, especially since PA
 ### NTSC
 
 - Line numbering begins with the equalization pulse 1H after the last display HSYNC.
-- The first field has an EQ pulse at 9.5H.
+- The first field has it's final EQ pulse at 9.5H, second at 9.0H.
+- Vertical blank interval is officially 20H.
   
 For color NTSC, there is a 4 field sequence:  (table goes here) 
 
-Field 1: First field, positive chroma phase at on even lines
-Field 2: Second field, negative chroma phase at on even lines
-Field 3: First field, negative chroma phase at on even lines
-Field 4: Second field, positive chroma phase at on even lines
+- Field 1: First field, positive chroma phase at on even lines
+- Field 2: Second field, negative chroma phase at on even lines
+- Field 3: First field, negative chroma phase at on even lines
+- Field 4: Second field, positive chroma phase at on even lines
 
 ### PAL
 
 - Line counting begins with the first vertical sync pulse.
+  - The first field has it's final EQ pulse at 5.5H (ld-decode: 7.5H)
+  - And the second at line 318 (ld-decode: 8H)
 
-
-There is an 8 field chroma burst sequence, but detecting that in ld-decode is not implemented yet.
+There is an 8 field chroma burst sequence, but detecting that in ld-decode is not implemented yet.  The PAL colour burst system is much more sophisticated than NTSC's.  Page 22 of [SPEC:CCIR] has details.
 
 ## ld-decode rev5 implementation details
 
-- For line counting purposes in ld-decode, the equalization pulses in the middle of a line (including/especially the one in the middle of the first/last displayed lines) are ignored.
+The framer code takes (at least some) advantage of the fact that unlike an LD player, a field can be processed as a whole.
 
+- Internally the NTSC line numbering system is used, with line 0 set to the last line in the previous field.
+  - This is corrected on output for PAL.
+  
+- The framing code expects the last 2-3 lines of the previous field through the VSYNC of the next field.  If this is not found, field decoding is aborted and the next seek address given will read the appropriate data.
+  
+### Frame detection/framing overview
 
+First a list of sync pulses is built up using numpy magic, which consists of areas between -20 to -50IRE (NTSC, PAL is similar).  This filters out spikes and dropouts.  Then a search within those is made for core VSYNC blocks.
+
+Once the (assumed) beginning and ending areas of the two VSYNCs are found, distance comparisons are made between them.  (This should allow for stable decoding as long as any two of the four edges are correct.)  Refinement is then made based on the actual line length between the two.
+
+Then the list of sync pulses can be processed.  Any valid pulses are added to a dictionary, which is then passed to further refinement stages - -20IRE zero crossing, then color burst (NTSC) or pilot (PAL) fine alignment.
 
 ## References
 
-- CCIR 624-4: https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BT.624-4-1990-PDF-E.pdf
+- [SPEC:CCIR] CCIR 624-4: https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BT.624-4-1990-PDF-E.pdf
 (includes data for both NTSC and PAL framing)
 
-- Video Demystified (1st edition is best for analog, but later ones are easier to get digitally...)
+- [DOC:TEK] Tektronix "NTSC Systems/Television Measurements" - contains lots of good info, including the official NTSC specs as an appendix.  A similar one exists for PAL but is less comprehensive and the diagrams are all pixelated.
 
+- [BOOK:VDEM] Video Demystified (1st edition is best for analog, but later ones are easier to get digitally...)
 
