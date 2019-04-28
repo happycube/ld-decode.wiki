@@ -62,6 +62,8 @@ First a list of sync pulses is built up using numpy magic, which consists of are
 
 Once the (assumed) beginning and ending areas of the two VSYNCs are found, distance comparisons are made between them.  (This should allow for stable decoding as long as any two of the four edges are correct.)  Refinement is then made based on the actual line length between the two.
 
+(If it turns out more anchor points are needed, I can add the beginning and ending of the equalization cycles, but I don't think it'll come to that... yet.)
+
 Then the list of sync pulses can be processed.  Any valid pulses are added to a dictionary, which is then passed to further refinement stages - -20IRE zero crossing, then color burst (NTSC) or pilot (PAL) fine alignment.
 
 ## References
