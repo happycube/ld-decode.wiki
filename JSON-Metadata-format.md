@@ -89,19 +89,24 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 
 ## vitsMetrics
 
-The VITS object contains data obtained by analysing the VITS field lines.  Fx means that there is an entry for both fields 1 and 2.
+The VITS object contains data obtained by analysing the VITS field lines.  Not all data is available in all fields (i.e. white* on NTSC)
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | whiteSNR | real number | The Signal to Noise ratio of a white (100IRE) area of the field |
-| blackLineFxPreTBCIRE | real number | The field X black line IRE, before TBC/wow-flutter correction |
-| blackLineFxPostTBCIRE | real number | The field X black line IRE, after TBC/wow-flutter correction |
-| blackLineFxPSNR | real number | The field X black line PSNR (not conventional SNR) |
+| whiteIRE | real number | The IRE level of the white sample, compared to the standard |
+| whiteRFLevel | real number | The RF level of the white sample |
+| greySNR | real number | The Signal to Noise ratio of a grey (50IRE) area of the field |
+| greyIRE | real number | The IRE level of the grey sample, compared to the standard |
+| greyRFLevel | real number | NTSC ONLY: The RF level of the grey sample |
+| blackLinePreTBCIRE | real number | Black line IRE, before TBC/wow-flutter correction |
+| blackLinePostTBCIRE | real number | Black line IRE, after TBC/wow-flutter correction |
+| blackLinePSNR | real number | Black line PSNR (not conventional SNR) |
 | ntscLine19Burst0IRE | real number | NTSC Line 19 Color burst level after TBC/scaling (typically lower than burst median) |
 | ntscLine19Burst70IRE | real number | NTSC Line 19 70IRE burst level |
 | ntscWhiteFlagSNR | real number | The Signal to Noise ratio of the white flag, if it exists in this frame |
-| ntscFxLine19ColorPhase | real number | The field X color phase |
-| ntscFxLine19ColorRawSNR | real number | The field X raw SNR.  This is unfiltered and should be lower than any post-processing chroma SNR, since it is ~3.59Mhz and on-disk chroma is never above 2Mhz. |
+| ntscLine19ColorPhase | real number | The field X color phase |
+| ntscLine19ColorRawSNR | real number | The field X raw SNR.  This is unfiltered and should be lower than any post-processing chroma SNR, since it is ~3.59Mhz and on-disk chroma is never above 2Mhz. |
 | ntscLine19ColorPhase | real number | The "3D comb filtered" color phase, usually an average of the two fields' |
 | ntscLine19ColorRawSNR | real number | The "3D comb filtered" raw SNR.  This is higher than the per-field values, but still should be below real-world chroma SNR. |
 
