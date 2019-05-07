@@ -119,10 +119,6 @@ The VITS object contains data obtained by analysing the VITS field lines.  Not a
 | ntscLine19Color3DRawSNR | real number | The "3D comb filtered" raw SNR (second field only).  This is higher than the per-field values, but still should be below real-world chroma SNR. |
 | palVITSBurst50Level | real number | PAL VITS 50IRE color burst level |
 
-    qreal syncLevelPSNR;
-    qreal syncRFLevel;
-
-
 Note: This object is preliminary, and may change.  (This reflects the expected fields in rev4.7/rev5.)
 
 ## vbi
