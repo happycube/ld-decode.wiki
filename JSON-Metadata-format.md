@@ -96,7 +96,7 @@ The VITS object contains data obtained by analysing the VITS field lines.  Not a
 | whiteSNR | real number | The Signal to Noise ratio of a white (100IRE) area of the field |
 | whiteIRE | real number | The IRE level of the white sample, compared to the standard |
 | whiteRFLevel | real number | The RF level of the white sample |
-| greySNR | real number | The Signal to Noise ratio of a grey (50IRE) area of the field |
+| greyPSNR | real number | The Peak Signal to Noise ratio of a grey (50IRE) area of the field |
 | greyIRE | real number | The IRE level of the grey sample, compared to the standard |
 | greyRFLevel | real number | NTSC ONLY: The RF level of the grey sample |
 | blackLinePreTBCIRE | real number | Black line IRE, before TBC/wow-flutter correction |
