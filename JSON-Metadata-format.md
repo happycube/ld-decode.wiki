@@ -102,6 +102,13 @@ The VITS object contains data obtained by analysing the VITS field lines.  Not a
 | blackLinePreTBCIRE | real number | Black line IRE, before TBC/wow-flutter correction |
 | blackLinePostTBCIRE | real number | Black line IRE, after TBC/wow-flutter correction |
 | blackLinePSNR | real number | Black line PSNR (not conventional SNR) |
+| blackLineRFLevel | real number | The RF level of the black line sample |
+| syncLevelPSNR | real number | Sync sample PSNR (not conventional SNR) |
+| syncRFLevel | real number | The RF level of the sync sample |
+| blackLineRFLevel | real number | The RF level of the black line sample |
+| syncToBlackRFRatio | real number | Ratio between sync and black RF signal level |
+| syncToWhiteRFRatio | real number | Ratio between sync and white RF signal level |
+| blackToWhiteRFRatio | real number | Ratio between black and white RF signal level |
 | ntscWhiteFlagSNR | real number | The Signal to Noise ratio of the white flag, if it exists in this field |
 | ntscWhiteFlagRFLevel | real number | The RF level of the white flag, if it exists in this field |
 | ntscLine19Burst0IRE | real number | NTSC Line 19 Color burst level after TBC/scaling |
@@ -110,6 +117,11 @@ The VITS object contains data obtained by analysing the VITS field lines.  Not a
 | ntscLine19ColorRawSNR | real number | The field X raw SNR.  This is unfiltered and should be lower than any post-processing chroma SNR, since it is ~3.59Mhz and on-disk chroma is never above 2Mhz. |
 | ntscLine19Color3DPhase | real number | The "3D comb filtered" color phase (second field only) |
 | ntscLine19Color3DRawSNR | real number | The "3D comb filtered" raw SNR (second field only).  This is higher than the per-field values, but still should be below real-world chroma SNR. |
+| palVITSBurst50Level | real number | PAL VITS 50IRE color burst level |
+
+    qreal syncLevelPSNR;
+    qreal syncRFLevel;
+
 
 Note: This object is preliminary, and may change.  (This reflects the expected fields in rev4.7/rev5.)
 
