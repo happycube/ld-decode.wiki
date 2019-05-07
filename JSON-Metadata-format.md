@@ -105,7 +105,6 @@ The VITS object contains data obtained by analysing the VITS field lines.  Not a
 | blackLineRFLevel | real number | The RF level of the black line sample |
 | syncLevelPSNR | real number | Sync sample PSNR (not conventional SNR) |
 | syncRFLevel | real number | The RF level of the sync sample |
-| blackLineRFLevel | real number | The RF level of the black line sample |
 | syncToBlackRFRatio | real number | Ratio between sync and black RF signal level |
 | syncToWhiteRFRatio | real number | Ratio between sync and white RF signal level |
 | blackToWhiteRFRatio | real number | Ratio between black and white RF signal level |
