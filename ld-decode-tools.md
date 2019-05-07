@@ -71,6 +71,8 @@ Available options are:
 
   --reverse - Reverse the field order to second/first (default first/second)
 
+  --intra - Force intra-field correction only (for NTSC pull-down sources and other odd mastering field orders)
+
 
 ## ld-comb-pal
 This application takes the PAL TBC input video and colourises it.  Output is a sequence of RGB 16-16-16 video frames.
