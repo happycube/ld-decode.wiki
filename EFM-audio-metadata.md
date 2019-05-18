@@ -75,8 +75,8 @@ Not supported
 | trackNumber | Number | The current track number |
 | point | Number | The current POINT value (see EMCA-130) |
 | x | Number | The current X value (see EMCA-130) |
-| trackTime | Number | The current track time in MM:SS:FF |
-| discTime | Number | The absolute disc time in MM:SS:FF |
+| trackTime | Number | The current track time in MM:SS.FF |
+| discTime | Number | The absolute disc time in MM:SS.FF |
 
 ### qData - qMode 2
 
