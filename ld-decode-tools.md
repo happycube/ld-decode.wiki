@@ -79,8 +79,10 @@ This application takes the PAL TBC input video and colourises it.  Output is a s
 
 Syntax:
 
-ld-comb-pal \<options> \<input TBC file name> \<output RGB file name>
+ld-comb-pal \<options> \<input TBC file name> (\<output RGB file name>)
   
+The output RGB file name is optional.  If omitted the output will be sent to stdout (for pipe-lining)
+
 Available options are:
 
   --debug - Show full debug output
@@ -121,8 +123,10 @@ This application takes the NTSC TBC input video and colourises it.  Output is a 
 
 Syntax:
 
-ld-comb-ntsc \<options> \<input TBC file name> \<output RGB file name>
+ld-comb-ntsc \<options> \<input TBC file name> (\<output RGB file name>)
   
+The output RGB file name is optional.  If omitted the output will be sent to stdout (for pipe-lining)
+
 Available options are:
 
   --debug - Show full debug output
