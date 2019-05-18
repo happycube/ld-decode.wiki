@@ -54,7 +54,7 @@ Objects are numbered sequentially starting from 0.
 | --- | --- | --- |
 | isAudio | boolean | A flag indicating if the data is audio (true) or data (false) |
 | isStereo | boolean | A flag indicating if the audio is stereo (true) or dual-mono (false) |
-| isNoPreemp | boolean | A flag indicating if the audio is preemphasized (true) or no emphasis (false) |
+| isNoPreemp | boolean | A flag indicating if the audio is not pre-emphasized (true) or pre-emphasized (false) |
 | isCopyProtected | boolean | A flag indicating if the audio is copy protected (true) or not (false) |
 
 ## qData
