@@ -94,6 +94,8 @@ Available options are:
   --reverse - Reverse the field order to second/first (default first/second)
 
   --blackandwhite - Output in black and white (only outputs Y and ignores UV)
+
+  --quiet - Suppress info and warning messages
     
   --help - show help text
   
@@ -144,6 +146,8 @@ Available options are:
   --start - Specify the start frame
 
   --length - Specify the maximum number of frames to process
+
+  --quiet - Suppress info and warning messages
     
   --help - show help text
   
