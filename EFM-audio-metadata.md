@@ -30,7 +30,7 @@ A field with a null or -1 value (for integers) should be considered as invalid.
 
 ## Object numbering
 
-VBI Frame numbers and sequential field numbers start from 1.  Scan-lines and field-lines start from 1 (i.e. a PAL decode contains scan-lines 1 to 625 and NTSC 1 to 525).  In both cases a value of 0 should be considered as invalid.
+Objects are numbered sequentially starting from 0.
 
 # Objects
 
