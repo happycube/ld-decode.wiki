@@ -24,7 +24,19 @@ PAL: `display -size 1135x313 -depth 16 gray:output.tbc`
 
 ## Other lddecode options
 ### Seeking
-The -S option attempts to seek to an exact frame #.  (-s is currently still used in conjunction for the starting raw location, and can be helpful when seeking in a full disk.)
+The --seek (-S) option attempts to seek to an exact frame #.  (--start is currently still used in conjunction for the starting raw location, and can be helpful when seeking in a full disk.)
+
+### EFM
+EFM (digital data/audio decoding) is selected by default.  Use --noEFM to disable EFM output when not required.
+
+### Analogue Audio
+Analogue audio is selected by default.  Use --daa to disable analogue PCM audio when not required.
+
+### Video drop-out detection
+Video drop-out detection is enabled by default.  Use --noDOD to disable when not required.
+
+### Halt on lead-out
+By default ld-decode will stop decoding when a lead-out field is detected (typically found at the end of a disc).  Use --ignoreleadout to disable this check.
 
 # Comb filter
 ## NTSC
