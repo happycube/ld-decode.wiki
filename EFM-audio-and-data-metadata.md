@@ -2,9 +2,9 @@
 
 The ld-decode project is made up of a series of tools which form a processing tool-chain for capturing, processing, analysing and combining LaserDisc RF samples.  In order for each tool in the chain to communicate in an efficient manner a JSON metadata file is used to store and communicate information about the capture and any data that has been determined.  Tools should (as appropriate) be able to accept metadata as well as output metadata.
 
-This document describes the metadata format to be used by all tools in the tool-chain.
+This document describes the metadata format to be used by tools processing decoded EFM output.
 
-The ld-process-efm tool processes eight-to-fourteen bit modulation data (decoded by ld-decode) into digital audio data in a raw PCM format.  The EFM data includes information about the audio track contained in the subcode channels.  This data is interpreted by ld-process-efm and is output into a JSON metadata file.  Note that this JSON metadata is not associated with the primary ld-decode JSON output (which is general purpose and used by all tools).
+The ld-process-efm tool processes eight-to-fourteen bit modulation data (decoded by ld-decode) into digital audio data in a raw PCM format as well as data.  The EFM metadata includes information about the audio track contained in the subcode channels; the EFM data metadata contains information about the data contained in the sector headers.  This data is interpreted by ld-process-efm and is output into a JSON metadata file.  Note that this JSON metadata is not associated with the primary ld-decode JSON output (which is general purpose and used by all tools).
 
 # Conventions
 
@@ -20,7 +20,9 @@ The ld-process-efm tool processes eight-to-fourteen bit modulation data (decoded
 
 ##  File names
 
-When producing a JSON metadata file the application/utility will use its output file extension with '.json' added.  For example, ld-process-efm producing a .pcm file will also produce a .pcm.json file containing the metadata.
+When producing an EFM audio JSON metadata file the application/utility will use its output file extension with 'subcode.json' added.  For example, ld-process-efm producing a .pcm file will also produce a .pcm.subcode.json file containing the metadata.
+
+When producing an EFM data metadata file the application/utility will use its output file extension with 'data.json' added.  For example, ld-process-efm producing a .dat file will also produce a .dat.data.json file containing the metadata.
 
 All metadata should be considered as optional.
 
@@ -34,7 +36,7 @@ Objects are numbered sequentially starting from 0.
 
 # Objects
 
-## metaData
+## Subcode metaData
 
 | **Name** | **Type** |
 | --- | --- |
@@ -75,8 +77,8 @@ Not supported
 | trackNumber | Number | The current track number |
 | point | Number | The current POINT value (see EMCA-130) |
 | x | Number | The current X value (see EMCA-130) |
-| trackTime | Number | The current track time in MM:SS.FF |
-| discTime | Number | The absolute disc time in MM:SS.FF |
+| trackTime | String | The current track time in MM:SS.FF |
+| discTime | String | The absolute disc time in MM:SS.FF |
 
 ### qData - qMode 2
 
@@ -89,3 +91,19 @@ Not supported
 ### qData - qMode 3
 
 Not supported
+
+## Data metadata
+
+| **Name** | **Type** |
+| --- | --- |
+| sector | Object sector |
+
+## sector
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| sectorNo | Number | The sequential number of the sector object |
+| mode | Number | The sector mode (see EMCA-130) |
+| address | String | The sector address in MM:SS.FF |
+| isCorrected | Boolean | true = the sector was error corrected, false = the sector was valid on disc |
+
