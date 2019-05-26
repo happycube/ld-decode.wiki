@@ -173,4 +173,29 @@ Available options are:
 
   --reverse - Reverse the field order to second/first (default first/second)
 
+## ld-process-efm
+This application processes the .efm output from ld-decode into either digital audio or data.  The application implements both audio and data error detection and correction.  Audio output is a stereo 44.1KHz 16-bit PCM file.
+
+Syntax:
+
+ld-process-efm \<options>
+  
+Available options are:
+
+  --debug - Show full debug output
+    
+  --help - show help text
+  
+  --version - show version text
+
+  --verbose - Show verbose debug of the F3 level framing
+
+  --input <filename> - the input EFM file
+
+  --audio <filename> - output audio data to the specified file
+
+  --data <filename> - output data to the specified file
+
+  --log <filename> - output debug to the specified log file
+
 
