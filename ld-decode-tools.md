@@ -91,6 +91,8 @@ Available options are:
 
   --length - Specify the maximum number of frames to process
 
+  --threads - Specify the number of processing threads (default is 32)
+
   --reverse - Reverse the field order to second/first (default first/second)
 
   --blackandwhite - Output in black and white (only outputs Y and ignores UV)
