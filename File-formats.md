@@ -29,11 +29,18 @@ The following file sizes show the typical disc usage consumed by an end-to-end c
 
 The following commands can be used to perform FLAC compression of .lds files (produced by the capture application):
 
-Encode:
+encode: 
+`dddconv -u -i ralf.lds |  ffmpeg -f s16le -ar 40k -ac 1 -i - -compression_level 11 ralf.raw.oga`
+
+decode: 
+
+`ffmpeg -i ralf.raw.oga -f s16le -c:a pcm_s16le - | dddconv -p -o ralf.lds`
+
+Encode w/FLAC app (may cause data corruption):
 
 `dddconv -u -i ralf.lds | ffmpeg -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 11 ralf.raw.oga`
 
-Decode:
+Decode w/FLAC app (may cause data corruption):
 
 `flac -d --force-raw-format --endian=little --sign=signed --output-name=- ralf.oga | dddconv -p -o ralf.oga.lds`
 
