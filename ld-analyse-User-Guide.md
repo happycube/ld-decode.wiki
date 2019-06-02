@@ -128,7 +128,7 @@ The Window menu contains 7 options.
 
 The help menu contains one option.
 
-https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_help-menu.png
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_help-menu.png)
 
 ## About
 
