@@ -32,6 +32,20 @@ The decoded frame is made up of several distinct areas.  The following diagram s
 
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_area-labels.png)
 
+## Highlight dropouts
+
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_do-highlighted.png)
+
+## Show active video extent
+
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_video-extent.png)
+
+## Reverse field order
+
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_fieldorder_normal.png)
+
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_fieldorder_rev.png)
+
 # The File menu
 
 The file menu contains 4 options.
