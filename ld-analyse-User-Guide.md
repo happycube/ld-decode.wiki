@@ -28,6 +28,10 @@ The displayed frame (source or comb-filtered) is made up of two fields that form
 
 The main window shows information about the first and second field including the field number, the 'sync conf' (a measure of how confident ld-decode was that the sync decoding was accurate), the number of drop-outs (temporary loss of signal from the LaserDisc), the drop-out length and the VBI raw data (from field lines 16 to 17).
 
+The decoded frame is made up of several distinct areas.  The following diagram shows the location of the main areas (please see the PAL and NTSC specification documents for more detailed descriptions of the frame contents):
+
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_area-labels.png)
+
 # The File menu
 
 The file menu contains 4 options.
@@ -66,17 +70,45 @@ The Window menu contains 7 options.
 
 ## Line scope
 
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_osc-yc.png)
+
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_osc-yc-no-do.png)
+
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_osc_y.png)
+
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_osc-c.png)
+
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_osc-all.png)
+
 ## VBI
+
+### Original specification VBI
+
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_vbi-original.png)
+
+## Amendment 2 specification VBI
+
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_vbi-amend2.png)
 
 ## NTSC
 
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_ntsc-specific.png)
+
 ## Video metadata
+
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_video-metadata.png)
 
 ## VITS Metrics
 
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_vits.png)
+
 ## Dropout analysis
 
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_DO-analysis.png)
+
 ## SNR analysis
+
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_snr.png)
 
 # The Help menu
 
