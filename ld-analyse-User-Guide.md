@@ -34,17 +34,27 @@ The decoded frame is made up of several distinct areas.  The following diagram s
 
 ## Highlight dropouts
 
+Dropouts are temporary losses of signal caused by dirt, damage, scratches or other defects on the originally sampled LaserDisc.  ld-decode detects areas of dropouts during the decoding process.  These detected areas are shown in the currently selected frame.  Red lines represent drop-outs in the first field of the frame and blue lines represent drop-outs in the second field.
+
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_do-highlighted.png)
 
 ## Show active video extent
+
+The 'show active video extent' option overlays two rectangles on the currently selected frame.  The largest box represents the expected visible area of the frame based on the PAL or NTSC timings provided by the appropriate specification.  The smaller box represents the maximum possible viewing area of the Philips VP415 LaserDisc player (used by the BBC Domesday LaserDisc system). 
 
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_video-extent.png)
 
 ## Reverse field order
 
+Some NTSC discs are mastered with the expected field order reversed.  This causes ld-analyse to combine the wrong fields and the resulting frame is a mix of two adjacent frames:
+
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_fieldorder_normal.png)
 
+For discs mastered with reversed field-order, select the 'reverse field order' option to inform ld-analyse that the field order should be corrected:
+
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_fieldorder_rev.png)
+
+Note that switching the field order will cause ld-analyse to return to the first frame of the TBC file.
 
 # The File menu
 
