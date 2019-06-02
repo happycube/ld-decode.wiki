@@ -28,5 +28,64 @@ The displayed frame (source or comb-filtered) is made up of two fields that form
 
 The main window shows information about the first and second field including the field number, the 'sync conf' (a measure of how confident ld-decode was that the sync decoding was accurate), the number of drop-outs (temporary loss of signal from the LaserDisc), the drop-out length and the VBI raw data (from field lines 16 to 17).
 
+# The File menu
 
+The file menu contains 4 options.
 
+## Open TBC file
+
+This option opens a new TBC file as described above.
+
+## Save frame as PNG
+
+This option saves the currently selected frame as a PNG image.  The image saved contains both the visible and non-visible frame image.  The option saves the currently displayed image (however, drop-out highlighting and visible extent borders are not included).
+
+## Save VITS as CSV
+
+The TBC file typically contains a large amount of data collected by ld-decode from the VITS (Vertical Interval Test Signals) that can be used to assist with the analysis of decoded LaserDiscs.  ld-analyse supports visualising some of the VITS data but, for more detailed analysis, this option saves the VITS metadata (for the entire TBC) as a comma-separated values (CSV) file, suitable for import into a spreadsheet application.
+
+## Exit
+
+This option quits ld-analyse and closes all windows.
+
+# The View Menu
+
+The view menu contains the one option.
+
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_view-menu.png)
+
+## 1:1 Frame Size
+
+The 1:1 Frame Size option causes the main window to resize the frame viewer to the actual size of the captured frame (i.e. a 1:1 pixel representation).  The frame view can be resized by resizing the window up to the extents of the available display.  Selecting this option will return the view to the default 1:1 size.
+
+# The Window Menu
+
+The Window menu contains 7 options.
+
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_window-menu.png)
+
+## Line scope
+
+## VBI
+
+## NTSC
+
+## Video metadata
+
+## VITS Metrics
+
+## Dropout analysis
+
+## SNR analysis
+
+# The Help menu
+
+The help menu contains one option.
+
+https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_help-menu.png
+
+## About
+
+The about option displays a window containing details about the ld-analyse application.
+
+![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_about.png)
