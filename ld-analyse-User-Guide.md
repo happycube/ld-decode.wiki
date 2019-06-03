@@ -126,11 +126,44 @@ If you select YC and Y or C, the YC line will dim to allow easier viewing of the
 
 ## VBI
 
+The VBI (Vertical Banking Interval) contains a number of metadata fields providing information about the current frame and LaserDisc such as frame number, audio type and disc type.
+
+* Disc type - CAV or CLV
+* Picture number - The current frame number (only for CAV discs)
+* CLV time code - The current time code (only for CLV discs)
+* Chapter number - The current chapter number
+* Lead in - a special flag found at the start of LaserDiscs
+* Lead out - a special flag found at the end of LaserDiscs
+* User code - a code included by the mastering process
+* Picture stop code - a flag indicating the player should pause on the current frame
+
 ### Original specification VBI
+
+The original specification VBI tab shows the interpretation of the raw VBI data according to the original LaserDisc specification.  This generally applies to very early LaserDiscs (pre-1986).
+
+* CX - CX audio mode is on/off
+* Disc size - 12 or 8 inches
+* Disc side - 1 or 2
+* Teletext - True if teletext is present anywhere on the disc
+* Programme dump - Not defined
+* FM/FM Multiplex - Not defined
+* Digital - Not defined
+* Sound mode - Mainly mono, stereo or bilingual (dual-mono)
+* Parity correct - a parity flag for the VBI (programme status part only)
 
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_vbi-original.png)
 
 ## Amendment 2 specification VBI
+
+The amendment 2 tab shows the VBI according to the amendment 2 version of the LaserDisc specifications (and generally covers most LaserDiscs).
+
+* CX - CX audio mode is on/off
+* Disc size - 12 or 8 inches
+* Disc side - 1 or 2
+* Teletext - True if teletext is present anywhere on the disc
+* Copy allowed - True if copying is allowed
+* Standard video - True if main content is standard video
+* Sound mode - Mainly mono, stereo or bilingual (dual-mono)
 
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_vbi-amend2.png)
 
