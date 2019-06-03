@@ -109,6 +109,8 @@ This GUI application provides a range of features for examining TBC output inclu
 
 Note: The input file name is optional (you can either specify it from the command line or using the GUI once the application is running).
 
+For more information about ld-analyse please see the [ld-analyse User Guide](https://github.com/happycube/ld-decode/wiki/ld-analyse-User-Guide)
+
 Syntax:
 
 ld-analyse \<options> \<input TBC file name>
