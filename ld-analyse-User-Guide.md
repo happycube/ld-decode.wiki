@@ -181,9 +181,18 @@ The amendment 2 tab shows the VBI according to the amendment 2 version of the La
 
 ## Dropout analysis
 
+The dropout analysis window shows a graph of dropouts detected in the whole TBC file.  The dropouts are averaged over multiple fields to simplify the view (the number of fields used per average increases as the total number of fields increases).  The graph shows the dropouts on the X axis (represented by the total length in picture 'dots' of all detected dropouts in the field) and the field number on the Y axis:
+
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_DO-analysis.png)
 
 ## SNR analysis
+
+The SNR analysis window shows the reported black peak SNR across the whole TBC video file.  SNR (Signal to Noise Ratio) gives a view of the quality of the original disc (and the capture player).  Higher values represent a better source signal.
+
+* 36-40 - Good signal
+* 30-36 - Ok signal
+* 25-30 - Poor signal
+* 25 and below - rotten or badly damaged disc
 
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_snr.png)
 
