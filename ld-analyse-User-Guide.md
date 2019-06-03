@@ -169,13 +169,30 @@ The amendment 2 tab shows the VBI according to the amendment 2 version of the La
 
 ## NTSC
 
+The NTSC specific window shows TBC metadata (if present) that is only available on NTSC discs.  For each data the value is shown as first field/second field.
+
+* FM Code data - The raw data from the 40-bit FM code
+* First field flag - True if the field is a first field
+* White flag - White if the field has a white flag, otherwise black
+
+Note: White flag is used by some early NTSC discs and is not typically reliable.
+
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_ntsc-specific.png)
 
 ## Video metadata
 
+The video metadata window shows some ld-decode specific metadata:
+
+numberOfSequentialFields - The total number of fields available in the TBC file
+isSourcePal - True if source video is PAL, false if NTSC
+white16IRE - The IRE of the white level (as a 16-bit number)
+black16IRE - The IRE of the black level (as a 16-bit number)
+
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_video-metadata.png)
 
 ## VITS Metrics
+
+For details of the VITS Metrics fields please see the JSON metadata description for ld-decode.
 
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_vits.png)
 
@@ -189,10 +206,12 @@ The dropout analysis window shows a graph of dropouts detected in the whole TBC 
 
 The SNR analysis window shows the reported black peak SNR across the whole TBC video file.  SNR (Signal to Noise Ratio) gives a view of the quality of the original disc (and the capture player).  Higher values represent a better source signal.
 
-* 36-40 - Good signal
-* 30-36 - Ok signal
+* 35-40 - Good signal
+* 30-35 - Ok signal
 * 25-30 - Poor signal
 * 25 and below - rotten or badly damaged disc
+
+Generally the signal will be worst at the beginning of a disc (due to the MTF effect on the optics) and then reach a peak quality around frame 15,000.  Some discs exhibit quality loss towards the end of the disc (as this area is most likely damaged by both handling and edge-rot issues).
 
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_snr.png)
 
