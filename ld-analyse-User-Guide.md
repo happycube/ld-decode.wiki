@@ -94,13 +94,33 @@ The Window menu contains 7 options.
 
 ## Line scope
 
+The line scope provides an oscilloscope style view of a video line.  The current video line can be selected by clicking on the current frame (this will also open the line scope window if required).  Once the line scope window is open you can also use the 'previous' and 'next' buttons to select another line or simply type the required line in the spin-box provided.
+
+The view is divided into sections by several vertical lines.  The sections are as follows:
+
+* Pilot/Vertical Sync
+* Colour burst
+* Front-porch
+* Visible line
+* Back porch
+
+The YC tick-box shows the combined Y (Luminance) and C (Chrominance) values (the combined YC signal is the actual signal present in the original TBC video):
+
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_osc-yc.png)
+
+The 'dropouts' tick-box will highlight any drop-outs detected on the line in red (in the YC view).  Unticking this box removes the highlighting:
 
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_osc-yc-no-do.png)
 
+The Y tick-box filters the original signal to present just the Luminance signal:
+
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_osc_y.png)
 
+The C tick-box filters the original signal to present just the Chrominance signal:
+
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_osc-c.png)
+
+If you select YC and Y or C, the YC line will dim to allow easier viewing of the sub-signals:
 
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_osc-all.png)
 
