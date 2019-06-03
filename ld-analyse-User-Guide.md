@@ -104,6 +104,8 @@ The view is divided into sections by several vertical lines.  The sections are a
 * Visible line
 * Back porch
 
+The top horizontal line represents the expected white-level IRE and the bottom horizontal line represents the expected black level IRE.
+
 The YC tick-box shows the combined Y (Luminance) and C (Chrominance) values (the combined YC signal is the actual signal present in the original TBC video):
 
 ![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_osc-yc.png)
