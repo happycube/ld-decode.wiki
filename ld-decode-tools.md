@@ -1,5 +1,5 @@
 # ld-decode-tools
-ld-decode-tools is a suite of applications for processing the .tbc output from ld-decode.  The tools enable various processing of the LaserDisc including VBI, 40-bit FM code, White-Flag, dropout detection/correction and comb filtering.  The ld-decode-tools use a JSON based metadata file to store and communicate information about the .tbc.  Details of the JSON format can be found on the ld-decode wiki pages.
+ld-decode-tools is a suite of applications for processing the .tbc output from ld-decode.  The tools enable various processing of the LaserDisc including VBI, 40-bit FM code, White-Flag, dropout detection/correction and comb filtering.  The ld-decode-tools use a JSON based metadata file to store and communicate information about the .tbc.  Details of the JSON format can be found on the [JSON Metadata format](https://github.com/happycube/ld-decode/wiki/JSON-Metadata-format) wiki pages.
 
 
 # Installation
