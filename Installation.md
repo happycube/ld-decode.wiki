@@ -9,6 +9,8 @@ Open a terminal and enter the following commands:
 
 `pip3 install numpy pandas scipy matplotlib`
 
+Note: As of rev6 the pandas library is no longer required (but is needed if you are installing rev5.1 or previous)
+
 `mkdir ~/github`
 
 `cd ~/github`
