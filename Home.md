@@ -2,7 +2,7 @@
 
 Welcome to the ld-decode Wiki.
 
-ld-decode is an open-source effort to provide a "software defined LaserDisc player".  The project aims to take raw RF captures of LaserDiscs (produced by the [Domesday Duplicator](https://www.domesday86.com/?page_id=978) hardware and software) and decode the RF back into usable component parts such as video, analogue audio and, eventually, digital data and audio too.
+ld-decode is an open-source effort to provide a "software defined LaserDisc player".  The project aims to take raw RF captures of LaserDiscs (produced by the [Domesday Duplicator](https://www.domesday86.com/?page_id=978) hardware and software) and decode the RF back into usable component parts such as video, analogue audio and digital data and audio too.
 
 The decoding process (like a real LaserDisc player) is a multi-stage process.  The raw RF must be demodulated (from the original FM signal) and filtered into video, audio and EFM data.  This data is then framed and passed through a digital time-base correction (TBC) process which attempts to remove errors caused by the mechanical nature of a LaserDisc player during capture.
 
