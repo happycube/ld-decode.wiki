@@ -55,7 +55,7 @@ The `-flags +ildct+ilme` force x264 to encode native interlaced (using interlace
 
 # Complete ffmpeg examples
 
-My two current favourites for a crf 18 encode (which is what I usually use for viewing copies) would be : 
+Two current favourites for a crf 18 encode (which is recommended for viewing copies of material) would be: 
 
 `ffmpeg -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -i "input.rgb"  -pix_fmt yuv420p -vcodec libx264 -crf 18 -flags +ildct+ilme -aspect 768:576 "output.576i25.mp4"`
 
