@@ -24,12 +24,12 @@ To convert RGB48 (aka RGB 16-16-16) to playable video you need to do two or thre
 
 These three subjects are covered in more detail below.
 
-# Telling ffmpeg about the input format
+## Telling ffmpeg about the input format
 
 `ffmpeg -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -I "input.rgb"`
 This will take a PAL 'input.rgb' source - tell it the source is raw video, at 25 frames per second, in RGB48 format and 928x576 resolution
 
-# Telling ffmpeg if/how you want to process the video
+## Telling ffmpeg if/how you want to process the video
 
 `-vf "w3fdif=complex:all"` (or `-filter:v "w3fdif=complex:all"` in the new nomenclature) will do a BBC R&D Weston 3-field deinterlace - taking the 576i25 (i.e. 50 x 288 line fields sampled 1/50th second apart) and create a 576p50 (i.e. 50 x 576 line frames)  Complex forces it to use the complex VT co-efficients, all forces it to deinterlace all frames (not just those flagged as interlaced - which the rawvideo won't be)  This is only required if you want to avoid your display solution deinterlacing.
 
@@ -37,7 +37,7 @@ if you want to scale to a standard resolution you can do this with `-vf "scale=7
 
 If you keep things interlaced then you may need a `-vf "scale=interl=1"` in the path to ensure 4:2:0 interlace aware chroma scaling.
 
-# Telling ffmpeg the required output format
+## Telling ffmpeg the required output format
 
 `-pix_fmt yuv420p -vcodec libx264 -crf 0 -aspect 768:576 'colourbars.mp4'`
 
@@ -52,6 +52,8 @@ If you haven't deinterlaced to 50p with a deinterlacer and want native interlace
 `-pix_fmt yuv420p -vcodec libx264 -crf 0 -flags +ildct+ilme -aspect 768:576 'colourbars.576i.mp4'`
 
 The `-flags +ildct+ilme` force x264 to encode native interlaced (using interlaced DCT and motion estimation) rather than progressive.
+
+# Complete ffmpeg examples
 
 My two current favourites for a crf 18 encode (which is what I usually use for viewing copies) would be : 
 
