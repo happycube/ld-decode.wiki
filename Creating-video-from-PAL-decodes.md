@@ -63,11 +63,11 @@ To encode mp4 video without deinterlacing:
 
 To add PCM analogue audio to the encoding add the following parameters before the initial -f in the command above:
 
-`-f s16le -ar 48k -ac 2 -i /media/sdi/nas1/rev6_decodes/ecodisc_side2.pcm`
+`-f s16le -ar 48k -ac 2 -i input.pcm`
 
 In order to comb-filter the .tbc file and combine analogue sound (pcm) with the video, use the following command line:
 
-`ld-comb-pal /media/sdi/nas1/rev6_decodes/ecodisc_side2.tbc | ffmpeg -f s16le -ar 48k -ac 2 -i /media/sdi/nas1/rev6_decodes/ecodisc_side2.pcm -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -i - -pix_fmt yuv420p -vcodec libx264 -crf 18 -flags +ildct+ilme -aspect 768:576 "/media/sdi/nas1/Encoded/ecodisc_side2.576i25.mp4"`
+`ld-comb-pal input.tbc | ffmpeg -f s16le -ar 48k -ac 2 -i input.pcm -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -i - -pix_fmt yuv420p -vcodec libx264 -crf 18 -flags +ildct+ilme -aspect 768:576 "output.576i25.mp4"`
 
 ## Encode with deinterlacing
 
