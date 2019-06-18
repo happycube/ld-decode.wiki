@@ -6,7 +6,7 @@ ld-decode is amazing; but like all amazing software sometimes it crashes.  If th
 
 When ld-decode goes wrong it will typically crash with an error report asking you to copy it into the bug report, just like in the following screen shot:
 
-[insert screenshot here]
+![An instance of ld-decode goes bye-bye](https://user-images.githubusercontent.com/1068814/59610527-e2652480-9119-11e9-8d25-b4e52068211e.png)
 
 At the point of the issue you will see that ld-decode has reported the last good frame it decoded, something like "File frame 38531 CAV frame 38377" where 38531 is the sequential position of the frame in the .lds file and 38377 is the frame number according to the VBI (if it was present).
 
