@@ -1,6 +1,6 @@
 # Ubuntu 18.04
 
-Note: The required installation environment for ld-deocode is Ubuntu 18.04 LTS running on a i5/i7 (or AMD equivalent) with at least 8Gb of RAM.  The files used by the decoder are large so you will also need several terabytes of storage (512Gb is the minimum).
+Note: The required installation environment for ld-decode is Ubuntu 18.04 LTS running on a i5/i7 (or AMD equivalent) with at least 8Gb of RAM.  The files used by the decoder are large so you will also need several terabytes of storage (512Gb is the minimum).
 
 Open a terminal and enter the following commands:
 
