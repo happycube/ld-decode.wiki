@@ -26,7 +26,7 @@ These three subjects are covered in more detail below.
 
 ## Telling ffmpeg about the input format
 
-`ffmpeg -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -I "input.rgb"`
+`ffmpeg -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -i "input.rgb"`
 This will take a PAL 'input.rgb' source - tell it the source is raw video, at 25 frames per second, in RGB48 format and 928x576 resolution
 
 ## Telling ffmpeg if/how you want to process the video
