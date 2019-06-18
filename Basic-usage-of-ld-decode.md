@@ -12,6 +12,10 @@ The syntax is input-file, output-file, start-offset (in frames) and frames-to-de
 
 For NTSC disks, the default black level is 7.5IRE (used on US disks).  For Japanese disks which use 0 IRE, set the --NTSCJ option.  (On some LD players, --NTSCJ is called D-EXT)
 
+Note that, if you would like to redirect the output from ld-decode to a log file you can use the following syntax:
+
+`python3 -u ld-decode.py [decode options] 2>&1 | tee ld-decode.log`
+
 In addition to the video file, the ld-decode.py command will also output a .pcm file containing the analog audio information (if present).  The .pcm audio output file is a raw PCM in 16-bit, 48KHz, 2 channel, little-endian format sound file.
 
 When processing a .lds file into .tbc ld-decode will also produce a .tbc.json file containing JSON metadata used by the ld-decode-tools (in the tools/ directory) when further processing the output.
