@@ -45,4 +45,4 @@ Decode w/FLAC app (may cause data corruption):
 
 `flac -d --force-raw-format --endian=little --sign=signed --output-name=- ralf.oga | dddconv -p -o ralf.oga.lds`
 
-Note: the dddconv application is part of the DomesdayDuplicator GUI. It is recommended to use md5 checksumming to ensure that FLAC compression works successfully.
+Note: the dddconv application is part of the Domesday Duplicator GUI (so you will need to download and install it from the Domesday Duplicator [github](https://github.com/simoninns/DomesdayDuplicator). It is recommended to use md5 checksumming to ensure that FLAC compression works successfully.
