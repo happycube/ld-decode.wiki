@@ -201,3 +201,27 @@ Available options are:
   --log <filename> - output debug to the specified log file
 
 
+## ld-lds-converter
+This application can accept 10-bit packed format .lds files and convert them to 16-bit signed files or vice-versa (useful for expanding .lds files and piping the output to a compression utility such as FLAC).
+
+Syntax:
+
+ld-lds-converter \<options>
+  
+Available options are:
+
+  --debug - Show full debug output
+    
+  --help - show help text
+  
+  --version - show version text
+
+  --input <filename> - input LaserDisc Sample file (default is stdin)
+
+  --output <filename> - output LaserDisc Sample file (default is stdout)
+
+  --unpack - unpack 10-bit data into 16-bit (default)
+
+  --pack - pack 16-bit data into 10-bit
+
+
