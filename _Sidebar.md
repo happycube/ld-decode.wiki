@@ -13,7 +13,7 @@
 - [JSON metadata](JSON-metadata-format)
 - [File formats](File-formats)
 - [ld-decode Filter tuning](ld-decode-Filter-tuning-parameters)
-- [ld-decode Framing](ld-decode-Framing-(tehcnical-notes))
+- [ld-decode Framing](ld-decode-Framing-(technical-notes))
 
 ## Support
 - [Submitting a bug report](Submitting-a-bug-report)
