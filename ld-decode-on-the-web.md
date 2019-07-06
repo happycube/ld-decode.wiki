@@ -2,9 +2,9 @@
 
 You can follow the primary developers on twitter: 
 
-[Chad](https://twitter.com/happysphere)
+[Chad](https://twitter.com/happysphere) - Original creator of ld-decode and primary developer of all the clever RF signal processing software
 
-[Simon](https://twitter.com/simoninns)
+[Simon](https://twitter.com/simoninns) - Member of the Domesday86 project and primary developer of the ld-decode post-processing tool-chain
 
 # External Articles about the project
 
