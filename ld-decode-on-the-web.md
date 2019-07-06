@@ -1,4 +1,4 @@
-# The authors on twitter
+# Twitter
 
 You can follow the primary developers on twitter: 
 
