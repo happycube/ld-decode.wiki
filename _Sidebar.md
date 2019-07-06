@@ -1,3 +1,5 @@
+- [Home](Home)
+
 ## Installation
 - [Installation](Installation)
 - [Domesday Duplicator](Domesday-Duplicator)
