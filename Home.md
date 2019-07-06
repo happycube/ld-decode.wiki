@@ -14,6 +14,8 @@ An overview of how a LaserDisc player functions (which can help you to understan
 
 # Current status
 
-ld-decode is currently under development, however both NTSC and PAL decoding of video functions for the majority of LaserDisc titles.
+ld-decode is currently under development, however both NTSC and PAL decoding of video functions for the majority of LaserDisc titles.  Click on the following thumbnail for a YouTube video sample of the rev4 release of ld-decode working across a variety of LaserDisc types:
+
+[![IMAGE ALT TEXT](http://img.youtube.com/vi/aNAwMmWLFTs/0.jpg)](http://www.youtube.com/watch?v=aNAwMmWLFTs "Domesday Duplicator and ld-decode (rev4) demonstration")
 
 For reference purposes, the old ld-decode documentation is available [from this link](https://docs.google.com/document/d/1n5VArQenHNHE6e7Azq5iAt0L0Cr752LGJs7Vu7OYoRg/edit)
