@@ -6,11 +6,11 @@ ld-analyse is a graphical application designed to assist with the analysis of La
 
 To open a .tbc file for analysis, click on the File menu and select open
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_file-menu.png)
+![](assets/ld-analyse/ld-analyse_file-menu.png)
 
 This will display a list of available files filtered by the .tbc extension
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_file_selection.png)
+![](assets/ld-analyse/ld-analyse_file_selection.png)
 
 # The ld-analyse main window
 
@@ -18,11 +18,11 @@ Once a .tbc file is opened the main window provides a view of the currently sele
 
 When 'Source' is selected the main window displays the raw frame data (which is grey-scale) including both visible and non-visible picture information:
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_main-window.png)
+![](assets/ld-analyse/ld-analyse_main-window.png)
 
 When 'Comb Filter' is selected the main window displays the frame data after processing with the comb-filter (the comb-filter is responsible for processing the raw frame into a colour image):
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_comb_filter.png)
+![](assets/ld-analyse/ld-analyse_comb_filter.png)
 
 The displayed frame (source or comb-filtered) is made up of two fields that form alternate 'lines' of the image.  These fields are referred to as 'first' and 'second' fields denoting the order in which they should be interlaced in order to form the desired image.
 
@@ -30,29 +30,29 @@ The main window shows information about the first and second field including the
 
 The decoded frame is made up of several distinct areas.  The following diagram shows the location of the main areas (please see the PAL and NTSC specification documents for more detailed descriptions of the frame contents):
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_area-labels.png)
+![](assets/ld-analyse/ld-analyse_area-labels.png)
 
 ## Highlight dropouts
 
 Dropouts are temporary losses of signal caused by dirt, damage, scratches or other defects on the originally sampled LaserDisc.  ld-decode detects areas of dropouts during the decoding process.  These detected areas are shown in the currently selected frame.  Red lines represent drop-outs in the first field of the frame and blue lines represent drop-outs in the second field.
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_do-highlighted.png)
+![](assets/ld-analyse/ld-analyse_do-highlighted.png)
 
 ## Show active video extent
 
 The 'show active video extent' option overlays two rectangles on the currently selected frame.  The largest box represents the expected visible area of the frame based on the PAL or NTSC timings provided by the appropriate specification.  The smaller box represents the maximum possible viewing area of the Philips VP415 LaserDisc player (used by the BBC Domesday LaserDisc system). 
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_video-extent.png)
+![](assets/ld-analyse/ld-analyse_video-extent.png)
 
 ## Reverse field order
 
 Some NTSC discs are mastered with the expected field order reversed.  This causes ld-analyse to combine the wrong fields and the resulting frame is a mix of two adjacent frames:
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_fieldorder_normal.png)
+![](assets/ld-analyse/ld-analyse_fieldorder_normal.png)
 
 For discs mastered with reversed field-order, select the 'reverse field order' option to inform ld-analyse that the field order should be corrected:
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_fieldorder_rev.png)
+![](assets/ld-analyse/ld-analyse_fieldorder_rev.png)
 
 Note that switching the field order will cause ld-analyse to return to the first frame of the TBC file.
 
@@ -80,7 +80,7 @@ This option quits ld-analyse and closes all windows.
 
 The view menu contains the one option.
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_view-menu.png)
+![](assets/ld-analyse/ld-analyse_view-menu.png)
 
 ## 1:1 Frame Size
 
@@ -90,7 +90,7 @@ The 1:1 Frame Size option causes the main window to resize the frame viewer to t
 
 The Window menu contains 7 options.
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_window-menu.png)
+![](assets/ld-analyse/ld-analyse_window-menu.png)
 
 ## Line scope
 
@@ -108,23 +108,23 @@ The top horizontal line represents the expected white-level IRE and the bottom h
 
 The YC tick-box shows the combined Y (Luminance) and C (Chrominance) values (the combined YC signal is the actual signal present in the original TBC video):
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_osc-yc.png)
+![](assets/ld-analyse/screenshots/ld-analyse_osc-yc.png)
 
 The 'dropouts' tick-box will highlight any drop-outs detected on the line in red (in the YC view).  Unticking this box removes the highlighting:
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_osc-yc-no-do.png)
+![](assets/ld-analyse/screenshots/ld-analyse_osc-yc-no-do.png)
 
 The Y tick-box filters the original signal to present just the Luminance signal:
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_osc_y.png)
+![](assets/ld-analyse/screenshots/ld-analyse_osc_y.png)
 
 The C tick-box filters the original signal to present just the Chrominance signal:
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_osc-c.png)
+![](assets/ld-analyse/ld-analyse_osc-c.png)
 
 If you select YC and Y or C, the YC line will dim to allow easier viewing of the sub-signals:
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_osc-all.png)
+![](assets/ld-analyse/ld-analyse_osc-all.png)
 
 ## VBI
 
@@ -153,7 +153,7 @@ The original specification VBI tab shows the interpretation of the raw VBI data 
 * Sound mode - Mainly mono, stereo or bilingual (dual-mono)
 * Parity correct - a parity flag for the VBI (programme status part only)
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_vbi-original.png)
+![](assets/ld-analyse/ld-analyse_vbi-original.png)
 
 ## Amendment 2 specification VBI
 
@@ -167,7 +167,7 @@ The amendment 2 tab shows the VBI according to the amendment 2 version of the La
 * Standard video - True if main content is standard video
 * Sound mode - Mainly mono, stereo or bilingual (dual-mono)
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_vbi-amend2.png)
+![](assets/ld-analyse/ld-analyse_vbi-amend2.png)
 
 ## NTSC
 
@@ -179,7 +179,7 @@ The NTSC specific window shows TBC metadata (if present) that is only available 
 
 Note: White flag is used by some early NTSC discs and is not typically reliable.
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_ntsc-specific.png)
+![](assets/ld-analyse/ld-analyse_ntsc-specific.png)
 
 ## Video metadata
 
@@ -190,19 +190,19 @@ isSourcePal - True if source video is PAL, false if NTSC
 white16IRE - The IRE of the white level (as a 16-bit number)
 black16IRE - The IRE of the black level (as a 16-bit number)
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_video-metadata.png)
+![](assets/ld-analyse/ld-analyse_video-metadata.png)
 
 ## VITS Metrics
 
 For details of the VITS Metrics fields please see the JSON metadata description for ld-decode.
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_vits.png)
+![](assets/ld-analyse/ld-analyse_vits.png)
 
 ## Dropout analysis
 
 The dropout analysis window shows a graph of dropouts detected in the whole TBC file.  The dropouts are averaged over multiple fields to simplify the view (the number of fields used per average increases as the total number of fields increases).  The graph shows the dropouts on the X axis (represented by the total length in picture 'dots' of all detected dropouts in the field) and the field number on the Y axis:
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_DO-analysis.png)
+![](assets/ld-analyse/ld-analyse_DO-analysis.png)
 
 ## SNR analysis
 
@@ -215,16 +215,16 @@ The SNR analysis window shows the reported black peak SNR across the whole TBC v
 
 Generally the signal will be worst at the beginning of a disc (due to the MTF effect on the optics) and then reach a peak quality around frame 15,000.  Some discs exhibit quality loss towards the end of the disc (as this area is most likely damaged by both handling and edge-rot issues).
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_snr.png)
+![](assets/ld-analyse/ld-analyse_snr.png)
 
 # The Help menu
 
 The help menu contains one option.
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_help-menu.png)
+![](assets/ld-analyse/ld-analyse_help-menu.png)
 
 ## About
 
 The about option displays a window containing details about the ld-analyse application.
 
-![](https://github.com/happycube/ld-decode/blob/master/wiki/ld-analyse/screenshots/ld-analyse_about.png)
+![](assets/ld-analyse/ld-analyse_about.png)
