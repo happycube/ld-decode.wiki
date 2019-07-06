@@ -20,4 +20,5 @@
 ## Support
 - [Submitting a bug report](Submitting-a-bug-report)
 - [Freenode IRC channel](IRC-channel)
+- [Facebook](Facebook-group)
 - [Donations](Donations)
