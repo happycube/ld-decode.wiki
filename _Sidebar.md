@@ -21,4 +21,5 @@
 - [Submitting a bug report](Submitting-a-bug-report)
 - [Freenode IRC channel](IRC-channel)
 - [Facebook](Facebook-group)
+- [ld-decode on the web](ld-decode-on-the-web)
 - [Donations](Donations)
