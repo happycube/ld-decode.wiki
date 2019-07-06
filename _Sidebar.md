@@ -1,21 +1,21 @@
 ## Installation
-[Installation] (Installation)
-[Domesday Duplicator] (Domesday-Duplicator)
+- [Installation] (Installation)
+- [Domesday Duplicator] (Domesday-Duplicator)
 
 ## Usage
-[Basic usage] (Basic-usage-of-ld-decode)
-[ld-analyse guide] (ld-analyse-User-Guide)
-[ld-decode tools] (ld-decode-tools)
-[PAL decode guide] (Creating-video-from-PAL-decodes)
+- [Basic usage] (Basic-usage-of-ld-decode)
+- [ld-analyse guide] (ld-analyse-User-Guide)
+- [ld-decode tools] (ld-decode-tools)
+- [PAL decode guide] (Creating-video-from-PAL-decodes)
 
 ## Technical
-[EFM metadata] (EFM-audio-and-data-metadata-format)
-[JSON metadata] (JSON-metadata-format)
-[File formats] (File-formats)
-[ld-decode Filter tuning] (ld-decode-Filter-tuning-parameters)
-[ld-decode Framing] (ld-decode-Framing-(tehcnical-notes))
+- [EFM metadata] (EFM-audio-and-data-metadata-format)
+- [JSON metadata] (JSON-metadata-format)
+- [File formats] (File-formats)
+- [ld-decode Filter tuning] (ld-decode-Filter-tuning-parameters)
+- [ld-decode Framing] (ld-decode-Framing-(tehcnical-notes))
 
 ## Support
-[Submitting a bug report] (Submitting-a-bug-report)
-[Freenode IRC channel] (IRC-channel)
-[Donations] (Donations)
+- [Submitting a bug report] (Submitting-a-bug-report)
+- [Freenode IRC channel] (IRC-channel)
+- [Donations] (Donations)
