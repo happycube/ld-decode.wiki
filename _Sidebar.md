@@ -1,8 +1,8 @@
-[Home](Home)
+-[Home](Home)
 
 ## Installation
-[Installation](Installation)
-[Domesday Duplicator](Domesday-Duplicator)
+-[Installation](Installation)
+-[Domesday Duplicator](Domesday-Duplicator)
 
 ## Usage
 [Basic usage](Basic-usage-of-ld-decode)
