@@ -108,15 +108,15 @@ The top horizontal line represents the expected white-level IRE and the bottom h
 
 The YC tick-box shows the combined Y (Luminance) and C (Chrominance) values (the combined YC signal is the actual signal present in the original TBC video):
 
-![](assets/ld-analyse/screenshots/ld-analyse_osc-yc.png)
+![](assets/ld-analyse/ld-analyse_osc-yc.png)
 
 The 'dropouts' tick-box will highlight any drop-outs detected on the line in red (in the YC view).  Unticking this box removes the highlighting:
 
-![](assets/ld-analyse/screenshots/ld-analyse_osc-yc-no-do.png)
+![](assets/ld-analyse/ld-analyse_osc-yc-no-do.png)
 
 The Y tick-box filters the original signal to present just the Luminance signal:
 
-![](assets/ld-analyse/screenshots/ld-analyse_osc_y.png)
+![](assets/ld-analyse/ld-analyse_osc_y.png)
 
 The C tick-box filters the original signal to present just the Chrominance signal:
 
