@@ -135,6 +135,7 @@ Note: See IEC 60857-1986 Amendment 2 and IEC 60856-1986 Amendment 2 for details.
 The vp array contains the following values:
 
 | **Element** | **Type** | **Description** |
+| --- | --- | --- |
 | 0 | Enum discTypes (integer) | The disc type (CAV or CLV) |
 | 1 | String | The reported user-code for the field |
 | 2 | Integer | The picture number |
