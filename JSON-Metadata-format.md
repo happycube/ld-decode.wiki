@@ -98,7 +98,7 @@ Default:
 | wSNR | real number | The Signal to Noise ratio of a white (100IRE) area of the field |
 | bPSNR | real number | Black line PSNR (not conventional SNR) |
 
-Additional fields With --debug:
+Additional fields With --verboseVITS:
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
