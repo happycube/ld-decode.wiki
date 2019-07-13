@@ -130,7 +130,6 @@ Note: See IEC 60857-1986 Amendment 2 and IEC 60856-1986 Amendment 2 for details.
 | --- | --- | --- |
 | vbiData | Array | The field line 16, 17 and 18 raw VBI data (as 3 elements) |
 | vp | Array | Array containing the VBI parameters (see below |
-| flags | Integer | 12-bit word of boolean flags (see below) |
 
 The vp array contains the following values:
 
@@ -146,6 +145,7 @@ The vp array contains the following values:
 | 7 | Number (integer) | CLV Current frame number (1-25 for PAL, 1-30 for NTSC) |
 | 8 | Enum – Programme status - soundModes (integer) | Current sound mode |
 | 9 | Enum – soundModes (integer) | Am2 Current sound mode |
+| 10 | Integer | 12-bit word of boolean flags (see below) |
 
 Flags (bit 0 is LSB):
 
