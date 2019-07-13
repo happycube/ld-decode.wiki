@@ -128,18 +128,23 @@ Note: See IEC 60857-1986 Amendment 2 and IEC 60856-1986 Amendment 2 for details.
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| vbiData | Array | The field line 16, 17 and 18 raw VBI data |
-| type | Enum discTypes (integer) | The disc type (CAV or CLV) |
-| userCode | String | The reported user-code for the field |
-| picNo | Integer | The picture number |
-| chNo | Integer | The chapter number |
-| clvHr | Number (integer) | CLV programme time code hours |
-| clvMin | Number (integer) | CLV programme time code seconds |
-| clvSec | Number (integer) | CLV Current seconds value |
-| clvPicNo | Number (integer) | CLV Current frame number (1-25 for PAL, 1-30 for NTSC) |
-| soundMode | Enum – Programme status - soundModes (integer) | Current sound mode |
-| soundModeAm2 | Enum – soundModes (integer) | Am2 Current sound mode |
+| vbiData | Array | The field line 16, 17 and 18 raw VBI data (as 3 elements) |
+| vp | Array | Array containing the VBI parameters (see below |
 | flags | Integer | 12-bit word of boolean flags (see below) |
+
+The vp array contains the following values:
+
+| **Element** | **Type** | **Description** |
+| 0 | Enum discTypes (integer) | The disc type (CAV or CLV) |
+| 1 | String | The reported user-code for the field |
+| 2 | Integer | The picture number |
+| 3 | Integer | The chapter number |
+| 4 | Number (integer) | CLV programme time code hours |
+| 5 | Number (integer) | CLV programme time code seconds |
+| 6 | Number (integer) | CLV Current seconds value |
+| 7 | Number (integer) | CLV Current frame number (1-25 for PAL, 1-30 for NTSC) |
+| 8 | Enum – Programme status - soundModes (integer) | Current sound mode |
+| 9 | Enum – soundModes (integer) | Am2 Current sound mode |
 
 Flags (bit 0 is LSB):
 
