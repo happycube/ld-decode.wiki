@@ -91,9 +91,17 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 
 The VITS object contains data obtained by analysing the VITS field lines.  Not all data is available in all fields (i.e. white* on NTSC)
 
+Default:
+
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | whiteSNR | real number | The Signal to Noise ratio of a white (100IRE) area of the field |
+| blackLinePSNR | real number | Black line PSNR (not conventional SNR) |
+
+Additional fields With --debug:
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
 | whiteIRE | real number | The IRE level of the white sample, compared to the standard |
 | whiteRFLevel | real number | The RF level of the white sample |
 | greyPSNR | real number | The Peak Signal to Noise ratio of a grey (50IRE) area of the field |
@@ -101,7 +109,6 @@ The VITS object contains data obtained by analysing the VITS field lines.  Not a
 | greyRFLevel | real number | NTSC ONLY: The RF level of the grey sample |
 | blackLinePreTBCIRE | real number | Black line IRE, before TBC/wow-flutter correction |
 | blackLinePostTBCIRE | real number | Black line IRE, after TBC/wow-flutter correction |
-| blackLinePSNR | real number | Black line PSNR (not conventional SNR) |
 | blackLineRFLevel | real number | The RF level of the black line sample |
 | syncLevelPSNR | real number | Sync sample PSNR (not conventional SNR) |
 | syncRFLevel | real number | The RF level of the sync sample |
@@ -118,7 +125,7 @@ The VITS object contains data obtained by analysing the VITS field lines.  Not a
 | ntscLine19Color3DRawSNR | real number | The "3D comb filtered" raw SNR (second field only).  This is higher than the per-field values, but still should be below real-world chroma SNR. |
 | palVITSBurst50Level | real number | PAL VITS 50IRE color burst level |
 
-Note: This object is preliminary, and may change.  (This reflects the expected fields in rev4.7/rev5.)
+Note: This object is preliminary, and may still change.
 
 ## vbi
 
