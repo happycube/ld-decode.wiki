@@ -11,7 +11,7 @@ Open a terminal and enter the following commands:
 
 Note: As of rev6 the pandas library is no longer required (but is needed if you are installing rev5.1 or previous)
 
-'sudo apt install git qt5-default libqt5charts5 libqt5charts5-dev'
+`sudo apt install git qt5-default libqt5charts5 libqt5charts5-dev`
 
 `mkdir ~/github`
 
