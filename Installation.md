@@ -1,17 +1,22 @@
-# Ubuntu 18.04
+# Supported operating system
 
-Note: The required installation environment for ld-decode is Ubuntu 18.04 LTS running on a i5/i7 (or AMD equivalent) with at least 8Gb of RAM.  The files used by the decoder are large so you will also need several terabytes of storage (512Gb is the minimum).
+ld-decode and the various included tools are designed for (and tested on) Ubuntu 18.04 LTS.
 
-Open a terminal and enter the following commands:
+# System requirements
 
+ld-decode performs complex mathematics on huge datasets and therefore requires a fairly high-end PC for any serious use.  An i9/i7 with 16Gb of RAM and 8 Tbytes of hard-drive is recommended, however the minimum requirements are an i5 with 8Gb RAM and 512Gb of hard-drive. 
 
-`sudo apt install clang libopencv-dev libfann-dev python3-pip python3-tk`
+# Pre-installation
 
-`pip3 install numpy pandas scipy matplotlib`
+Before attempting to install ld-decode ensure you have a sane (preferably fresh) Ubuntu installation that is up to date.  Use the following commands to ensure you have the latest software packages:
 
-Note: As of rev6 the pandas library is no longer required (but is needed if you are installing rev5.1 or previous)
+`sudo apt update; sudo apt upgrade`
 
-`sudo apt install git qt5-default libqt5charts5 libqt5charts5-dev`
+# Installation
+
+To install ld-decode and the associated tools enter the following commands into a command terminal in the order shown (you will need root access to the machine via the sudo command to perform the installation):
+
+`sudo apt install clang libopencv-dev libfann-dev python3-numpy python3-scipy python3-matplotlib git qt5-default libqt5charts5 libqt5charts5-dev python3-tk python3-pandas`
 
 `mkdir ~/github`
 
@@ -31,5 +36,8 @@ Note: As of rev6 the pandas library is no longer required (but is needed if you 
 
 `sudo make install`
 
+# Post-installation
+
+For basic use instructions please see the [basic usage](Basic-usage-of-ld-decode) instructions on this wiki.  For more advanced topics please  browse the wiki contents using the navigation pane on the right of this page.
 
 
