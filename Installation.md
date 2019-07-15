@@ -40,4 +40,15 @@ To install ld-decode and the associated tools enter the following commands into 
 
 For basic use instructions please see the [basic usage](Basic-usage-of-ld-decode) instructions on this wiki.  For more advanced topics please  browse the wiki contents using the navigation pane on the right of this page.
 
+# Development branches
+
+The installation above will install the 'master' github branch.  This is the tested, (hopefully) stable current version of ld-decode.  Development work on the software happens on 'development' branches that are typically named revX (where X is the release version being worked towards).  The development branch contains software that is being actively worked on so may not work at all or get broken at any point.  
+
+If you wish to use the development branch (and you know what it is for and how to handle active software development), you can clone the development branch with a command such as the following:
+
+`git clone --single-branch --branch rev6 https://github.com/happycube/ld-decode`
+
+This example command will clone the rev6 branch onto your local machine.
+
+Note: If you wish to contribute to the project by creating a push request containing your work, please submit it to the latest development branch rather than the master.  Push requests to master will typically be rejected.
 
