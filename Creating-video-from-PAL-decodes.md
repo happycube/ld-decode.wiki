@@ -65,9 +65,13 @@ To add PCM analogue audio to the encoding add the following parameters before th
 
 `-f s16le -ar 48k -ac 2 -i input.pcm`
 
-In order to comb-filter the .tbc file and combine analogue sound (pcm) with the video, use the following command line:
+In order to comb-filter the .tbc file and combine analogue sound (pcm) with the video, use the following command line (rev5):
 
 `ld-comb-pal input.tbc | ffmpeg -f s16le -ar 48k -ac 2 -i input.pcm -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -i - -pix_fmt yuv420p -vcodec libx264 -crf 18 -flags +ildct+ilme -aspect 768:576 "output.576i25.mp4"`
+
+For rev6 the command line is as follows (replace 48k with 44.1k for digital audio PCM):
+
+`ld-chroma-decoder input.tbc | ffmpeg -f s16le -ar 48k -ac 2 -i input.pcm -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -i - -pix_fmt yuv420p -vcodec libx264 -crf 18 -flags +ildct+ilme -aspect 768:576 output.576i25.mp4`
 
 ## Encode with deinterlacing
 
