@@ -16,7 +16,7 @@ Before attempting to install ld-decode ensure you have a sane (preferably fresh)
 
 To install ld-decode and the associated tools enter the following commands into a command terminal in the order shown (you will need root access to the machine via the sudo command to perform the installation):
 
-`sudo apt install clang libopencv-dev libfann-dev python3-numpy python3-scipy python3-matplotlib git qt5-default libqt5charts5 libqt5charts5-dev python3-tk python3-pandas`
+`sudo apt install clang libopencv-dev libfann-dev python3-numpy python3-scipy python3-matplotlib git qt5-default libqt5charts5 libqt5charts5-dev python3-tk python3-pandas python3-numba`
 
 `mkdir ~/github`
 
