@@ -15,3 +15,5 @@ Retro-RGB: [Link to the article](https://www.retrorgb.com/interview-with-simon-a
 Adafruit: [Link to the article](https://blog.adafruit.com/2019/01/02/pit-perfect-laserdisc-backups-with-domesday-duplicator-ld-decode-datapreservation-laserdisc/)
 
 Hackaday: [Link to the article](https://hackaday.com/2018/06/23/digitizing-domesday-disks/)
+
+Retro Dator Magazin 3 (in Swedish): [Link to the article (PDF)](assets/Dator Magazin Retro 3 - Domesday.pdf)
