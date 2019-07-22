@@ -16,4 +16,4 @@ Adafruit: [Link to the article](https://blog.adafruit.com/2019/01/02/pit-perfect
 
 Hackaday: [Link to the article](https://hackaday.com/2018/06/23/digitizing-domesday-disks/)
 
-Retro Dator Magazin 3 (in Swedish): [Link to the PDF article](assets/DatorMagazinRetro3Domesday.pdf)
+Retro Dator Magazin 3 (in Swedish): [Download the PDF article](assets/DatorMagazinRetro3Domesday.pdf)
