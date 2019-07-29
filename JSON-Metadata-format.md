@@ -138,6 +138,8 @@ Note: See IEC 60857-1986 Amendment 2 and IEC 60856-1986 Amendment 2 for details.
 | vbiData | Array | The field line 16, 17 and 18 raw VBI data (as 3 elements) |
 | vp | Array | Array containing the VBI parameters (see below |
 
+Note: For rev6 'vp' is removed and only vbiData is contained in the JSON.
+
 The vp array contains the following values:
 
 | **Element** | **Type** | **Description** |
