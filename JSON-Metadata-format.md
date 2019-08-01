@@ -184,6 +184,7 @@ Note: This object contains the field data that is specific to NTSC (and not pres
 | fmCodeData | Number (integer) | The 20-bit FM code data payload (X5 to X1) |
 | fieldFlag | Boolean | true = first video field, false = not first video field |
 | whiteFlag | Boolean | true = white flag, false = white flag not present |
+| ccData | Number (integer) | The 16-bits of closed caption data (if available) |
 
 ## dropOuts
 
