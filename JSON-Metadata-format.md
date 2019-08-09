@@ -85,6 +85,7 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | medianBurstIRE | Real number | The median point of the colour burst (in IRE) |
 | fieldPhaseID | Integer | The phase of the first field line (currently NTSC only) |
 | audioSamples | Integer | The number of audio samples corresponding to the video field |
+| pad | Boolean | true = field is padded (contains no valid video data), false = normal field |
 
 
 ## vitsMetrics
