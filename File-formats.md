@@ -27,6 +27,10 @@ The following file sizes show the typical disc usage consumed by an end-to-end c
 
 # FLAC compression
 
+In rev6, ld-decode fully supports FLAC compressed files via the ld-ldf-reader helper program, which uses libavcodec/libavformat (i.e. ffmpeg).  Files can be suffixed with .raw.oga as shown here, or .ldf.  Eventually (but not yet!) the audio sample rate will represent the sampling frequency in khz (i.e. 40khz = 40msps)
+
+(compression_level 11 takes about twice as long as level 5, and produces 6-7% smaller files.)
+
 The following commands can be used to perform FLAC compression of .lds files (produced by the capture application):
 
 encode: 
