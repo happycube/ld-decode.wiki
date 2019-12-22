@@ -43,27 +43,17 @@ Video drop-out detection is enabled by default.  Use --noDOD to disable when not
 By default ld-decode will stop decoding when a lead-out field is detected (typically found at the end of a disc).  Use --ignoreleadout to disable this check.
 
 # Comb filter
-## NTSC
-To process the output file from ld-decode.py into a raw RGB file use the following command (for a 2D filter):
 
-`ld-comb-ntsc outputntsc.tbc outputntsc.rgb`
+To process the output file from ld-decode.py into a raw RGB file use the following command:
 
-or the following command for a 3D filter:
+`ld-chroma-decoder outputntsc.tbc outputntsc.rgb`
 
-`ld-comb-ntsc --3dfilter outputntsc.tbc outputntsc.rgb`
+Use the --help option for more options.  Pipes are supported for both input and output.
 
-You can view the raw RGB (NTSC) output from the comb filter using the following command:
+Afterwards, you can view the raw RGB output from the comb filter using the following command:
 
-`display -size 760x488 -depth 16 rgb:output.rgb`
-
-## PAL
-To process the output file from ld-decode.py into a raw RGB file use the following command (for a 2D filter):
-
-`ld-comb-pal outputpal.tbc outputpal.rgb`
-
-You can view the raw RGB (PAL) output from the comb filter using the following command:
-
-`display -size 928x576 -depth 16 rgb:output.rgb`
+`display -size 760x488 -depth 16 rgb:output.rgb # NTSC
+display -size 928x576 -depth 16 rgb:output.rgb # PAL`
 
 # Converting the RGB output into standard format pictures and video
 
