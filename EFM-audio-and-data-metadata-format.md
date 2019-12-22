@@ -1,5 +1,7 @@
 # Purpose
 
+Note: This is depreciated and is included for reference only.  The rev6 ld-process-efm doesn't require post-processing to produce usable audio or data files.
+
 The ld-decode project is made up of a series of tools which form a processing tool-chain for capturing, processing, analysing and combining LaserDisc RF samples.  In order for each tool in the chain to communicate in an efficient manner a JSON metadata file is used to store and communicate information about the capture and any data that has been determined.  Tools should (as appropriate) be able to accept metadata as well as output metadata.
 
 This document describes the metadata format to be used by tools processing decoded EFM output.

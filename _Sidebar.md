@@ -9,6 +9,7 @@
 - [ld-analyse guide](ld-analyse-User-Guide)
 - [ld-decode tools](ld-decode-tools)
 - [PAL decode guide](Creating-video-from-PAL-decodes)
+- [NTSC decode guide](Creating-video-from-NTSC-decodes)
 
 ## Technical
 - [EFM metadata](EFM-audio-and-data-metadata-format)

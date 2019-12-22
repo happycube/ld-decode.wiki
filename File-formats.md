@@ -10,9 +10,9 @@ NTSC output is 910x525 16-bit values.
 
 The 16-bit greyscale values used by the output format are scaled representations of the standard 8-bit digital component values (i.e. an 8-bit right shift of the value will provide the standard 8-bit digital component intensity values).
 
-# ld-comb-pal and ld-comb-ntsc
+# ld-chroma-decoder
 
-The NTSC and PAL comb filters accept .tbc files from the ld-decode.py application and produces a raw RGB bit-stream with 16 bits per color value in the order RGB16-16-16 giving 48-bits per pixel.  The file extension is .rgb (and can be used by applications such as ffmpeg by specifying the raw RGB format with a depth of 16.
+The NTSC and PAL chroma-decoders (a.k.a. comb filters) accept .tbc files from the ld-decode.py application and produces a raw RGB bit-stream with 16 bits per color value in the order RGB16-16-16 giving 48-bits per pixel.  The file extension is .rgb (and can be used by applications such as ffmpeg by specifying the raw RGB format with a depth of 16.
 
 # Example file sizes
 
@@ -27,26 +27,14 @@ The following file sizes show the typical disc usage consumed by an end-to-end c
 
 # FLAC compression
 
-In rev6, ld-decode fully supports FLAC compressed files via the ld-ldf-reader helper program, which uses libavcodec/libavformat (i.e. ffmpeg).  Files can be suffixed with .raw.oga as shown here, or .ldf.  Eventually (but not yet!) the audio sample rate will represent the sampling frequency in khz (i.e. 40khz = 40msps)
+ld-decode fully supports FLAC compressed files as input.  Files can be suffixed with .raw.oga as shown here, or .ldf.  ld-decode will automatically uncompress the input file during processing.
 
 (compression_level 11 takes about twice as long as level 5, and produces 6-7% smaller files.)
 
-The following commands can be used to perform FLAC compression of .lds files (produced by the capture application):
+There is a script in the ld-decode/scripts directory for performing compression of .lds files.  Simply use:
 
-encode: 
+```
+ld-compress.sh <filename>.tbc
+```
 
-`dddconv -u -i ralf.lds |  ffmpeg -f s16le -ar 40k -ac 1 -i - -compression_level 11 ralf.raw.oga`
-
-decode: 
-
-`ffmpeg -i ralf.raw.oga -f s16le -c:a pcm_s16le - | dddconv -p -o ralf.lds`
-
-Encode w/FLAC app (may cause data corruption):
-
-`dddconv -u -i ralf.lds | ffmpeg -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 11 ralf.raw.oga`
-
-Decode w/FLAC app (may cause data corruption):
-
-`flac -d --force-raw-format --endian=little --sign=signed --output-name=- ralf.oga | dddconv -p -o ralf.oga.lds`
-
-Note: the dddconv application is part of the Domesday Duplicator GUI (so you will need to download and install it from the Domesday Duplicator [github](https://github.com/simoninns/DomesdayDuplicator). It is recommended to use md5 checksumming to ensure that FLAC compression works successfully.
+This script will write a .ldf compressed version of the .lds file to the same directory as the original .lds file.

@@ -13,25 +13,36 @@ So if, for example, your .tbc output file is test_video.tbc (and is NTSC):
 ```
 ld-process-vbi test_video.tbc (add in the VBI data and determine the field order)
 
-ld-dropout-correct test_video.tbc test_video_doc.tbc (correct the dropouts and create a new .tbc)
+ld-dropout-correct test_video_map.tbc test_video_mapdoc.tbc (correct the dropouts and create a new .tbc)
 
-ld-analyse test_video_doc.tbc & (view the corrected .tbc)
+ld-analyse test_video_mapdoc.tbc & (view the corrected .tbc)
 
-ld-comb-ntsc test_video_doc.tbc test_video_doc.rgb (convert the .tbc to RGB 16-16-16 frames)
+ld-chroma-decoder test_video_mapdoc.tbc test_video_mapdoc.rgb (convert the .tbc to RGB 16-16-16 frames)
 ```
 
 For a PAL .tbc output file a typical sequence would be:
 ```
 ld-process-vbi test_video.tbc (add in the VBI data and determine the field order)
 
+ld-discmap test_video.tbc test_video_map.tbc (maps the disc and removes duplicate frames)
+
 ld-dropout-correct test_video.tbc test_video_doc.tbc (correct the dropouts and create a new .tbc)
 
 ld-analyse test_video_doc.tbc & (view the corrected .tbc)
 
-ld-comb-pal test_video_doc.tbc test_video_doc.rgb (convert the .tbc to RGB 16-16-16 frames)
+ld-chroma-decoder test_video_doc.tbc test_video_doc.rgb (convert the .tbc to RGB 16-16-16 frames)
 ```
 
-Note that the VBI processing, NTSC processing, drop-out detection and correction are optional.
+Note that the VBI processing, NTSC processing, disc-mapping, drop-out detection and correction are optional.
+
+Note: If compilation fails after pulling a new version of the tools from github, try running the following commands in the tools/ directory before filing a github issue report:
+
+```
+make distclean
+qmake
+make all
+sudo make install
+```
 
 
 ## ld-process-vbi
@@ -43,15 +54,21 @@ Syntax:
 
 ld-process-vbi \<options> \<input TBC file name>
   
-Available options are:
+```
+Options:
+  -h, --help                Displays this help.
+  -v, --version             Displays version information.
+  -d, --debug               Show debug
+  --input-json <filename>   Specify the input JSON file (default input.json)
+  --output-json <filename>  Specify the output JSON file (default same as
+                            input)
+  -n, --nobackup            Do not create a backup of the input JSON metadata
+  -t, --threads <number>    Specify the number of concurrent threads (default
+                            is the number of logical CPUs)
 
-  --debug - Show full debug output
-    
-  --help - show help text
-  
-  --version - show version text
-
-  --correction - Perform automatic VBI frame number, time-code and sound mode correction (experimental).  Note: this will not function correctly on NTSC pull-down sources.  You must run ld-process-vbi on the TBC file without this option first to populate the required metadata.
+Arguments:
+  input                     Specify input TBC file
+```
   
 
 ## ld-dropout-correct
@@ -61,47 +78,73 @@ Syntax:
 
 ld-dropout-correct \<options> \<input TBC file name> \<output TBC file name>
   
-Available options are:
+```
+Options:
+  -h, --help                Displays this help.
+  -v, --version             Displays version information.
+  -d, --debug               Show debug
+  --input-json <filename>   Specify the input JSON file (default input.json)
+  --output-json <filename>  Specify the output JSON file (default output.json)
+  -r, --reverse             Reverse the field order to second/first (default
+                            first/second)
+  -o, --overcorrect         Over correct mode (use on heavily damaged sources)
+  -i, --intra               Force intrafield correction (default interfield)
+  -t, --threads <number>    Specify the number of concurrent threads (default
+                            is the number of logical CPUs)
 
-  --debug - Show full debug output
-    
-  --help - show help text
-  
-  --version - show version text
-
-  --reverse - Reverse the field order to second/first (default first/second)
-
-  --intra - Force intra-field correction only (for NTSC pull-down sources and other odd mastering field orders)
+Arguments:
+  input                     Specify input TBC file (- for piped input)
+  output                    Specify output TBC file (omit or - for piped
+                            output)
+```
 
 
-## ld-comb-pal
-This application takes the PAL TBC input video and colourises it.  Output is a sequence of RGB 16-16-16 video frames.
+## ld-chroma-decoder
+This application takes the PAL or NTSC TBC input video and performs chroma decoding (i.e colourises it).  Output is a sequence of RGB 16-16-16 video frames suitable for pipelining to an external application such as ffmpeg
 
 Syntax:
 
-ld-comb-pal \<options> \<input TBC file name> (\<output RGB file name>)
+ld-chroma-decoder \<options> \<input TBC file name> (\<output RGB file name>)
   
 The output RGB file name is optional.  If omitted the output will be sent to stdout (for pipe-lining)
 
-Available options are:
+```
+Options:
+  -h, --help                      Displays this help.
+  -v, --version                   Displays version information.
+  -d, --debug                     Show debug
+  --input-json <filename>         Specify the input JSON file (default
+                                  input.json)
+  -s, --start <number>            Specify the start frame number
+  -l, --length <number>           Specify the length (number of frames to
+                                  process)
+  -r, --reverse                   Reverse the field order to second/first
+                                  (default first/second)
+  -b, --blackandwhite             Output in black and white
+  -q, --quiet                     Suppress info and warning messages
+  -f, --decoder <decoder>         Decoder to use (pal2d, transform2d,
+                                  transform3d, ntsc2d, ntsc3d, mono; default
+                                  automatic)
+  -t, --threads <number>          Specify the number of concurrent threads
+                                  (default number of logical CPUs)
+  -o, --oftest                    NTSC: Show the optical flow map (only used
+                                  for testing)
+  -w, --white                     NTSC: Use 75% white-point (default 100%)
+  --chroma-gain <number>          PAL: Gain factor applied to U/V chroma
+                                  components (default 0.735)
+  --transform-mode <mode>         Transform: Filter mode to use (level,
+                                  threshold; default threshold)
+  --transform-threshold <number>  Transform: Uniform similarity threshold in
+                                  'threshold' mode (default 0.4)
+  --transform-thresholds <file>   Transform: File containing per-bin similarity
+                                  thresholds in 'threshold' mode
+  --show-ffts                     Transform: Overlay the input and output FFTs
 
-  --debug - Show full debug output
-
-  --start - Specify the start frame
-
-  --length - Specify the maximum number of frames to process
-
-  --threads - Specify the number of processing threads (default is 32)
-
-  --reverse - Reverse the field order to second/first (default first/second)
-
-  --blackandwhite - Output in black and white (only outputs Y and ignores UV)
-
-  --quiet - Suppress info and warning messages
-    
-  --help - show help text
-  
-  --version - show version text
+Arguments:
+  input                           Specify input TBC file (- for piped input)
+  output                          Specify output RGB file (omit or - for piped
+                                  output)
+```
 
   
 ## ld-analyse
@@ -114,91 +157,58 @@ For more information about ld-analyse please see the [ld-analyse User Guide](htt
 Syntax:
 
 ld-analyse \<options> \<input TBC file name>
-  
-Available options are:
 
-  --debug - Show full debug output
-    
-  --help - show help text
-  
-  --version - show version text
+```
+Options:
+  -h, --help     Displays this help.
+  -v, --version  Displays version information.
+  -d, --debug    Show debug
 
+Arguments:
+  input          Specify input TBC file
+```
 
-## ld-comb-ntsc
-This application takes the NTSC TBC input video and colourises it.  Output is a sequence of RGB 16-16-16 video frames.
-
-Syntax:
-
-ld-comb-ntsc \<options> \<input TBC file name> (\<output RGB file name>)
-  
-The output RGB file name is optional.  If omitted the output will be sent to stdout (for pipe-lining)
-
-Available options are:
-
-  --debug - Show full debug output
-
-  --3d - Use 3D filtering (default is 2D)
-
-  --blackandwhite - Output video frames in black and white
-
-  --reverse - Reverse the field order to second/first (default first/second)
-
-  --white - Use a 75% white-point (default is 100%)
-
-  --oftest - Superimpose the optical flow map (generated for 3D processing) over the output RGB image (Note: this option is for testing purposes)
-
-  --start - Specify the start frame
-
-  --length - Specify the maximum number of frames to process
-
-  --quiet - Suppress info and warning messages
-    
-  --help - show help text
-  
-  --version - show version text
-
-
-## ld-combine
-This application combines two TBC source files using quality and drop-out metadata to decide which source contains the best image data.  For lines containing dropouts the application will replace the whole line (if a perfect replacement is available) or the individual dropouts where replacement data is available in the secondary source.  Output is a new TBC file with dropout metadata for any dropouts that could not be replaced.
-
-Syntax:
-
-ld-combine \<options> \<primary TBC file name> \<secondary TBC file name> \<output TBC file name>
-  
-Available options are:
-
-  --debug - Show full debug output
-    
-  --help - show help text
-  
-  --version - show version text
-
-  --reverse - Reverse the field order to second/first (default first/second)
 
 ## ld-process-efm
-This application processes the .efm output from ld-decode into either digital audio or data.  The application implements both audio and data error detection and correction.  Audio output is a stereo 44.1KHz 16-bit PCM file.
+This application processes the .efm output from ld-decode into either digital audio or data.  The application implements both audio and data error detection and correction.  Audio output is a stereo 44.1KHz 16-bit PCM file.  Note that this tool can be run as an interactive GUI or non-interactive via the CLI.  Many more decoding options are available in the GUI for more complex EFM processing.
 
 Syntax:
 
-ld-process-efm \<options>
+ld-process-efm \<options> \<input EFM file name> (\<output PCM file name>)
   
-Available options are:
+```
+Options:
+  -h, --help            Displays this help.
+  -v, --version         Displays version information.
+  -d, --debug           Show debug
+  -n, --noninteractive  Run in non-interactive mode
 
-  --debug - Show full debug output
-    
-  --help - show help text
-  
-  --version - show version text
+Arguments:
+  input                 Specify input EFM file
+  output                Specify output audio file
+```
 
-  --verbose - Show verbose debug of the F3 level framing
+GUI options:
+* Audio
+  * Conceal corrupt audio data - Attempts to conceal corrupt audio data using the concealment type selected in the following section
+  * Silence corrupt audio data - Silences any corrupt samples
+  * Pass-through corrupt audio data - Passes any corrupt samples through to the output as-is
+* Concealment type
+  * Linear interpolation - Interpolates between last-good and next-good samples to conceal errors
+  * Interpolated error prediction - Experimental (not recommended)
+* Options
+  * Pad start of audio from 00:00 to match initial disc time - Pads the start of the input sample to ensure the output starts from the 00:00 time of the disc.  Useful for assembling partial captures.
+  * Decode F1 frames as audio - Always decode F1 frames as if they contain audio data (useful for older discs)
+  * Decode F1 frames as data - Always decode F1 frames as if they contain data (useful for older IV discs)
+  * Non-standard audio decode (no time-stamp information)
+* Development
+  * EFM to F3 Frame debug
+  * F3 and section debug
+  * F3 to F2 Frame decoding debug
+  * F2 to F1 Frame decoding debug
+  * F1 Frame to audio samples debug
+  * F1 Frame to data sector debug
 
-  --input <filename> - the input EFM file
-
-  --audio <filename> - output audio data to the specified file
-
-  --data <filename> - output data to the specified file
-
-  --log <filename> - output debug to the specified log file
 
 
 ## ld-lds-converter
@@ -208,20 +218,51 @@ Syntax:
 
 ld-lds-converter \<options>
   
-Available options are:
+```
+Options:
+  -h, --help           Displays this help.
+  -v, --version        Displays version information.
+  -d, --debug          Show debug
+  -i, --input <file>   Specify input laserdisc sample file (default is stdin)
+  -o, --output <file>  Specify output laserdisc sample file (default is stdout)
+  -u, --unpack         Unpack 10-bit data into 16-bit (default)
+  -p, --pack           Pack 16-bit data into 10-bit
+```
 
-  --debug - Show full debug output
-    
-  --help - show help text
-  
-  --version - show version text
+## ld-discmap
+This application scans through the metadata for a .tbc file and attempts to correct metadata and video data to ensure the .tbc contains the correct amount of frames, in the right order, without duplication.  The application also pads the .tbc with dummy (black) frames when one or more frames are missing.
 
-  --input <filename> - input LaserDisc Sample file (default is stdin)
+It is recommended to run ld-process-vbi on the input .tbc before running this tool.
 
-  --output <filename> - output LaserDisc Sample file (default is stdout)
+```
+Options:
+  -h, --help     Displays this help.
+  -v, --version  Displays version information.
+  -d, --debug    Show debug
+  -r, --reverse  Reverse the field order to second/first (default first/second)
+  -m, --maponly  Only perform mapping, but do not save to target (for testing
+                 purposes)
 
-  --unpack - unpack 10-bit data into 16-bit (default)
+Arguments:
+  input          Specify input TBC file
+  output         Specify output TBC file
+```
 
-  --pack - pack 16-bit data into 10-bit
 
+## ld-diffdod
+This application performs a differential comparison of three or more .tbc files (which all must be captured from the same LaserDisc with the same master) to determine drop-out locations.  This is far more accurate than the RF level drop-out detection performed by ld-decode (and is not LaserDisc specific) - however requires that multiple copies are available.  Updated drop-out data is written back to the JSON metadata of all of the input .tbc files.
 
+```
+Options:
+  -h, --help                    Displays this help.
+  -v, --version                 Displays version information.
+  -d, --debug                   Show debug
+  -r, --reverse                 Reverse the field order to second/first
+                                (default first/second)
+  -n, --noluma                  Do not perform luma clip dropout detection
+  -x, --dod-threshold <number>  Specify the DOD threshold (100-65435 default:
+                                700
+
+Arguments:
+  input                         Specify input TBC files (minimum of 3)
+```
