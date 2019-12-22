@@ -3,6 +3,7 @@
 ## Installation
 - [Installation](Installation)
 - [Domesday Duplicator](Domesday-Duplicator)
+- [Release highlights](Release-Highlights)
 
 ## Usage
 - [Basic usage](Basic-usage-of-ld-decode)
