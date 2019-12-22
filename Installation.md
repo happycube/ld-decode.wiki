@@ -48,9 +48,9 @@ The installation above will install the 'master' github branch.  This is the tes
 
 If you wish to use the development branch (and you know what it is for and how to handle active software development), you can clone the development branch with a command such as the following:
 
-`git clone --single-branch --branch rev6 https://github.com/happycube/ld-decode`
+`git clone --single-branch --branch rev7 https://github.com/happycube/ld-decode`
 
-This example command will clone the rev6 branch onto your local machine.
+This example command will clone the rev7 branch onto your local machine.
 
 Note: If you wish to contribute to the project by creating a push request containing your work, please submit it to the latest development branch rather than the master.  Push requests to master will typically be rejected.
 
