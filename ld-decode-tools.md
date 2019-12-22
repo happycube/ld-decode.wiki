@@ -250,7 +250,7 @@ Arguments:
 
 
 ## ld-diffdod
-This application performs a differential comparison of three or more .tbc files (which all must be captured from the same LaserDisc with the same master) to determine drop-out locations.  This is far more accurate than the RF level drop-out detection performed by ld-decode (and is not LaserDisc specific) - however requires that multiple copies are available.  Updated drop-out data is written back to the JSON metadata of all of the input .tbc files.
+This application performs a differential comparison of three or more .tbc files (which all must be captured from the same LaserDisc title with the same master) to determine drop-out locations.  This is far more accurate than the RF level drop-out detection performed by ld-decode (and is not LaserDisc specific) - however requires that multiple copies are available.  Updated drop-out data is written back to the JSON metadata of all of the input .tbc files.
 
 ```
 Options:
