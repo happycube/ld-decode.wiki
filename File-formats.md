@@ -37,4 +37,4 @@ There is a script in the ld-decode/scripts directory for performing compression 
 ld-compress.sh <filename>.tbc
 ```
 
-This script will write a .ldf compressed version of the .lds file to the same directory as the original .lds file.
+This script will write a .ldf compressed version of the .lds file to the directory it's called from.

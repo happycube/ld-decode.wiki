@@ -14,7 +14,7 @@ This will display a list of available files filtered by the .tbc extension
 
 # The ld-analyse main window
 
-Once a .tbc file is opened the main window provides a view of the currently selected video frame as well as information about the current frame.  There are two primary views selected by the 'Source' and 'Comb Filter' radio buttons.
+Once a .tbc file is opened the main window provides a view of the currently selected video frame as well as information about the current frame.  There are three primary frame views selected by the 'Source' button which changes to 'Chroma' and then 'LPF' to indicate the currently selected mode.
 
 When 'Source' is selected the main window displays the raw frame data (which is grey-scale) including both visible and non-visible picture information:
 
@@ -70,7 +70,7 @@ This option opens a new TBC file as described above.
 
 ## Save frame as PNG
 
-This option saves the currently selected frame as a PNG image.  The image saved contains both the visible and non-visible frame image.  The option saves the currently displayed image (however, drop-out highlighting and visible extent borders are not included).
+This option saves the currently selected frame as a PNG image.  The image saved contains both the visible and non-visible frame image.  The option saves the currently displayed image (however, drop-out highlighting is not included).
 
 ## Save VITS as CSV
 
