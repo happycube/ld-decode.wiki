@@ -79,7 +79,7 @@ Some of the many new features include:
 
 * June 20th 2017 - Domesday Duplicator 3_0 released
 * May 29th 2017 - Domesday Duplicator 2_2 released
-* December 14th 2017 - Domesday Duplication 2_0 released
+* December 14th 2017 - Domesday Duplicator 2_0 released
 * October 30th 2017 - First sample published from the Duplicator
 * September 11th 2017 - First collaboration suggestion between ld-decode and Domesday86
 * January 3rd 2017 - Domesday86.com website launched
