@@ -6,11 +6,11 @@ ld-analyse is a graphical application designed to assist with the analysis of La
 
 To open a .tbc file for analysis, click on the File menu and select open
 
-![](assets/ld-analyse/ld-analyse_file-menu.png)
+![](assets/ld-analyse-rev6/open_a_tbc_file1.png)
 
 This will display a list of available files filtered by the .tbc extension
 
-![](assets/ld-analyse/ld-analyse_file_selection.png)
+![](assets/ld-analyse-rev6/open_a_tbc_file2.png)
 
 # The ld-analyse main window
 
@@ -18,47 +18,51 @@ Once a .tbc file is opened the main window provides a view of the currently sele
 
 When 'Source' is selected the main window displays the raw frame data (which is grey-scale) including both visible and non-visible picture information:
 
-![](assets/ld-analyse/ld-analyse_main-window.png)
+![](assets/ld-analyse-rev6/main_window_source.png)
 
-When 'Comb Filter' is selected the main window displays the frame data after processing with the comb-filter (the comb-filter is responsible for processing the raw frame into a colour image):
+When 'Chroma' is selected the main window displays the frame data after processing with the chroma-decoder (the chroma-decoder is responsible for processing the raw frame into a colour image):
 
-![](assets/ld-analyse/ld-analyse_comb_filter.png)
+![](assets/ld-analyse-rev6/main_window_chroma.png)
 
-The displayed frame (source or comb-filtered) is made up of two fields that form alternate 'lines' of the image.  These fields are referred to as 'first' and 'second' fields denoting the order in which they should be interlaced in order to form the desired image.
+When 'LPF' is selected the main window displays the frame data after processing with a low-pass filter (which turns the frame into a black and white image):
 
-The main window shows information about the first and second field including the field number, the 'sync conf' (a measure of how confident ld-decode was that the sync decoding was accurate), the number of drop-outs (temporary loss of signal from the LaserDisc), the drop-out length and the VBI raw data (from field lines 16 to 17).
+![](assets/ld-analyse-rev6/main_window_LPF.png)
+
+The displayed frame (source, chroma-decoder or LPF) is made up of two fields that form alternate 'lines' of the image.  These fields are referred to as 'first' and 'second' fields denoting the order in which they should be interlaced in order to form the desired image.
+
+The main window shows information about the first and second field including the field numbers in the main window's status bar.
 
 The decoded frame is made up of several distinct areas.  The following diagram shows the location of the main areas (please see the PAL and NTSC specification documents for more detailed descriptions of the frame contents):
 
-![](assets/ld-analyse/ld-analyse_area-labels.png)
+![](assets/ld-analyse-rev6/distinct_areas_of_video_annotated.png)
+
+The most common controls are present on the main window under the frame slider-bar.  The functions of the various buttons are shown in the following diagram:
+
+![](assets/ld-analyse-rev6/main_window_control_buttons.png)
+
+Note that clicking on the 'interactive oscilloscope' button opens the line scope.  When the interactive oscilloscope button is activated it is possible to click in the frame viewer to highlight the required line in the line scope.  It is also possible to click-drag the mouse to interactively display video lines.
+
+![](assets/ld-analyse-rev6/oscilloscope_view.png)
 
 ## Highlight dropouts
 
 Dropouts are temporary losses of signal caused by dirt, damage, scratches or other defects on the originally sampled LaserDisc.  ld-decode detects areas of dropouts during the decoding process.  These detected areas are shown in the currently selected frame.  Red lines represent drop-outs in the first field of the frame and blue lines represent drop-outs in the second field.
 
-![](assets/ld-analyse/ld-analyse_do-highlighted.png)
+Dropouts are highlighted by clicking on the 'Dropouts Off' button which will then change to 'Dropouts On' (clicking again reverses this action):
 
-## Show active video extent
+![](assets/ld-analyse-rev6/highlight_dropouts.png)
 
-The 'show active video extent' option overlays two rectangles on the currently selected frame.  The largest box represents the expected visible area of the frame based on the PAL or NTSC timings provided by the appropriate specification.  The smaller box represents the maximum possible viewing area of the Philips VP415 LaserDisc player (used by the BBC Domesday LaserDisc system). 
+## Normal/Reverse field order
 
-![](assets/ld-analyse/ld-analyse_video-extent.png)
+Some LaserDiscs discs are mastered with the expected field order reversed.  This causes ld-analyse to combine the wrong fields and the resulting frame is a mix of two adjacent frames.  Clicking on the 'Normal Field-order' button reverses the displayed field order:
 
-## Reverse field order
+![](assets/ld-analyse-rev6/reverse_field_order_on.png)
 
-Some NTSC discs are mastered with the expected field order reversed.  This causes ld-analyse to combine the wrong fields and the resulting frame is a mix of two adjacent frames:
-
-![](assets/ld-analyse/ld-analyse_fieldorder_normal.png)
-
-For discs mastered with reversed field-order, select the 'reverse field order' option to inform ld-analyse that the field order should be corrected:
-
-![](assets/ld-analyse/ld-analyse_fieldorder_rev.png)
-
-Note that switching the field order will cause ld-analyse to return to the first frame of the TBC file.
+Clicking again on the same button will revert back to normal field order.  Note that switching the field order will cause ld-analyse to return to the first frame of the TBC file.
 
 # The File menu
 
-The file menu contains 4 options.
+The file menu contains options for handling the loading and saving of various files.
 
 ## Open TBC file
 
@@ -72,59 +76,62 @@ This option saves the currently selected frame as a PNG image.  The image saved 
 
 The TBC file typically contains a large amount of data collected by ld-decode from the VITS (Vertical Interval Test Signals) that can be used to assist with the analysis of decoded LaserDiscs.  ld-analyse supports visualising some of the VITS data but, for more detailed analysis, this option saves the VITS metadata (for the entire TBC) as a comma-separated values (CSV) file, suitable for import into a spreadsheet application.
 
+## Save VBI as CSV
+
+The TBC file typically contains a large amount of frame related information stored in the Vertical Banking Interval (VBI).  This option saves a summary of the VBI information for all frames as a CSV file.  Since this file contains frame numbers, time-codes, chapter numbers, etc. it is useful for external post-processing of video output.
+
 ## Exit
 
 This option quits ld-analyse and closes all windows.
 
 # The View Menu
 
-The view menu contains the one option.
+The view menu contains a number of options used to control the main window's frame view.
 
-![](assets/ld-analyse/ld-analyse_view-menu.png)
+## Zoom in
 
-## 1:1 Frame Size
+This option zooms into the frame image.  Note: if dropout highlighting is selected, highlighting will also zoom to make it easier to see DO areas.
 
-The 1:1 Frame Size option causes the main window to resize the frame viewer to the actual size of the captured frame (i.e. a 1:1 pixel representation).  The frame view can be resized by resizing the window up to the extents of the available display.  Selecting this option will return the view to the default 1:1 size.
+![](assets/ld-analyse-rev6/frame_zoomed_in.png)
+
+## Zoom out
+
+This option zooms out of the frame image.
+
+## Zoom to original size
+
+The zoom to original size option causes the main window to resize the frame viewer to the actual size of the captured frame (i.e. a 1:1 pixel representation).
+
+## Zoom to 2x size
+
+This option zooms the frame viewer to 2 times the original size.
+
+## Zoom to 3x size
+
+This option zooms the frame viewer to 3 times the original size.
 
 # The Window Menu
 
-The Window menu contains 7 options.
+The Window menu contains a number of options that open additional windows to assist with analysis.
 
-![](assets/ld-analyse/ld-analyse_window-menu.png)
+## Dropout analysis
 
-## Line scope
+The dropout analysis window shows a graph of dropouts detected in the whole TBC file.  The dropouts are averaged over multiple fields to simplify the view (the number of fields used per average increases as the total number of fields increases).  The graph shows the dropouts on the X axis (represented by the total length in picture 'dots' of all detected dropouts in the field) and the field number on the Y axis:
 
-The line scope provides an oscilloscope style view of a video line.  The current video line can be selected by clicking on the current frame (this will also open the line scope window if required).  Once the line scope window is open you can also use the 'previous' and 'next' buttons to select another line or simply type the required line in the spin-box provided.
+![](assets/ld-analyse-rev6/dropout_analysis.png)
 
-The view is divided into sections by several vertical lines.  The sections are as follows:
+## SNR analysis
 
-* Pilot/Vertical Sync
-* Colour burst
-* Front-porch
-* Visible line
-* Back porch
+The SNR analysis window shows the reported black peak SNR across the whole TBC video file.  SNR (Signal to Noise Ratio) gives a view of the quality of the original disc (and the capture player).  Higher values represent a better source signal.
 
-The top horizontal line represents the expected white-level IRE and the bottom horizontal line represents the expected black level IRE.
+* 35-40 - Good signal
+* 30-35 - Ok signal
+* 25-30 - Poor signal
+* 25 and below - rotten or badly damaged disc
 
-The YC tick-box shows the combined Y (Luminance) and C (Chrominance) values (the combined YC signal is the actual signal present in the original TBC video):
+Generally the signal will be worst at the beginning of a disc (due to the MTF effect on the optics) and then reach a peak quality around frame 15,000.  Some discs exhibit quality loss towards the end of the disc (as this area is most likely damaged by both handling and edge-rot issues).
 
-![](assets/ld-analyse/ld-analyse_osc-yc.png)
-
-The 'dropouts' tick-box will highlight any drop-outs detected on the line in red (in the YC view).  Unticking this box removes the highlighting:
-
-![](assets/ld-analyse/ld-analyse_osc-yc-no-do.png)
-
-The Y tick-box filters the original signal to present just the Luminance signal:
-
-![](assets/ld-analyse/ld-analyse_osc_y.png)
-
-The C tick-box filters the original signal to present just the Chrominance signal:
-
-![](assets/ld-analyse/ld-analyse_osc-c.png)
-
-If you select YC and Y or C, the YC line will dim to allow easier viewing of the sub-signals:
-
-![](assets/ld-analyse/ld-analyse_osc-all.png)
+![](assets/ld-analyse-rev6/snr_analysis.png)
 
 ## VBI
 
@@ -153,7 +160,7 @@ The original specification VBI tab shows the interpretation of the raw VBI data 
 * Sound mode - Mainly mono, stereo or bilingual (dual-mono)
 * Parity correct - a parity flag for the VBI (programme status part only)
 
-![](assets/ld-analyse/ld-analyse_vbi-original.png)
+![](assets/ld-analyse-rev6/ld-analyse_vbi-original.png)
 
 ## Amendment 2 specification VBI
 
@@ -167,64 +174,48 @@ The amendment 2 tab shows the VBI according to the amendment 2 version of the La
 * Standard video - True if main content is standard video
 * Sound mode - Mainly mono, stereo or bilingual (dual-mono)
 
-![](assets/ld-analyse/ld-analyse_vbi-amend2.png)
+![](assets/ld-analyse-rev6/ld-analyse_vbi-amend2.png)
 
-## NTSC
+## Line scope
 
-The NTSC specific window shows TBC metadata (if present) that is only available on NTSC discs.  For each data the value is shown as first field/second field.
+The line scope provides an oscilloscope style view of a video line.  The current video line can be selected by clicking on the current frame (this will also open the line scope window if required).  Once the line scope window is open you can also use the 'previous' and 'next' buttons to select another line or simply type the required line in the spin-box provided.
 
-* FM Code data - The raw data from the 40-bit FM code
-* First field flag - True if the field is a first field
-* White flag - White if the field has a white flag, otherwise black
+The view is divided into sections by several vertical lines.  The sections are as follows:
 
-Note: White flag is used by some early NTSC discs and is not typically reliable.
+* Pilot/Vertical Sync
+* Colour burst
+* Front-porch
+* Visible line
+* Back porch
 
-![](assets/ld-analyse/ld-analyse_ntsc-specific.png)
+The top horizontal line represents the expected white-level IRE and the bottom horizontal line represents the expected black level IRE.
 
-## Video metadata
+When in interactive mode a green line shows the position on the line that is selected in the main frame view window.
 
-The video metadata window shows some ld-decode specific metadata:
+The YC tick-box shows the combined Y (Luminance) and C (Chrominance) values (the combined YC signal is the actual signal present in the original TBC video):
 
-numberOfSequentialFields - The total number of fields available in the TBC file
-isSourcePal - True if source video is PAL, false if NTSC
-white16IRE - The IRE of the white level (as a 16-bit number)
-black16IRE - The IRE of the black level (as a 16-bit number)
+![](assets/ld-analyse-rev6/ld-analyse_osc-yc.png)
 
-![](assets/ld-analyse/ld-analyse_video-metadata.png)
+The 'dropouts' tick-box will highlight any drop-outs detected on the line in red (in the YC view).  Unticking this box removes the highlighting:
 
-## VITS Metrics
+![](assets/ld-analyse-rev6/ld-analyse_osc-yc-no-do.png)
 
-For details of the VITS Metrics fields please see the JSON metadata description for ld-decode.
+The Y tick-box filters the original signal to present just the Luminance signal:
 
-![](assets/ld-analyse/ld-analyse_vits.png)
+![](assets/ld-analyse-rev6/ld-analyse_osc_y.png)
 
-## Dropout analysis
+The C tick-box filters the original signal to present just the Chrominance signal:
 
-The dropout analysis window shows a graph of dropouts detected in the whole TBC file.  The dropouts are averaged over multiple fields to simplify the view (the number of fields used per average increases as the total number of fields increases).  The graph shows the dropouts on the X axis (represented by the total length in picture 'dots' of all detected dropouts in the field) and the field number on the Y axis:
+![](assets/ld-analyse-rev6/ld-analyse_osc-c.png)
 
-![](assets/ld-analyse/ld-analyse_DO-analysis.png)
+If you select YC and Y or C, the YC line will dim to allow easier viewing of the sub-signals:
 
-## SNR analysis
+![](assets/ld-analyse-rev6/ld-analyse_osc-all.png)
 
-The SNR analysis window shows the reported black peak SNR across the whole TBC video file.  SNR (Signal to Noise Ratio) gives a view of the quality of the original disc (and the capture player).  Higher values represent a better source signal.
+## Closed Captions
 
-* 35-40 - Good signal
-* 30-35 - Ok signal
-* 25-30 - Poor signal
-* 25 and below - rotten or badly damaged disc
-
-Generally the signal will be worst at the beginning of a disc (due to the MTF effect on the optics) and then reach a peak quality around frame 15,000.  Some discs exhibit quality loss towards the end of the disc (as this area is most likely damaged by both handling and edge-rot issues).
-
-![](assets/ld-analyse/ld-analyse_snr.png)
+On some NTSC discs closed caption subtitle information is included.  When the closed caption window is open it is possible to scroll through a contiguous sequence of frames (using the next frame button) - if CC information is present it will be typed out into the closed caption window.  Text in the CC window can be cut and pasted into another application if required.
 
 # The Help menu
 
-The help menu contains one option.
-
-![](assets/ld-analyse/ld-analyse_help-menu.png)
-
-## About
-
-The about option displays a window containing details about the ld-analyse application.
-
-![](assets/ld-analyse/ld-analyse_about.png)
+The help menu contains an about option that displays information about the application.
