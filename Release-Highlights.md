@@ -2,7 +2,7 @@
 
 ## ld-decode revision 6
 
-Coming soon to a github near you!
+December 22nd 2019
 
 * ld-decode processing speed greatly improved
 * ld-decode and ld-decode tool multithreading support
