@@ -5,6 +5,7 @@
 Coming soon to a github near you!
 
 * ld-decode processing speed greatly improved
+* ld-decode and ld-decode tool multithreading support
 * Lots (and lots) of bug fixes
 * Improved TBC
 * NTSC Analog audio improvements
@@ -13,8 +14,10 @@ Coming soon to a github near you!
 * Many improvements to the chroma decoder
 * New ld-analyse GUI with better UI and improved graphing
 * Differential dropout detection
+* Improved single-disc drop-out correction
 * Greatly improved EFM decoding with better filters and higher accuracy
 * Automatic disc mapping and metadata correction
+* Improved wiki with more documentation
 
 ## ld-decode revision 5
 
