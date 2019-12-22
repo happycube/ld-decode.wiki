@@ -66,3 +66,10 @@ The example is similar for PAL:
 
 `convert -size 928x576 -depth 16 rgb:outputpal.rgb ~/decodeout/frame$i.png`
 
+# CX Decoder
+
+_NOTE: cx-expander.py is still in an alpha state.  Quality and performance should improve in rev7_
+
+The rev6 version of the CX decoder uses standard input/output exclusively, works with the 44.1khz .pcm output from ld-decode, and has no options.
+
+`python3 cx-expander.py < in.pcm > decoded.pcm`
