@@ -16,7 +16,7 @@ Before attempting to install ld-decode ensure you have a sane (preferably fresh)
 
 To install ld-decode and the associated tools enter the following commands into a command terminal in the order shown (you will need root access to the machine via the sudo command to perform the installation):
 
-`sudo apt install clang libopencv-dev libfann-dev python3-numpy python3-scipy python3-matplotlib git qt5-default libqwt-qt5-dev libfftw3-dev python3-tk python3-pandas python3-numba libavformat-dev libavcodec-dev libavutil-dev`
+`sudo apt install clang libopencv-dev libfann-dev python3-numpy python3-scipy python3-matplotlib git qt5-default libqwt-qt5-dev libfftw3-dev python3-tk python3-pandas python3-numba libavformat-dev libavcodec-dev libavutil-dev ffmpeg openssl pv`
 
 `mkdir ~/github`
 
@@ -35,10 +35,6 @@ To install ld-decode and the associated tools enter the following commands into 
 `make all`
 
 `sudo make install`
-
-For FLAC compression and video encoding it is also recommended to install ffmpeg using the following command:
-
-`sudo apt install ffmpeg`
 
 # Post-installation
 
