@@ -36,6 +36,8 @@ To install ld-decode and the associated tools enter the following commands into 
 
 `sudo make install`
 
+The `make all` stage will take the most time - you can speed it up considerably by telling it to use multiple CPUs, e.g. `make -j8 all` to use 8 CPUs.
+
 # Post-installation
 
 For basic use instructions please see the [basic usage](Basic-usage-of-ld-decode) instructions on this wiki.  For more advanced topics please  browse the wiki contents using the navigation pane on the right of this page.
