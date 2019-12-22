@@ -2,6 +2,8 @@
 
 ## ld-decode revision 6
 
+![](assets/release-highlights/rev6_release.jpg)
+
 December 22nd 2019
 
 * ld-decode processing speed greatly improved
