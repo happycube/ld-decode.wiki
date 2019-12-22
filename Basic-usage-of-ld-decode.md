@@ -52,8 +52,9 @@ Use the --help option for more options.  Pipes are supported for both input and 
 
 Afterwards, you can view the raw RGB output from the comb filter using the following command:
 
-`display -size 760x488 -depth 16 rgb:output.rgb # NTSC`
-`display -size 928x576 -depth 16 rgb:output.rgb # PAL`
+NTSC: `display -size 760x488 -depth 16 rgb:output.rgb`
+
+PAL: `display -size 928x576 -depth 16 rgb:output.rgb`
 
 # Converting the RGB output into standard format pictures and video
 
