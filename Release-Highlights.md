@@ -6,6 +6,7 @@ Coming soon to a github near you!
 
 * ld-decode processing speed greatly improved
 * ld-decode and ld-decode tool multithreading support
+* Direct support for compressed RF disc images in ld-decode
 * Lots (and lots) of bug fixes
 * Improved TBC
 * NTSC Analog audio improvements
