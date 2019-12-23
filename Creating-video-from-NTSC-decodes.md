@@ -7,15 +7,12 @@ The following is a series of notes about how to use ffmpeg to convert the output
 Somebody who uses NTSC should really write this section...  Feel free to volunteer!
 
 Some form of interlaced mp4 format (used in the ralf decode example):
-```
-ffmpeg -f s16le -ar 44.1k -ac 2 -i ralf.dig.pcm -f rawvideo -r 30000/1001 -pix_fmt rgb48 -s 760x488 -i ralf.rgb -b:v 15000k -aspect 4:3 -vcodec mpeg4 -flags +ilme+ildct ralf.avi
-```
+
+`ffmpeg -f s16le -ar 44.1k -ac 2 -i ralf.dig.pcm -f rawvideo -r 30000/1001 -pix_fmt rgb48 -s 760x488 -i ralf.rgb -b:v 15000k -aspect 4:3 -vcodec mpeg4 -flags +ilme+ildct ralf.avi`
 
 Another example... Using YUV color-space conversion (but otherwise lossless):
 
-```
-ld-chroma-decoder -qf ntsc2d input.doc.tbc | ffmpeg -f rawvideo -r 30000/1001 -pix_fmt rgb48 -s 760x488 -i - -f s16le -r 44.1k -ac 2 -i input.efm.pcm -vcodec ffv1 -acodec flac -compression_level 11 -pix_fmt yuv444p -aspect 4:3 output.mkv
-```
+`ld-chroma-decoder -qf ntsc2d input.doc.tbc | ffmpeg -f rawvideo -r 30000/1001 -pix_fmt rgb48 -s 760x488 -i - -f s16le -r 44.1k -ac 2 -i input.efm.pcm -vcodec ffv1 -acodec flac -compression_level 11 -pix_fmt yuv444p -aspect 4:3 output.mkv`
 
 You could also use yuv420p for smaller files (with less color-space resolution).
 
@@ -23,6 +20,5 @@ If you want to ivtc (inverse telecine) it straight, add -vf fieldmatch=order=tff
 
 Decode and deinterlace (with 60p output):
 
-```
-ld-dropout-correct --output-json demo.doc.tbc.json demo.tbc | ld-chroma-decoder -l 6938 --input-json demo.tbc.json -qf ntsc2d - | ffmpeg -f rawvideo -r 30000/1001 -pix_fmt rgb48 -s 760x488 -i - -f s16le -r 44.1k -ac 2 -i demo.efm.pcm -vcodec ffv1 -acodec flac -compression_level 11 -vf yadif=mode=send_field:parity=tff,mcdeint=parity=0 -pix_fmt yuv422p -aspect 4:3 -shortest demo.yadif.mcdeint.mkv -y
-```
+`ld-dropout-correct --output-json demo.doc.tbc.json demo.tbc | ld-chroma-decoder -l 6938 --input-json demo.tbc.json -qf ntsc2d - | ffmpeg -f rawvideo -r 30000/1001 -pix_fmt rgb48 -s 760x488 -i - -f s16le -r 44.1k -ac 2 -i demo.efm.pcm -vcodec ffv1 -acodec flac -compression_level 11 -vf yadif=mode=send_field:parity=tff,mcdeint=parity=0 -pix_fmt yuv422p -aspect 4:3 -shortest demo.yadif.mcdeint.mkv -y`
+
