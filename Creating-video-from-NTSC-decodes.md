@@ -10,3 +10,8 @@ Some form of interlaced mp4 format (used in the ralf decode example):
 ```
 ffmpeg -f s16le -ar 44.1k -ac 2 -i ralf.dig.pcm -f rawvideo -r 30000/1001 -pix_fmt rgb48 -s 760x488 -i ralf.rgb -b:v 15000k -aspect 4:3 -vcodec mpeg4 -flags +ilme+ildct ralf.avi
 ```
+
+Another example... Using YUV color-space conversion (but otherwise lossless):
+```
+ld-chroma-decoder -qf ntsc2d input.doc.tbc | ffmpeg -f rawvideo -r 30000/1001 -pix_fmt rgb48 -s 760x488 -i - -f s16le -r 44.1k -ac 2 -i input.efm.pcm -vcodec ffv1 -acodec flac -compression_level 11 -pix_fmt yuv444p -aspect 4:3 output.mkv
+```
