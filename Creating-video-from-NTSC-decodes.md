@@ -20,3 +20,9 @@ ld-chroma-decoder -qf ntsc2d input.doc.tbc | ffmpeg -f rawvideo -r 30000/1001 -p
 You could also use yuv420p for smaller files (with less color-space resolution).
 
 If you want to ivtc (inverse telecine) it straight, add -vf fieldmatch=order=tff:field=bottom,decimate
+
+Decode and deinterlace (with 60p output):
+
+```
+ld-dropout-correct --output-json demo.doc.tbc.json demo.tbc | ld-chroma-decoder -l 6938 --input-json demo.tbc.json -qf ntsc2d - | ffmpeg -f rawvideo -r 30000/1001 -pix_fmt rgb48 -s 760x488 -i - -f s16le -r 44.1k -ac 2 -i demo.efm.pcm -vcodec ffv1 -acodec flac -compression_level 11 -vf yadif=mode=send_field:parity=tff,mcdeint=parity=0 -pix_fmt yuv422p -aspect 4:3 -shortest demo.yadif.mcdeint.mkv -y
+```
