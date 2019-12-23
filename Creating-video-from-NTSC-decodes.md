@@ -24,15 +24,10 @@ Decode and deinterlace (with 60p output):
 
 vapoursynth script (for qtgmc alone):
 
-`import vapoursynth as vs
-
+```import vapoursynth as vs
 import havsfunc as haf
-
 core = vs.get_core()
-
 clip = core.ffms2.Source(source='demo.mkv')
-
 clip = haf.QTGMC(clip,Preset='slow',TFF=True)
-
-clip.set_output()`
+clip.set_output()```
 
