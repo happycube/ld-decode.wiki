@@ -12,6 +12,11 @@ ffmpeg -f s16le -ar 44.1k -ac 2 -i ralf.dig.pcm -f rawvideo -r 30000/1001 -pix_f
 ```
 
 Another example... Using YUV color-space conversion (but otherwise lossless):
+
 ```
 ld-chroma-decoder -qf ntsc2d input.doc.tbc | ffmpeg -f rawvideo -r 30000/1001 -pix_fmt rgb48 -s 760x488 -i - -f s16le -r 44.1k -ac 2 -i input.efm.pcm -vcodec ffv1 -acodec flac -compression_level 11 -pix_fmt yuv444p -aspect 4:3 output.mkv
 ```
+
+You could also use yuv420p for smaller files (with less color-space resolution).
+
+If you want to ivtc (inverse telecine) it straight, add -vf fieldmatch=order=tff:field=bottom,decimate
