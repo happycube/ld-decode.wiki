@@ -77,8 +77,8 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | seqNo | Integer | The unique sequential field number for the field |
-| discLoc | Float | The location in the file (in fields) the field is located |
-| fileLoc | Float | The sample # in the file the field is located |
+| discLoc | real number | The location in the file (in fields) the field is located |
+| fileLoc | real number | The sample # in the file the field is located |
 | isFirstField | Boolean | true = first field, false = second field |
 | syncConf | Integer | 0 = poor, 100 = perfect - The percentage confidence of the sync point determination |
 | vits | Object vits | The VITS information |
