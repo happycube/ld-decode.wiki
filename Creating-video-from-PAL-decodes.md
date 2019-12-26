@@ -71,7 +71,7 @@ In order to comb-filter the .tbc file and combine analogue sound (pcm) with the 
 
 For upload to YouTube it is recommended to scale the video to 4:3 720p to prevent YouTube's own re-encoding from badly degrading the image quality.  An example command is as follows:
 
-`ld-chroma-decoder input.tbc | ffmpeg -f s16le -ar 44.1k -ac 2 -i input.pcm -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -i - -pix_fmt yuv420p -vcodec libx264 -crf 18 -flags +ildct+ilme -aspect 960:720 output.YT.mp4`
+`ld-chroma-decoder input.tbc | ffmpeg -f s16le -ar 44.1k -ac 2 -i input.pcm -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -i - -pix_fmt yuv420p -vcodec libx264 -vf scale=1536x1152:flags=lanczos -crf 16 -flags +ildct+ilme -aspect 768:576 output.YT.mp4`
 
 ## Encode with deinterlacing
 
