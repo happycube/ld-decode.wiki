@@ -82,3 +82,7 @@ In order to comb-filter the .tbc file and combine analogue sound (pcm) with the 
 `ld-chroma-decoder input.tbc | ffmpeg -f s16le -ar 44.1k -ac 2 -i input.pcm -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -i - -vf "w3fdif=complex:all" -pix_fmt yuv420p -vcodec libx264 -crf 18 -aspect 768:576 "output.576p50.mp4"`
 
 Note: you can use -c:v instead of -vcodec and -filter:v instead of -vf as recommended by the new ffmpeg standards.
+
+For upload to YouTube (with deinterlacing) it is recommended to scale the video to 4:3 1536x1152 to prevent YouTube's own re-encoding from badly degrading the image quality.  An example command is as follows:
+
+`ld-chroma-decoder input.tbc | ffmpeg -f s16le -ar 44.1k -ac 2 -i input.pcm -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -i - -pix_fmt yuv420p -vcodec libx264 -vf "bwdif=1,scale=1536x1152:flags=lanczos" -crf 16 -flags +ildct+ilme -aspect 768:576 output.YT.mp4`
