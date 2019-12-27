@@ -52,5 +52,13 @@ If you wish to use the development branch (and you know what it is for and how t
 
 This example command will clone the rev7 branch onto your local machine.
 
+Building the rev7 branch is simpler than master, because the toplevel `Makefile` knows how to build all the parts at once. Once you've installed the dependencies as above, you can just do:
+
+`cd ~/github/ld-decode`
+
+`make -j8` (where `8` is however many CPUs you want to use)
+
+`sudo make install`
+
 Note: If you wish to contribute to the project by creating a push request containing your work, please submit it to the latest development branch rather than the master.  Push requests to master will typically be rejected.
 
