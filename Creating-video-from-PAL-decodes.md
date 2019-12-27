@@ -86,3 +86,8 @@ Note: you can use -c:v instead of -vcodec and -filter:v instead of -vf as recomm
 For upload to YouTube (with deinterlacing) it is recommended to scale the video to 4:3 1536x1152 to prevent YouTube's own re-encoding from badly degrading the image quality.  An example command is as follows:
 
 `ld-chroma-decoder input.tbc | ffmpeg -f s16le -ar 44.1k -ac 2 -i input.pcm -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -i - -pix_fmt yuv420p -vcodec libx264 -vf "bwdif=1,scale=1536x1152:flags=lanczos" -crf 16 -flags +ildct+ilme -aspect 768:576 output.YT.mp4`
+
+## Bilingual or dual-mono sound
+Some LaserDiscs provide bilingual/dual-mono sound. This is where the stereo audio is two independent mono tracks.  To map this correctly through ffmpeg use a command similar to the following:
+
+`ffmpeg -i stereo.wav -map_channel 0.0.0 left.wav -map_channel 0.0.1 right.wav`
