@@ -26,13 +26,7 @@ To install ld-decode and the associated tools enter the following commands into 
 
 `cd ~/github/ld-decode`
 
-`make`
-
-`cd tools/`
-
-`qmake`
-
-`make all`
+`make -j8` (where `8` is however many CPUs you want to use)
 
 `sudo make install`
 
@@ -48,17 +42,6 @@ The installation above will install the 'master' github branch.  This is the tes
 
 If you wish to use the development branch (and you know what it is for and how to handle active software development), you can clone the development branch with a command such as the following:
 
-`git clone --single-branch --branch rev7 https://github.com/happycube/ld-decode`
+`git clone --single-branch --branch great-fix-dev https://github.com/happycube/ld-decode`
 
-This example command will clone the rev7 branch onto your local machine.
-
-Building the rev7 branch is simpler than master, because the toplevel `Makefile` knows how to build all the parts at once. Once you've installed the dependencies as above, you can just do:
-
-`cd ~/github/ld-decode`
-
-`make -j8` (where `8` is however many CPUs you want to use)
-
-`sudo make install`
-
-Note: If you wish to contribute to the project by creating a push request containing your work, please submit it to the latest development branch rather than the master.  Push requests to master will typically be rejected.
-
+This example command will clone the great-fix-dev branch onto your local machine.
