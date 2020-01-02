@@ -11,6 +11,7 @@
 - [ld-decode tools](ld-decode-tools)
 - [PAL decode guide](Creating-video-from-PAL-decodes)
 - [NTSC decode guide](Creating-video-from-NTSC-decodes)
+- [TBC median stacking guide](TBC-median-stacking-guide)
 
 ## Technical
 - [EFM metadata](EFM-audio-and-data-metadata-format)
