@@ -36,7 +36,7 @@ import vapoursynth as vs
 import mvsfunc as mvs
 core = vs.get_core()
 
-#Load raw .tbc files. Should be dropout-corrected to catch any dropouts from the master plate. NOTE: For PAL, set width to 1135 and height to 313
+#Load raw .tbc files. Should be dropout-corrected to catch any dropouts from the master plate. NOTE: For PAL, set width to 1135 and height to 313, and fpsnum=50000, fpsden=1000
 a = core.raws.Source(r'side1-a.doc.tbc', width=910, height=263, src_fmt="gray16", fpsnum=60000)
 b = core.raws.Source(r'side1-b.doc.tbc', width=910, height=263, src_fmt="gray16", fpsnum=60000)
 c = core.raws.Source(r'side1-c.doc.tbc', width=910, height=263, src_fmt="gray16", fpsnum=60000)
