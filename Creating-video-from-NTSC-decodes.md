@@ -43,7 +43,6 @@ If there are many messages stating that fields are still interlaced and you see 
 
 Caevat: not all telecined sources are easy to work with. If there was mishandling in the mastering process, there can be blending of fields, which is more difficult to restore. Such sources can be identified by transparent-looking interlace lines. Either treat it as 59.97i material, or see the vapoursynth examples below.
 
-Some form of interlaced mp4 format (used in the ralf decode example) is show below:
 
 ![field-blended example](assets/ntscguide/blended.gif "blended")
 
@@ -74,6 +73,7 @@ clip.set_output()
 
 `vspipe qtgmc.vpy - -y | ffmpeg -i - -f s16le -r 44.1k -ac 2 -i input.efm.pcm -vcodec libx264 -preset slow -crf 16 -acodec flac -compression_level 8 -pix_fmt yuv420p -aspect 4:3 output.qtgmc.mp4 -y`
 
+Requires [havsfunc](https://github.com/HomeOfVapourSynthEvolution/havsfunc) and its dependencies. 
 
 For pull-down material:
 
@@ -88,8 +88,6 @@ clip.set_output()
 ```
 
 `vspipe ivtc.vpy - -y | ffmpeg -i - -f s16le -r 44.1k -ac 2 -i input.efm.pcm -vcodec libx264 -preset slow -crf 16 -acodec flac -compression_level 8 -pix_fmt yuv420p -aspect 4:3 output.ivtc.mp4 -y`
-
-Requires [havsfunc](https://github.com/HomeOfVapourSynthEvolution/havsfunc) and its dependencies. 
 
 
 Field-blend restoration script:
