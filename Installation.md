@@ -4,7 +4,7 @@ ld-decode and the various included tools are designed for (and tested on) Ubuntu
 
 # System requirements
 
-ld-decode performs complex mathematics on huge datasets and therefore requires a fairly high-end PC for any serious use.  An i9/i7 with 16Gb of RAM and 8 Tbytes of hard-drive is recommended, however the minimum requirements are an i5 with 8Gb RAM and 512Gb of hard-drive. 
+ld-decode performs complex mathematics on huge datasets and therefore requires a fairly high-end PC for any serious use.  A Haswell (or newer) i9/i7 or Ryzen with 16Gb of RAM and 8 Tbytes of hard-drive is recommended, however the minimum requirements are a Sandy Bridge i5 with 8Gb RAM and 512Gb of hard-drive.
 
 # Pre-installation
 
