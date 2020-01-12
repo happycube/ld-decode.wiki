@@ -1,1 +1,3 @@
-If you are interested in discussing the technical aspects of the ld-decode or Domesday86 projects there is a [freenode IRC](https://freenode.net/) channel available #domesday86
+We have now switched from IRC to Discord - Please click on the following invite if you'd like to join the project's Discord server: https://discord.gg/pVVrrxd
+
+
