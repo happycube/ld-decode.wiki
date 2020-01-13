@@ -22,7 +22,7 @@ If you see no interlacing, it is 29.97p (this is not common).
 
 59.94i material will look smoothest deinterlaced to 59.94p. Generally the best deinterlacer for this is QTGMC, which is an avisynth/vapoursynth script and is not available in ffmpeg.
 
-A fair subtitute using ffmpeg-only filters is:
+A fair substitute using ffmpeg-only filters is:
 
 `ld-chroma-decoder input.tbc -qf ntsc2d - | ffmpeg -f rawvideo -r 30000/1001 -pix_fmt rgb48 -s 760x488 -i - -f s16le -r 44.1k -ac 2 -i input.efm.pcm -vcodec libx264 -preset slow -crf 16 -acodec flac -compression_level 8 -vf dedot=m=rainbows,yadif=mode=send_field:parity=tff,mcdeint=parity=0 -pix_fmt yuv420p -aspect 4:3 output.yadif.mcdeint.mp4 -y`
 
@@ -41,7 +41,7 @@ If there are many messages stating that fields are still interlaced and you see 
 
 `dedot=m=rainbows` is a derainbowing filter, and should be removed when ld-chroma-decoder has improved ntsc decoding, as it may cause artifacts.
 
-Caevat: not all telecined sources are easy to work with. If there was mishandling in the mastering process, there can be blending of fields, which is more difficult to restore. Such sources can be identified by transparent-looking interlace lines. Either treat it as 59.94i material, or see the vapoursynth examples below.
+Caveat: not all telecined sources are easy to work with. If there was mishandling in the mastering process, there can be blending of fields, which is more difficult to restore. Such sources can be identified by transparent-looking interlace lines. Either treat it as 59.94i material, or see the vapoursynth examples below.
 
 
 ![field-blended example](assets/ntscguide/blended.gif "blended")
