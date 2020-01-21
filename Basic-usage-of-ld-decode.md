@@ -1,5 +1,5 @@
 # Obtaining a LaserDisc RF sample
-Before you can decode anything with ld-decode, you will need something to decode.  There are two choices; find someone awesome with a RF capture you desire and get a copy of it or use the Domesday Duplicator (along with a calibrated LaserDisc player) and capture your own.
+Before you can decode anything with ld-decode, you will need something to decode.  There are two choices; find someone awesome with a RF capture you desire and get a copy of it or use the [Domesday Duplicator](https://www.domesday86.com/?page_id=978) (along with a calibrated LaserDisc player) and capture your own.
 
 The resulting file has the extension .lds (or .ldf if it's been FLAC compressed with ld-compress which you can find in the ld-decode github repo under scripts).  The .lds is a 10-bit packed RF sample file, if you want to view the raw RF in a tool like audacity use a command such as the following to convert it into a 16-bit signed raw format:
 
@@ -25,7 +25,7 @@ Note that the 'outputfile' shouldn't have a .tbc extension - ld-decode will add 
 Once the decode is finished you will have a bunch of files ready for the next parts of the process.
 
 # VBI data
-Every disc, within the PAL or NTSC, has a Vertical blanking interval - this is the gap (form the oldern days of CRT TVs) where the raster had to get from the bottom of the TV back to the top - nothing can be displayed whilst that happens, so some smart cookie decided to put useful data in there so the LaserDisc player wouldn't get bored waiting.  The VBI data (often just called VBI as it sounds cooler) contains useful information about the video such as frame numbering.
+Every disc, within the PAL or NTSC, has a Vertical blanking interval - this is the gap (from the prehistoric days of CRT TVs) where the raster had to get from the bottom of the TV back to the top - nothing could be displayed whilst that happened, so some smart-cookie decided to put useful data in there so the LaserDisc player wouldn't get bored waiting.  The VBI data (often just called VBI as it sounds cooler) contains useful information about the video such as frame numbering.
 
 ld-decode will have already put some basic VBI data in the metadata (the .tbc.json file mentioned before) - but you can make it more complete by using the following command:
 
@@ -36,7 +36,7 @@ To view the decoded NTSC/PAL .tbc use the following command:
 
     ld-analyse
 
-ld-analyse is so awesome and provides so much good information, it needs it's own wiki just to describe it.
+ld-analyse is so awesome and provides so much good information, it needs it's [own wiki just to describe it](https://github.com/happycube/ld-decode/wiki/ld-analyse-User-Guide).
 
 # Drop-out correction
 Every now and again there is a loss of RF from a LaserDisc, the signal goes 'poof!' for a very short period.  This is called a drop-out (so we get DO (Drop Out), DOD (Drop Out Detection) and DOC (Drop Out Correction)).  These appear as annoying black/white lines in the frames.  You can correct most of these dropouts using the following command:
@@ -57,7 +57,7 @@ Running the NTSC/PAL through the chroma-decoder produces a seriously huge raw RG
 # Making a nice MP4 file of the result
 This is a tricky one as there is no one-size-fits-all solution.  To help with this you can look at the following wonderful wiki pages:
 
-NTSC decode guide
-PAL decode guide
+[NTSC decode guide](https://github.com/happycube/ld-decode/wiki/Creating-video-from-NTSC-decodes)
+[PAL decode guide](https://github.com/happycube/ld-decode/wiki/Creating-video-from-PAL-decodes)
 
-That's it, you are now an uber-user and can begin to impress your friends with your new found skills!
+That's it, you are now an uber-user and can begin to impress your friends with your new found skills!  Once you are done with that, it's worth browsing the rest of the wiki for more information and some more advanced tricks.
