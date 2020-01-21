@@ -58,6 +58,7 @@ Running the NTSC/PAL through the chroma-decoder produces a seriously huge raw RG
 This is a tricky one as there is no one-size-fits-all solution.  To help with this you can look at the following wonderful wiki pages:
 
 [NTSC decode guide](https://github.com/happycube/ld-decode/wiki/Creating-video-from-NTSC-decodes)
+
 [PAL decode guide](https://github.com/happycube/ld-decode/wiki/Creating-video-from-PAL-decodes)
 
 That's it, you are now an uber-user and can begin to impress your friends with your new found skills!  Once you are done with that, it's worth browsing the rest of the wiki for more information and some more advanced tricks.
