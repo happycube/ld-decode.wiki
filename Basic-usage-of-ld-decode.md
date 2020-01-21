@@ -12,20 +12,20 @@ The first step in the decoding process is the complicated (and time-consuming) p
 
 The other complex things ld-decode does are 'time-base correction' and 'framing' - and, as confusing as it sounds, 'framing' is actually about processing fields... As the disc spins, jitters and flies around merrily in a LaserDisc player, it's not very accurate about it.  To remove all of these timing issues (which make the video go wibbily-wobbily) ld-decode picks up on the timing signals in the RF and stretches and contracts things to make everything look right.  As well as this time-base correction, all of the NTSC/PAL information is arranged into fields which then go to make up the frames (every frame has a first and second field which are interlaced to make a complete 'picture').
 
-In order to perform all this work ld-decode needs to know the type of video (NTSC is default, but --pal selects PAL), where to start (--start <sequential frame number>) and how much to do (--length <maximum number of frames) - although, if you don't specify a length or a start things will start from the beginning of the .lds/.ldf and continue until the end (or a lead-out frame).
+In order to perform all this work ld-decode needs to know the type of video (NTSC is default, but --pal selects PAL), where to start (--start <sequential frame number>) and how much to do (--length <maximum number of frames) - although, if you don't specify a length or a start, things will start from the beginning of the .lds/.ldf and continue until the end (or a lead-out frame).
 
 Some captures include 'spin-up' - this is the bit where the player spins up the disc and settles onto the start of the first field of the first frame.  As the player spins up the RF is all over the place and can't be decoded.  ld-decode will attempt to skip this, but sometimes it needs some guidance with --start.  The 'sequential frame' is the number of frames included from the start of the .lds/.ldf (it has nothing to do with the VBI frame numbering that might be shown by a real LD player).
 
 So to decode something you might use a command such as:
 
-   ld-decode /my/indisc/awesome.ldf /my/outdisc/outputfile --start 300 --length 1000
+    ld-decode /my/indisc/awesome.ldf /my/outdisc/outputfile --start 300 --length 1000
 
 Note that the 'outputfile' shouldn't have a .tbc extension - ld-decode will add this itself (no one knows why this is... it will always be a mystery).
 
 Once the decode is finished you will have a bunch of files ready for the next parts of the process.
 
 # VBI data
-Every disc, within the PAL or NTSC, has a Vertical blanking interval - this is the gap (in the olden days of CRT TVs) where the raster had to get from the bottom of the TV back to the top - nothing can be displayed whilst that happens, so some smart cookie decided to put useful data in there so the LaserDisc player wouldn't get bored waiting.  The VBI data (often just called VBI as it sounds cooler) contains useful information about the video such as frame numbering.
+Every disc, within the PAL or NTSC, has a Vertical blanking interval - this is the gap (form the oldern days of CRT TVs) where the raster had to get from the bottom of the TV back to the top - nothing can be displayed whilst that happens, so some smart cookie decided to put useful data in there so the LaserDisc player wouldn't get bored waiting.  The VBI data (often just called VBI as it sounds cooler) contains useful information about the video such as frame numbering.
 
 ld-decode will have already put some basic VBI data in the metadata (the .tbc.json file mentioned before) - but you can make it more complete by using the following command:
 
@@ -41,7 +41,7 @@ ld-analyse is so awesome and provides so much good information, it needs it's ow
 # Drop-out correction
 Every now and again there is a loss of RF from a LaserDisc, the signal goes 'poof!' for a very short period.  This is called a drop-out (so we get DO (Drop Out), DOD (Drop Out Detection) and DOC (Drop Out Correction)).  These appear as annoying black/white lines in the frames.  You can correct most of these dropouts using the following command:
 
-ld-dropout-correct /my/outdisc/outputfile.tbc /my/outdisc/outputfile_doc.tbc
+    ld-dropout-correct /my/outdisc/outputfile.tbc /my/outdisc/outputfile_doc.tbc
 
 Again, you can view the result of this correction in ld-analyse.
 
@@ -52,7 +52,7 @@ To turn NTSC or PAL back into a colour image it has to be processed with a chrom
 
 Running the NTSC/PAL through the chroma-decoder produces a seriously huge raw RGB file or all the frames, you can do this with a command such as:
 
-   ld-chroma-decoder /my/outdisc/outputfile_doc.tbc /my/outdisc/outputfile_doc.rgb
+    ld-chroma-decoder /my/outdisc/outputfile_doc.tbc /my/outdisc/outputfile_doc.rgb
 
 # Making a nice MP4 file of the result
 This is a tricky one as there is no one-size-fits-all solution.  To help with this you can look at the following wonderful wiki pages:
