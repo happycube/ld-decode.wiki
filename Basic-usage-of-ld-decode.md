@@ -1,75 +1,48 @@
-# Decoding a raw RF LaserDisc sample
+# Obtaining a LaserDisc RF sample
+Before you can decode anything with ld-decode, you will need something to decode.  There are two choices; find someone awesome with a RF capture you desire and get a copy of it or use the Domesday Duplicator (along with a calibrated LaserDisc player) and capture your own.
 
-The following command example shows how to process a LaserDisc RF image (.lds file).  This command demodulates the sample, separates it into fields and then performs a digital time-base correction.  The output file is suitable for use with a comb-filter included in the tools subdirectory:
+The resulting file has the extension .lds (or .ldf if it's been FLAC compressed with ld-compress which you can find in the ld-decode github repo under scripts).  The .lds is a 10-bit packed RF sample file, if you want to view the raw RF in a tool like audacity use a command such as the following to convert it into a 16-bit signed raw format:
 
-`python3 ld-decode.py input.lds output -s 1 -l 25`
+    ld-lds-converter --input my.lds --output my.raw --unpack
 
-`python3 ld-decode.py input.lds output --start 1 --length 25`
+If you have a new capture environment it can be very useful to make a small .lds (just a few seconds) at the start, middle and end of a disc, then view in audacity to make sure the capture environment is good.
 
-`python3 ld-decode.py input.lds output --pal -start 1 --length 25`
+# Making your first .tbc file
+The first step in the decoding process is the complicated (and time-consuming) process of converting the raw LaserDisc RF into multiple streams of .tbc (the NTSC or PAL field stream), .pcm (a raw 44.1Khz 16-bit stereo analogue sound track), .efm (the digital audio/data track) and tbc.json which is a metadata file (i.e. it describes the .tbc file to the rest of the wondrous tools in the ld-decode tool-chain (more about this soon!).
 
-The syntax is input-file, output-file, start-offset (in frames) and frames-to-decode.  So the example above starts at the beginning of the input file and processes 25 frames.  Note that ld-decode.py automatically adds the .tbc extension to the output video file.
+The other complex things ld-decode does are 'time-base correction' and 'framing' - and, as confusing as it sounds, 'framing' is actually about processing fields... As the disc spins, jitters and flies around merrily in a LaserDisc player, it's not very accurate about it.  To remove all of these timing issues (which make the video go wibbily-wobbily) ld-decode picks up on the timing signals in the RF and stretches and contracts things to make everything look right.  As well as this time-base correction, all of the NTSC/PAL information is arranged into fields which then go to make up the frames (every frame has a first and second field which are interlaced to make a complete 'picture').
 
-For NTSC disks, the default black level is 7.5IRE (used on US disks).  For Japanese disks which use 0 IRE, set the --NTSCJ option.  (On some LD players, --NTSCJ is called D-EXT)
+In order to perform all this work ld-decode needs to know the type of video (NTSC is default, but --pal selects PAL), where to start (--start <sequential frame number>) and how much to do (--length <maximum number of frames) - although, if you don't specify a length or a start things will start from the beginning of the .lds/.ldf and continue until the end (or a lead-out frame).
 
-Note that, if you would like to redirect the output from ld-decode to a log file you can use the following syntax:
+Some captures include 'spin-up' - this is the bit where the player spins up the disc and settles onto the start of the first field of the first frame.  As the player spins up the RF is all over the place and can't be decoded.  ld-decode will attempt to skip this, but sometimes it needs some guidance with --start.  The 'sequential frame' is the number of frames included from the start of the .lds/.ldf (it has nothing to do with the VBI frame numbering that might be shown by a real LD player).
 
-`python3 -u ld-decode.py [decode options] 2>&1 | tee ld-decode.log`
+So to decode something you might use a command such as:
 
-In addition to the video file, the ld-decode.py command will also output a .pcm file containing the analog audio information (if present).  The .pcm audio output file is a raw PCM in 16-bit, 48KHz, 2 channel, little-endian format sound file.
+   ld-decode /my/indisc/awesome.ldf /my/outdisc/outputfile --start 300 --length 1000
 
-When processing a .lds file into .tbc ld-decode will also produce a .tbc.json file containing JSON metadata used by the ld-decode-tools (in the tools/ directory) when further processing the output.
+Note that the 'outputfile' shouldn't have a .tbc extension - ld-decode will add this itself (no one knows why this is... it will always be a mystery).
 
-You can view the raw field output from ld-decode.py using the 'display' command:
+Once the decode is finished you will have a bunch of files ready for the next parts of the process.
 
-NTSC: `display -size 910x263 -depth 16 gray:output.tbc`
+# VBI data
+Every disc, within the PAL or NTSC, has a Vertical blanking interval - this is the gap (in the olden days of CRT TVs) where the raster had to get from the bottom of the TV back to the top - nothing can be displayed whilst that happens, so some smart cookie decided to put useful data in there so the LaserDisc player wouldn't get bored waiting.  The VBI data (often just called VBI as it sounds cooler) contains useful information about the video such as frame numbering.
 
-PAL: `display -size 1135x313 -depth 16 gray:output.tbc`
+ld-decode will have already put some basic VBI data in the metadata (the .tbc.json file mentioned before) - but you can make it more complete by using the following command:
 
-## Other lddecode options
-### Seeking
-The --seek (-S) option attempts to seek to an exact frame #.  (--start is currently still used in conjunction for the starting raw location, and can be helpful when seeking in a full disk.)
+ld-process-vbi /my/outdisc/outputfile.tbc
 
-### EFM
-EFM (digital data/audio decoding) is selected by default.  Use --noEFM to disable EFM output when not required.
+# Viewing the resulting decode
+To view the decoded NTSC/PAL .tbc use the following command:
 
-### Analogue Audio
-Analogue audio is selected by default.  Use --daa to disable analogue PCM audio when not required.
+ld-analyse
 
-### Video drop-out detection
-Video drop-out detection is enabled by default.  Use --noDOD to disable when not required.
+ld-analyse is so awesome and provides so much good information, it needs it's own wiki just to describe it.
 
-### Halt on lead-out
-By default ld-decode will stop decoding when a lead-out field is detected (typically found at the end of a disc).  Use --ignoreleadout to disable this check.
+# Drop-out correction
+Every now and again there is a loss of RF from a LaserDisc, the signal goes 'poof!' for a very short period.  This is called a drop-out (so we get DO (Drop Out), DOD (Drop Out Detection) and DOC (Drop Out Correction)).  These appear as annoying black/white lines in the frames.  You can correct most of these dropouts using the following command:
 
-# Comb filter
+ld-dropout-correct /my/outdisc/outputfile.tbc /my/outdisc/outputfile_doc.tbc
 
-To process the output file from ld-decode.py into a raw RGB file use the following command:
+Again, you can view the result of this correction in ld-analyse.
 
-`ld-chroma-decoder outputntsc.tbc outputntsc.rgb`
-
-Use the --help option for more options.  Pipes are supported for both input and output.
-
-Afterwards, you can view the raw RGB output from the comb filter using the following command:
-
-NTSC: `display -size 760x488 -depth 16 rgb:output.rgb`
-
-PAL: `display -size 928x576 -depth 16 rgb:output.rgb`
-
-# Converting the RGB output into standard format pictures and video
-
-To convert NTSC video into a series of PNG frames use the following example command:
-
-`convert -size 760x488 -depth 16 rgb:outputntsc.rgb ~/decodeout/frame$i.png`
-
-The example is similar for PAL:
-
-`convert -size 928x576 -depth 16 rgb:outputpal.rgb ~/decodeout/frame$i.png`
-
-# CX Decoder
-
-_NOTE: cx-expander.py is still in an alpha state.  Quality and performance should improve in rev7_
-
-The rev6 version of the CX decoder uses standard input/output exclusively, works with the 44.1khz .pcm output from ld-decode, and has no options.
-
-`python3 cx-expander.py < in.pcm > decoded.pcm`
+As a special note (for all you Unix whizzkids) - ld-dropout-correct, ld-chroma-decoder (see below) and ffmpeg all support 'pipelining' so, if you know what you are doing, there is no need to create intermediate files as you go).
