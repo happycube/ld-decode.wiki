@@ -29,12 +29,12 @@ Every disc, within the PAL or NTSC, has a Vertical blanking interval - this is t
 
 ld-decode will have already put some basic VBI data in the metadata (the .tbc.json file mentioned before) - but you can make it more complete by using the following command:
 
-ld-process-vbi /my/outdisc/outputfile.tbc
+    ld-process-vbi /my/outdisc/outputfile.tbc
 
 # Viewing the resulting decode
 To view the decoded NTSC/PAL .tbc use the following command:
 
-ld-analyse
+    ld-analyse
 
 ld-analyse is so awesome and provides so much good information, it needs it's own wiki just to describe it.
 
@@ -46,3 +46,18 @@ ld-dropout-correct /my/outdisc/outputfile.tbc /my/outdisc/outputfile_doc.tbc
 Again, you can view the result of this correction in ld-analyse.
 
 As a special note (for all you Unix whizzkids) - ld-dropout-correct, ld-chroma-decoder (see below) and ffmpeg all support 'pipelining' so, if you know what you are doing, there is no need to create intermediate files as you go).
+
+# Dude, where's my colour?
+To turn NTSC or PAL back into a colour image it has to be processed with a chroma-decoder (because chroma is a posh word for colour and it has to be decoded); sometimes this is called comb-filtering, but it's got nothing to do with hairstyles really, so nobody knows why.
+
+Running the NTSC/PAL through the chroma-decoder produces a seriously huge raw RGB file or all the frames, you can do this with a command such as:
+
+   ld-chroma-decoder /my/outdisc/outputfile_doc.tbc /my/outdisc/outputfile_doc.rgb
+
+# Making a nice MP4 file of the result
+This is a tricky one as there is no one-size-fits-all solution.  To help with this you can look at the following wonderful wiki pages:
+
+NTSC decode guide
+PAL decode guide
+
+That's it, you are now an uber-user and can begin to impress your friends with your new found skills!
