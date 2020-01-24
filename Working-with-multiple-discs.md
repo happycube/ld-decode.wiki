@@ -72,7 +72,7 @@ The ld-dropout-correct tool supports both single source correction and multi-sou
 
 Note that single-source correction is still possible even with multiple sources.  In the unlikely event that a good replacement can't be found from the other sources (such as errors detected by the luma clip detection mentioned above) the corrector will use the normal inter-field correction within the same source.
 
-The dropout correction tool corrects only one source at a time; so the first source provided is the 'master' and the following sources are used to correct it.  For example, to dropout correct the ds1 source, you would use the following command:
+The dropout correction tool corrects only one source at a time; so the first source provided is the 'master' and the following sources are used to correct it (the last specified file is the output .tbc filename).  For example, to dropout correct the ds1 source, you would use the following command:
 
     ld-dropout-correct dragonslair_ds1_mapped.tbc dragonslair_ds2_mapped.tbc \
     dragonslair_ds3_mapped.tbc dragonslair_ds4_mapped.tbc \
