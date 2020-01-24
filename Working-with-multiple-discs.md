@@ -1,7 +1,7 @@
 # Overview
 Working with multiple disc sources allows the use of some specific ld-decode features that can greatly enhance the final video produced from LaserDisc sources.  This wiki page aims to explain the available tools and how to use them.
 
-Note that multiple disc source tools are largely new and experimental and may not work for all types and formats of discs (especially NTSC CAV sources that contain pulldown frames).
+Working with multiple sources is a relatively complicated task.  You will need a basic understanding of the structure of NTSC and PAL LaserDiscs with regards to VBI data, field/frame structure as well as 2:3 pulldown and what it's used for.  The multiple disc source tools are largely new and experimental and may not work for all types and formats of discs (especially NTSC CAV sources).
 
 It is important that all disc sources are made from the same 'master plate' i.e. they have to be identical.  Some discs have multiple revisions and it can be hard to spot.  Typically mint-marks on the disc will show if physical discs really came from the same source.
 
