@@ -3,6 +3,8 @@ Working with multiple disc sources allows the use of some specific ld-decode fea
 
 Note that multiple disc source tools are largely new and experimental and may not work for all types and formats of discs (especially NTSC CAV sources that contain pulldown frames).
 
+It is important that all disc sources are made from the same 'master plate' i.e. they have to be identical.  Some discs have multiple revisions and it can be hard to spot.  Typically mint-marks on the disc will show if physical discs really came from the same source.
+
 # Preparing disc images
 All required sources must first be decoded using ld-decode.  It's recommended that you clearly label source .tbc files to make it clear which disc is which.  In this example we will use 4 copies of the Dragon's Lair (NTSC CAV with pulldown) discs named as follows:
 
@@ -14,7 +16,7 @@ All required sources must first be decoded using ld-decode.  It's recommended th
 Once you have the disc images decoded it is possible to use ld-analyse (specifically the SNR and DO graphs) to work out how good each copy is.  Rank them in order of best to worse.  In this wiki we will assume that ds1 is the best copy and ds4 is the worst.
 
 # Process the VBI
-It is very important that the VBI metadata is as good as possible for any discs used with combinational tools.  Ensure the ld-process-vbi is used with all source .tbc files:
+It is very important that the VBI metadata is as good as possible for any discs used with combinational tools.  Ensure that ld-process-vbi is used with all source .tbc files:
 
     ld-process-vbi dragonslair_ds1.tbc
     ld-process-vbi dragonslair_ds2.tbc
@@ -36,4 +38,23 @@ All sources must be successfully disc mapped before any other combinational tool
     ld-discmap dragonslair_ds4.tbc dragonslair_ds4_mapped.tbc
 
 # Differential Dropout Detection
-TBA
+Differential dropout detection works by looking at the difference between multiple copies of the same disc.  Each matching field in the source .tbc files is compared to all other matching fields to produce a difference map.  The differences between the fields is caused only by errors - and these errors are marked as dropouts in the metadata.
+
+The process becomes more accurate as the number of sources increase.  With only 3 sources, 2 frames should match with 1 in error, with 4 sources 3 should match with 1 in error.  If multiple sources have dropouts in the same place (or dropouts that overlap in the same place) this will produce false-positives.
+
+Although differential dropout detection will work with 3 sources, 4 is the recommended minimum (as this exponentially decreases the chances of false-positive detection).
+
+Since all disc sources must be compared against all other disc sources for the differential comparison to work, ld-diffdod will rewrite the dropout metadata for all sources in a single process.  Therefore, to perform differential dropout detection on the four example sources, the following command is used:
+
+    ld-diffdod --noluma dragonslair_ds1_mapped.tbc dragonslair_ds2_mapped.tbc \
+    dragonslair_ds3_mapped.tbc dragonslair_ds4_mapped.tbc
+
+Note that all sources must be processed with ld-discmap otherwise ld-diffdod will refuse to process the .tbc files.
+
+Once ld-diffdod has processed the source .tbc files you can use ld-analyse to examine the result and check the quality of the dropout detection.
+
+Note that ld-diffdod rewrites all of the dropout metadata and therefore removes any dropout detection performed by the original ld-decode process.
+
+ld-diffdod provides an additional check called luma-clip detection (this is invoked by removing the --noluma option from the example above).  With luma checking on the tool will filter each field to remove the chroma information (i.e. the colour) and then check that the luma signal is within 0IRE to 100IRE.  If parts of the luma are clipped outside the expected range, the field areas will be marked as dropouts.  This method allows the tool to detect dropouts that are in the original master.  Dropouts in the original master will be present on all sources and therefore will not be detected by the differential comparison.
+
+There are two schools of thought around master dropouts.  One is 'they degrade the picture and should be removed', the other is 'they are part of the master and therefore shouldn't be corrected'.  The --noluma option allows you to make your own choice.
