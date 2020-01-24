@@ -28,7 +28,7 @@ Disc mapping is the process of mapping out a source disc to ensure that the VBI 
 
 As there can be many capture issues (especially with damaged/rotten discs) combined with complexities such as pulldown frames (which are not numbered in the VBI) - disc mapping is not a fool-proof task.  The ld-discmap tool is designed to warn you if things don't look right, but it can't spot every possible issue.
 
-Another important note is around VBI frame number rewriting.  If a disc contains pulldown frames (i.e. NTSC CAV discs) the disc mapper will rewrite all frame numbers to ensure that even the pulldown frames are numbered in sequence.  This will mean that the resulting VBI isn't the same as the original disc (more about this later).
+Another important note is around VBI frame number rewriting.  If a disc contains pulldown frames (i.e. NTSC CAV discs) the disc mapper will rewrite all frame numbers to ensure that even the pulldown frames are numbered in sequence.  This will mean that the resulting VBI isn't the same as the original disc.
 
 All sources must be successfully disc mapped before any other combinational tool can be used:
 
