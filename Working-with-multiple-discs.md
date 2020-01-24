@@ -24,6 +24,7 @@ It is very important that the VBI metadata is as good as possible for any discs 
     ld-process-vbi dragonslair_ds4.tbc
 
 # Disc mapping
+## Overview
 Disc mapping is the process of mapping out a source disc to ensure that the VBI frame numbering is correct and there are no missing or repeating frames in the .tbc.  Basically all source copies must be 'aligned' so the tool chain knows which frames are identical across all source copies.
 
 As there can be many capture issues (especially with damaged/rotten discs) combined with complexities such as pulldown frames (which are not numbered in the VBI) - disc mapping is not a fool-proof task.  The ld-discmap tool is designed to warn you if things don't look right, but it can't spot every possible issue.
@@ -36,6 +37,13 @@ All sources must be successfully disc mapped before any other combinational tool
     ld-discmap dragonslair_ds2.tbc dragonslair_ds2_mapped.tbc
     ld-discmap dragonslair_ds3.tbc dragonslair_ds3_mapped.tbc
     ld-discmap dragonslair_ds4.tbc dragonslair_ds4_mapped.tbc
+
+## Troublesome discs
+If you are unlucky you will find a disc source that doesn't follow the normal 1-in-5 pulldown sequence.  The disc mapper hunts for pulldown frames by examining the phase of the NTSC field and ensuring that, for frames with no VBI frame number, the phases from the last and next frame fields match the unnumbered frame (this helps to distinguish between a pulldown frame with no VBI frame number and a normal frame with a missing or corrupt VBI frame number).
+
+Once a likely pulldown frame is identified, the disc mapper looks 5 frames back and 5 frames forward for another pulldown.  If either is present the current frame is also marked as a pulldown.  This second 'double-check' can fail for discs that do not follow the 1-in-5 pattern causing pulldown frames to be marked incorrectly as normal frames (and therefore the disc mapper does not correctly map the disc).
+
+For sources where this occurs it may be possible to use the --nostrict option which disables the double-check.  If the source is poor (and has multiple skips/jumps) this can have the opposite effect of marking non-pulldown frames as pulldown...  If you use the --nostrict option be sure to manually check the disc map results in ld-analyse for errors.
 
 # Differential Dropout Detection
 ## Basic usage
