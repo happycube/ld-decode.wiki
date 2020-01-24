@@ -58,3 +58,19 @@ Note that ld-diffdod rewrites all of the dropout metadata and therefore removes 
 ld-diffdod provides an additional check called luma-clip detection (this is invoked by removing the --noluma option from the example above).  With luma checking on the tool will filter each field to remove the chroma information (i.e. the colour) and then check that the luma signal is within 0IRE to 100IRE.  If parts of the luma are clipped outside the expected range, the field areas will be marked as dropouts.  This method allows the tool to detect dropouts that are in the original master.  Dropouts in the original master will be present on all sources and therefore will not be detected by the differential comparison.
 
 There are two schools of thought around master dropouts.  One is 'they degrade the picture and should be removed', the other is 'they are part of the master and therefore shouldn't be corrected'.  The --noluma option allows you to make your own choice.
+
+# Dropout Correction
+The ld-dropout-correct tool supports both single source correction and multi-source correction.  The advantage of multi-source correction is that dropouts can be corrected by copying in good data from another source so, unlike single disc correction, the data is actually corrected (rather than being substituted using a similar field line).
+
+Note that single-source correction is still possible even with multiple sources.  In the unlikely event that a good replacement can't be found from the other sources (such as errors detected by the luma clip detection mentioned above) the corrector will use the normal inter-field correction within the same source.
+
+The dropout correction tool corrects only one source at a time; so the first source provided is the 'master' and the following sources are used to correct it.  For example, to dropout correct the ds1 source, you would use the following command:
+
+    ld-dropout-correct dragonslair_ds1_mapped.tbc dragonslair_ds2_mapped.tbc \
+    dragonslair_ds3_mapped.tbc dragonslair_ds4_mapped.tbc \
+    dragonslair_ds1_mapped_doc.tbc
+
+Note that it is not necessary to perform differential dropout detection before using multi-source correction; in that case the original dropout detection from ld-decode will be used.  This is useful if you only have 2 sources available (but is greatly inferior to using the recommended 4 sources).  Again, all sources must be mapped before use (even in the case of only 2 sources being available).
+
+# Stacking
+Stacking is not currently provided by the tool-chain.  When it is, it will be documented here.
