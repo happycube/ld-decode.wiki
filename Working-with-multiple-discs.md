@@ -40,7 +40,7 @@ All sources must be successfully disc mapped before any other combinational tool
 
 ## Troublesome discs
 ### Odd pulldown sequences
-If you are unlucky you will find a disc source that doesn't follow the normal 1-in-5 pulldown sequence.  The disc mapper hunts for pulldown frames by examining the phase of the NTSC field and ensuring that, for frames with no VBI frame number, the phases from the last and next frame fields match the unnumbered frame (this helps to distinguish between a pulldown frame with no VBI frame number and a normal frame with a missing or corrupt VBI frame number).
+If you are unlucky you will find a disc source that doesn't follow the normal 1-in-5 pulldown sequence.  The disc mapper hunts for pulldown frames by examining the phase of the NTSC field and ensuring that, for frames with no VBI frame number, the phases from the last and next frame fields match the unnumbered frame (this helps to distinguish between a pulldown frame with no VBI frame number and a out-of-sequence frame with a missing or corrupt VBI frame number caused by a skip or jump during capture).
 
 Once a likely pulldown frame is identified, the disc mapper looks 5 frames back and 5 frames forward for another pulldown.  If either is present the current frame is also marked as a pulldown.  This second 'double-check' can fail for discs that do not follow the 1-in-5 pattern causing pulldown frames to be marked incorrectly as normal frames (and therefore the disc mapper does not correctly map the disc).
 
