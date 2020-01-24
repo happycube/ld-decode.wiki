@@ -38,6 +38,7 @@ All sources must be successfully disc mapped before any other combinational tool
     ld-discmap dragonslair_ds4.tbc dragonslair_ds4_mapped.tbc
 
 # Differential Dropout Detection
+## Basic usage
 Differential dropout detection works by looking at the difference between multiple copies of the same disc.  Each matching field in the source .tbc files is compared to all other matching fields to produce a difference map.  The differences between the fields is caused only by errors - and these errors are marked as dropouts in the metadata.
 
 The process becomes more accurate as the number of sources increase.  With only 3 sources, 2 frames should match with 1 in error, with 4 sources 3 should match with 1 in error.  If multiple sources have dropouts in the same place (or dropouts that overlap in the same place) this will produce false-positives.
@@ -46,7 +47,7 @@ Although differential dropout detection will work with 3 sources, 4 is the recom
 
 Since all disc sources must be compared against all other disc sources for the differential comparison to work, ld-diffdod will rewrite the dropout metadata for all sources in a single process.  Therefore, to perform differential dropout detection on the four example sources, the following command is used:
 
-    ld-diffdod --noluma dragonslair_ds1_mapped.tbc dragonslair_ds2_mapped.tbc \
+    ld-diffdod -dragonslair_ds1_mapped.tbc dragonslair_ds2_mapped.tbc \
     dragonslair_ds3_mapped.tbc dragonslair_ds4_mapped.tbc
 
 Note that all sources must be processed with ld-discmap otherwise ld-diffdod will refuse to process the .tbc files.
@@ -55,9 +56,16 @@ Once ld-diffdod has processed the source .tbc files you can use ld-analyse to ex
 
 Note that ld-diffdod rewrites all of the dropout metadata and therefore removes any dropout detection performed by the original ld-decode process.
 
-ld-diffdod provides an additional check called luma-clip detection (this is invoked by removing the --noluma option from the example above).  With luma checking on the tool will filter each field to remove the chroma information (i.e. the colour) and then check that the luma signal is within 0IRE to 100IRE.  If parts of the luma are clipped outside the expected range, the field areas will be marked as dropouts.  This method allows the tool to detect dropouts that are in the original master.  Dropouts in the original master will be present on all sources and therefore will not be detected by the differential comparison.
+ld-diffdod provides an additional check called luma-clip detection (this is invoked by the --lumaclip option from the example above).  With luma checking on the tool will filter each field to remove the chroma information (i.e. the colour) and then check that the luma signal is within 0IRE to 100IRE.  If parts of the luma are clipped outside the expected range, the field areas will be marked as dropouts.  This method allows the tool to detect dropouts that are in the original master.  Dropouts in the original master will be present on all sources and therefore will not be detected by the differential comparison.
 
 There are two schools of thought around master dropouts.  One is 'they degrade the picture and should be removed', the other is 'they are part of the master and therefore shouldn't be corrected'.  The --noluma option allows you to make your own choice.
+
+## Tuning the differential comparison
+The differential comparison works by comparing each picture 'dot' in the NTSC or PAL field to the equivalent fields in the other sources.  If the compared dots are over a certain threshold of difference, the dot is marked as a dropout (i.e. an error).
+
+ld-decode's .tbc files output the NTSC/PAL field information as a 16-bit unsigned gray-scale in the range of 0 to 65,535.  The default tolerance is 1000, meaning that the compared dots need to have a difference of 1000 or above to get marked.  Clearly this is a balance; too low and any minor variation between captures will trigger it, too high and the detection won't be sensitive enough to spot all the errors.
+
+You can override the default tolerance using the --dod-threshold option with a value between 100 to 65,435. Since the diffdod process is quite time consuming it can be useful to use the --length option to limit the process to a specified number of frames.  This allows you to quickly process and check the results using ld-analyse without having to process the complete number of frames.  Note that a --start option is also provided if you want to check from a particular start frame (using a combination of --start and --length allows you to examine a particular bit of the disc if required).
 
 # Dropout Correction
 The ld-dropout-correct tool supports both single source correction and multi-source correction.  The advantage of multi-source correction is that dropouts can be corrected by copying in good data from another source so, unlike single disc correction, the data is actually corrected (rather than being substituted using a similar field line).
