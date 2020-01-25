@@ -9,6 +9,7 @@
 - [Basic usage](Basic-usage-of-ld-decode)
 - [ld-analyse guide](ld-analyse-User-Guide)
 - [ld-decode tools](ld-decode-tools)
+- [ld-decode utilities](ld-decode-utilities)
 - [PAL decode guide](Creating-video-from-PAL-decodes)
 - [NTSC decode guide](Creating-video-from-NTSC-decodes)
 - [Working with multiple discs](Working-with-multiple-discs)
