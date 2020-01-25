@@ -7,7 +7,6 @@
 
 ## Usage
 - [Basic usage](Basic-usage-of-ld-decode)
-- [ld-decode options](ld-decode options)
 - [ld-analyse guide](ld-analyse-User-Guide)
 - [ld-decode tools](ld-decode-tools)
 - [PAL decode guide](Creating-video-from-PAL-decodes)
