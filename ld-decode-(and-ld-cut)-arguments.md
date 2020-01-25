@@ -1,3 +1,4 @@
+
 ```
 usage: ld-decode [-h] [-s start] [--start_fileloc start_fileloc] [-S seek]
                  [-l length] [-p] [-n] [-m mtf] [--MTF_offset mtf_offset] [-j]
@@ -47,4 +48,29 @@ optional arguments:
 
 FREQ can be a bare number in MHz, or a number with one of the case-insensitive
 suffixes Hz, kHz, MHz, GHz, fSC (meaning NTSC) or fSCPAL.
+```
+
+ld-cut is a subset, with outfile being a raw 16-bit file or lds:
+
+```
+usage: ld-cut [-h] [-s start] [-l length] [-S seek] [-E end] [-p] [-n]
+              infile outfile
+
+Extract a sample area from raw RF laserdisc captures. (Similar to ld-decode,
+except it outputs samples)
+
+positional arguments:
+  infile                source file
+  outfile               destination file (recommended to use .lds suffix)
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -s start, --start start
+                        rough jump to frame n of capture (default is 0)
+  -l length, --length length
+                        limit length to n frames
+  -S seek, --seek seek  seek to frame n of capture
+  -E end, --end end     cutting: last frame
+  -p, --pal             source is in PAL format
+  -n, --ntsc            source is in NTSC format
 ```
