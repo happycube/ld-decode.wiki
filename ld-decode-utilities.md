@@ -1,3 +1,34 @@
+# ld-compress
+
+ld-compress is a script to simplify the compression of .lds (raw LaserDisc RF files) into .ldf images.
+
+ld-decode fully supports FLAC compressed files as input.  Files can be suffixed with .ldf as shown here, or .raw.oga.  ld-decode will automatically uncompress the input file during processing.
+
+To compress a .lds file simply use:
+
+```
+ld-compress <filename>.lds
+```
+
+This script will write a .ldf compressed version of the .lds file to the directory it's called from.
+
+The full list of command line options is as follows:
+
+```
+Usage: /usr/local/bin/ld-compress [-c] [-u] [-v] [-p] [-h] [-l <1-12>] [-g] file(s)
+
+Modes:
+-c Compress (default): Takes one or more .lds files and compresses them to .ldf files in the current directory.
+-u Uncompress: Takes one or more .ldf/.raw.oga files and uncompresses them to .lds files in the current directory.
+-v Verify: Returns md5 checksums of the given .ldf/.raw.oga files and their contained .lds files for verification purposes.
+
+Options
+-p Progress: displays progress bars - requires pv to be installed.
+-h Help: This dialog.
+-l Compression level 1 - 12. Default is 11. 6 is recommended for faster but fair compression.
+-g Use .raw.oga extension instead of .ldf when compressing.
+```
+
 # ld-cut
 
 ld-cut is a utility for cutting samples from raw RF LaserDisc captures (useful to create samples of trouble-areas when issue reporting).  The utility allows you to seek and specify start and end frames similar to the main ld-decode application.
