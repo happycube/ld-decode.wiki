@@ -40,6 +40,8 @@ The most common controls are present on the main window under the frame slider-b
 
 ![](assets/ld-analyse-rev6/main_window_control_buttons.png)
 
+If the source disc contains chapter numbers the start and end frame buttons will move back/forth one chapter at a time.
+
 Note that clicking on the 'interactive oscilloscope' button opens the line scope.  When the interactive oscilloscope button is activated it is possible to click in the frame viewer to highlight the required line in the line scope.  It is also possible to click-drag the mouse to interactively display video lines.
 
 ![](assets/ld-analyse-rev6/oscilloscope_view.png)
