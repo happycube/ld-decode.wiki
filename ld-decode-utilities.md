@@ -29,6 +29,12 @@ Options
 -g Use .raw.oga extension instead of .ldf when compressing.
 ```
 
+# ld-ldf-reader
+
+ld-ldf-reader is a streaming decompressor for .ldf files that can jump to a specific location in the file.  It is very lightly modified ffmpeg library sample code and is mostly used by ld-decode to support seamless seeking inside .ldf files, therefore it only outputs via standard output.
+
+usage: ld-ldf-reader infile [seek location] | (consumer)
+
 # ld-cut
 
 ld-cut is a utility for cutting samples from raw RF LaserDisc captures (useful to create samples of trouble-areas when issue reporting).  The utility allows you to seek and specify start and end frames similar to the main ld-decode application.
@@ -57,6 +63,3 @@ optional arguments:
   -p, --pal             source is in PAL format
   -n, --ntsc            source is in NTSC format
 ```
-
-# ld-ldf-reader
-TBA
