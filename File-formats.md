@@ -25,16 +25,3 @@ The following file sizes show the typical disc usage consumed by an end-to-end c
 * NPE - RGB (RGB 16-16-16) = 175.6GB
 * NPE - AVI (36min 13sec mp4) = 4.1GB
 
-# FLAC compression
-
-ld-decode fully supports FLAC compressed files as input.  Files can be suffixed with .raw.oga as shown here, or .ldf.  ld-decode will automatically uncompress the input file during processing.
-
-(compression_level 11 takes about twice as long as level 5, and produces 6-7% smaller files.)
-
-There is a script in the ld-decode/scripts directory for performing compression of .lds files.  Simply use:
-
-```
-ld-compress.sh <filename>.tbc
-```
-
-This script will write a .ldf compressed version of the .lds file to the directory it's called from.
