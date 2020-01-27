@@ -61,7 +61,7 @@ Although differential dropout detection will work with 3 sources, 4 is the recom
 
 Since all disc sources must be compared against all other disc sources for the differential comparison to work, ld-diffdod will rewrite the dropout metadata for all sources in a single process.  Therefore, to perform differential dropout detection on the four example sources, the following command is used:
 
-    ld-diffdod -dragonslair_ds1_mapped.tbc dragonslair_ds2_mapped.tbc \
+    ld-diffdod dragonslair_ds1_mapped.tbc dragonslair_ds2_mapped.tbc \
     dragonslair_ds3_mapped.tbc dragonslair_ds4_mapped.tbc
 
 Note that all sources must be processed with ld-discmap otherwise ld-diffdod will refuse to process the .tbc files.
