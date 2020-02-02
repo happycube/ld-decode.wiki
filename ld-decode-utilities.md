@@ -61,3 +61,9 @@ optional arguments:
   -p, --pal             source is in PAL format
   -n, --ntsc            source is in NTSC format
 ```
+
+Now that ld-cut supports .ldf output, you can do parallel .ldf encodings using shell scripting pretty easily:
+
+```
+for i in f1.lds f2.lds f3.lds f4.lds; do (ld-cut $i /someotherdirectory/`basename -s .lds $i`.ldf &); done
+```
