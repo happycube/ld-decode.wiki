@@ -39,8 +39,6 @@ usage: ld-ldf-reader infile [seek location] | (consumer)
 
 ld-cut is a utility for cutting samples from raw RF LaserDisc captures (useful to create samples of trouble-areas when issue reporting).  The utility allows you to seek and specify start and end frames similar to the main ld-decode application.
 
-Note: ld-cut works with .lds files for reading and writing; .ldf (compressed) files are supported for reading only.
-
 ```
 usage: ld-cut [-h] [-s start] [-l length] [-S seek] [-E end] [-p] [-n]
               infile outfile
@@ -50,7 +48,7 @@ except it outputs samples)
 
 positional arguments:
   infile                source file
-  outfile               destination file (recommended to use .lds suffix)
+  outfile               destination file (recommended to use .lds or .ldf suffixes)
 
 optional arguments:
   -h, --help            show this help message and exit
