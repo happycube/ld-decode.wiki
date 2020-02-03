@@ -33,11 +33,13 @@ Options
 
 ld-ldf-reader is a streaming decompressor for .ldf files that can jump to a specific location in the file.  It is very lightly modified ffmpeg library sample code and is mostly used by ld-decode to support seamless seeking inside .ldf files, therefore it only outputs via standard output.
 
+NOTE: This program only exists because of an ffmpeg CLI program bug preventing seeking deep into a file, so it may (or may not) go away after the move to Ubuntu 20.04.
+
 usage: ld-ldf-reader infile [seek location] | (consumer)
 
 # ld-cut
 
-ld-cut is a utility for cutting samples from raw RF LaserDisc captures (useful to create samples of trouble-areas when issue reporting).  The utility allows you to seek and specify start and end frames similar to the main ld-decode application.
+ld-cut is a utility for cutting samples from raw RF LaserDisc captures (useful to create samples of trouble-areas when issue reporting), and can now also be used to compress .lds files.  The utility allows you to seek and specify start and end frames similar to the main ld-decode application.
 
 ```
 usage: ld-cut [-h] [-s start] [-l length] [-S seek] [-E end] [-p] [-n]
@@ -62,7 +64,7 @@ optional arguments:
   -n, --ntsc            source is in NTSC format
 ```
 
-Now that ld-cut supports .ldf output, you can do parallel .ldf encodings using shell scripting pretty easily:
+Using ld-cut, you can do parallel .ldf encodings (optionally targeting different directories) using shell scripting pretty easily:
 
 ```
 for i in f1.lds f2.lds f3.lds f4.lds; do (ld-cut $i /someotherdirectory/`basename -s .lds $i`.ldf &); done
