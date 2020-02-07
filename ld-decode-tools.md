@@ -282,11 +282,17 @@ Options:
   -h, --help                    Displays this help.
   -v, --version                 Displays version information.
   -d, --debug                   Show debug
+  -q, --quiet                   Suppress info and warning messages
   -r, --reverse                 Reverse the field order to second/first
                                 (default first/second)
-  -n, --noluma                  Do not perform luma clip dropout detection
-  -x, --dod-threshold <number>  Specify the DOD threshold (100-65435 default:
-                                700
+  -n, --noclip                  Do not perform signal clip dropout detection
+  -x, --dod-threshold <number>  Specify the DOD threshold percent (1 to 100%
+                                default: 7%
+  -s, --start <number>          Specify the start VBI frame
+  -l, --length <number>         Specify the maximum number of VBI frames to
+                                process
+  -t, --threads <number>        Specify the number of concurrent threads
+                                (default is the number of logical CPUs)
 
 Arguments:
   input                         Specify input TBC files (minimum of 3)
