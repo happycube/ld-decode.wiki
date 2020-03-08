@@ -58,11 +58,15 @@ VBI Frame numbers and sequential field numbers start from 1.  Scan-lines and fie
 | fieldWidth | Integer | The width of each field in pixels |
 | fieldHeight | Integer | The height of each field in scan-lines |
 | sampleRate | Integer | The sample rate in Hz (17734476 for ld-decode) |
-| fsc | Integer | The Fsc in Hz (4433619 for PAL, 3579545 for NTSC) |
+| fsc | Integer | The fSC in Hz, truncated to an integer (4433619 for PAL, 3579545 for NTSC) |
 | isMapped | Boolean | true if the video has been mapped by ld-discmap |
-| isSubcarrierLocked | Boolean | True if the video is sub-carrier locked |
+| isSubcarrierLocked | Boolean | true if samples are subcarrier-locked |
 
 Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommended section of the scan-line from which the average black level IRE can be determined.  This is typically from the end of the colour-burst (with some safety margin) to the beginning of the active video (again with some safety margin).
+
+`fieldHeight` represents the taller of the two video fields. In the `.tbc` file, the shorter field will be padded with an additional line at the end to make both fields the same size.
+
+`isSubcarrierLocked` indicates, for video sampling rates where there are not an integer number of samples in each line of video, whether the samples are aligned to the start of lines (line-locked) or to the colour subcarrier (subcarrier-locked). For subcarrier-locked sampling, any additional samples at the end of the frame can be found at the start of the second field's padding line. PAL digital video is often subcarrier-locked with a sample rate of 4fSC, giving four extra samples after the end of the second field; for NTSC, there are an integer number of 4fSC samples in a line so it doesn't make a difference.
 
 ## pcmAudioParameters
 
