@@ -1,6 +1,6 @@
 # Supported operating system
 
-ld-decode and the various included tools are designed for (and tested on) Ubuntu 18.04 LTS.  It may be possible to compile and run ld-decode in other environments however this is not supported nor tested by the project.  For first-time users it is *highly* recommended that you install the recommended environment; if a bare-metal installation is not available, you can use tools such as virtualbox to install ld-decode in a virtual machine.
+ld-decode and the various included tools are designed for (and tested on) Ubuntu 18.04 LTS (this will become 20.04 LTS by the end of July 2020).  It may be possible to compile and run ld-decode in other environments however this is not supported nor tested by the project.  For first-time users it is *highly* recommended that you install the recommended environment; if a bare-metal installation is not available, you can use tools such as virtualbox to install ld-decode in a virtual machine.
 
 # System requirements
 
