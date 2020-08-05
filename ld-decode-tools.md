@@ -138,6 +138,7 @@ Options:
   -h, --help                      Displays this help.
   -v, --version                   Displays version information.
   -d, --debug                     Show debug
+  -q, --quiet                     Suppress info and warning messages
   --input-json <filename>         Specify the input JSON file (default
                                   input.json)
   -s, --start <number>            Specify the start frame number
@@ -145,18 +146,22 @@ Options:
                                   process)
   -r, --reverse                   Reverse the field order to second/first
                                   (default first/second)
+  --chroma-gain <number>          Gain factor applied to chroma components
+                                  (default 1.0)
   -b, --blackandwhite             Output in black and white
-  -q, --quiet                     Suppress info and warning messages
   -f, --decoder <decoder>         Decoder to use (pal2d, transform2d,
-                                  transform3d, ntsc2d, ntsc3d, mono; default
-                                  automatic)
+                                  transform3d, ntsc1d, ntsc2d, ntsc3d, mono;
+                                  default automatic)
   -t, --threads <number>          Specify the number of concurrent threads
                                   (default number of logical CPUs)
-  -o, --oftest                    NTSC: Show the optical flow map (only used
-                                  for testing)
+  -o, --oftest                    NTSC: Overlay the adaptive filter map (only
+                                  used for testing)
   -w, --white                     NTSC: Use 75% white-point (default 100%)
-  --chroma-gain <number>          PAL: Gain factor applied to U/V chroma
-                                  components (default 0.735)
+  --chroma-nr <number>            NTSC: Chroma noise reduction level in dB
+                                  (default 0.0)
+  --luma-nr <number>              NTSC: Luma noise reduction level in dB
+                                  (default 1.0)
+  --simple-pal                    Transform: Use 1D UV filter (default 2D)
   --transform-mode <mode>         Transform: Filter mode to use (level,
                                   threshold; default threshold)
   --transform-threshold <number>  Transform: Uniform similarity threshold in
