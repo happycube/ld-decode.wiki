@@ -78,14 +78,6 @@ This option reloads the current TBC file (this is useful when checking a TBC fil
 
 This option saves the currently selected frame as a PNG image.  The image saved contains both the visible and non-visible frame image.  The option saves the currently displayed image (however, drop-out highlighting is not included).
 
-## Save VITS as CSV
-
-The TBC file typically contains a large amount of data collected by ld-decode from the VITS (Vertical Interval Test Signals) that can be used to assist with the analysis of decoded LaserDiscs.  ld-analyse supports visualising some of the VITS data but, for more detailed analysis, this option saves the VITS metadata (for the entire TBC) as a comma-separated values (CSV) file, suitable for import into a spreadsheet application.
-
-## Save VBI as CSV
-
-The TBC file typically contains a large amount of frame related information stored in the Vertical Banking Interval (VBI).  This option saves a summary of the VBI information for all frames as a CSV file.  Since this file contains frame numbers, time-codes, chapter numbers, etc. it is useful for external post-processing of video output.
-
 ## Exit
 
 This option quits ld-analyse and closes all windows.
