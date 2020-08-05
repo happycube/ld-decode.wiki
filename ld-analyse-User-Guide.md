@@ -224,11 +224,11 @@ There are separate tabs for PAL- and NTSC-specific options. In both cases, there
 
 ### PAL
 
-The 'Chroma filter' radio buttons let you select between three different chroma filters, corresponding to `pal2d`, `transform2d` and `transform3d` at the command line. PalColour is a simple PAL-D decoder that will give reasonably good results on very poor quality or nonstandard video. The others use the BBC's Transform PAL algorithm: Transform PAL 2D uses a single field, and Transform PAL 3D uses multiple fields for better quality (but is slower).
+The 'Chroma filter' radio buttons let you select between three different chroma filters, corresponding to `pal2d`, `transform2d` and `transform3d` at the command line. PalColour is a simple PAL-D decoder, like most monitors, that will give reasonably good results on very poor quality or nonstandard video. The others use the BBC's high-quality Transform PAL algorithm: Transform PAL 2D uses a single field, and Transform PAL 3D uses multiple fields for better quality (but is slower).
 
 'Use threshold comparison mode' and 'Transform threshold' control how Transform PAL identifies chroma information; you can adjust the threshold to make it treat more or less information as chroma, which may be useful on noisy video. (The command-line tool has an additional mode that lets you specify per-frequency thresholds; this isn't supported in ld-analyse yet.)
 
-'Overlay FFT visualisation' draws a visualisation of the Transform PAL frequency bins on top of the video.
+'Overlay FFT visualisation' draws a visualisation of the Transform PAL frequency bins on top of the video. If you know a bit about how the Transform PAL algorithm works, you can use this to see how much chroma information it's detecting (brighter colours mean more chroma) and where the symmetries are.
 
 Normally the output of Transform PAL is fed through PalColour's PAL-D decoder to produce colour output. 'Use Simple PAL decoder' uses a PAL-S decoder instead - it produces better colour resolution, but it's sensitive to phase errors in the input (producing "Hanover bars"), so at present it's only useful for very high quality input video.
 
@@ -238,7 +238,7 @@ The 'Chroma filter' radio betters let you choose between three different chroma 
 
 The 3D filter uses the output from the 2D filter, which in turn uses the output of the 1D filter. So if you're seeing an artefact in the 3D output, you can often check the 2D output and the 1D output to see where it came from.
 
-'Enable adaptive filter' disables the 3D filter's heuristic, making it always compute chroma based on the difference from the previous frame. This will produce horrible results for moving images, but essentially perfect output for a still image, so you can use it to get the best quality output if there is absolutely no motion.
+Unticking 'Enable adaptive filter' disables the 3D filter's heuristic, making it always compute chroma based on the difference from the previous frame. This will produce horrible results for moving images, but essentially perfect output for a still image, so you can use it to get the best quality output if there is absolutely no motion between this frame and the previous one.
 
 'Overlay adaptive filter visualisation' shows you what source the 3D heuristic is using for each sample in the image. Red means the same line, yellow the same field, green field -1 or +1, blue field -2 and purple field +2.
 
@@ -246,7 +246,7 @@ The 3D filter uses the output from the 2D filter, which in turn uses the output 
 
 'Use chroma post-filter' applies a low-pass filter to the chroma information after separation (visually: it deliberately blurs the colour information a bit). Most traditional monitors always do this as a byproduct of how their chroma decoders work. ld-analyse's chroma decoder doesn't require it, but it's there as an option if you want to deliberately reduce the chroma bandwidth (e.g. for very noisy video). By default this additional filter uses the modern NTSC convention of the I and Q channels having the same bandwidth; if you want the early NTSC standard with a narrower Q channel, untick 'Use full bandwidth Q channel filter'.
 
-'Chroma noise reduction' and 'Luma noise reduction' apply a simple noise reduction algorithm to the chroma and luma signals -- high-frequency signals will be discarded unless they have an amplitude of larger than the value set here. Many LaserDisc players use this kind of noise reduction. (For command-line decoding, you usually want to disable both of these and use a better-quality external noise reduction algorithm; e.g. ffmpeg provides several.)
+'Chroma noise reduction' and 'Luma noise reduction' apply a simple noise reduction algorithm to the chroma and luma signals -- high-frequency signals will be discarded unless they're larger than the value set here. Many LaserDisc players use this kind of noise reduction. (For command-line decoding, you usually want to disable both of these and use a better-quality external noise reduction algorithm; e.g. ffmpeg provides several.)
 
 # The Help menu
 
