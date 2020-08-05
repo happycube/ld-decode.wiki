@@ -214,6 +214,40 @@ If you select YC and Y or C, the YC line will dim to allow easier viewing of the
 
 On some NTSC discs closed caption subtitle information is included.  When the closed caption window is open it is possible to scroll through a contiguous sequence of frames (using the next frame button) - if CC information is present it will be typed out into the closed caption window.  Text in the CC window can be cut and pasted into another application if required.
 
+## Chroma decoder configuration
+
+This window lets you adjust the chroma decoder's settings. Most of the options here correspond to command-line arguments to the `ld-chroma-decoder` tool, so you can use it prior to decoding to find the best settings.
+
+The 'Chroma gain' slider adjusts the overall strength of the colour information in the image; it's like the Colour control on a monitor. (If you need to adjust this very far away from 1.0, then your video source probably needs frequency equalisation; look at the VITS multiburst signal if present.)
+
+There are separate tabs for PAL- and NTSC-specific options. In both cases, there are some options that control how chroma (colour) and luma (brightness) information are separated - the chroma filter - and then some that control how chroma information is turned into actual colours.
+
+### PAL
+
+The 'Chroma filter' radio buttons let you select between three different chroma filters, corresponding to `pal2d`, `transform2d` and `transform3d` at the command line. PalColour is a simple PAL-D decoder that will give reasonably good results on very poor quality or nonstandard video. The others use the BBC's Transform PAL algorithm: Transform PAL 2D uses a single field, and Transform PAL 3D uses multiple fields for better quality (but is slower).
+
+'Use threshold comparison mode' and 'Transform threshold' control how Transform PAL identifies chroma information; you can adjust the threshold to make it treat more or less information as chroma, which may be useful on noisy video. (The command-line tool has an additional mode that lets you specify per-frequency thresholds; this isn't supported in ld-analyse yet.)
+
+'Overlay FFT visualisation' draws a visualisation of the Transform PAL frequency bins on top of the video.
+
+Normally the output of Transform PAL is fed through PalColour's PAL-D decoder to produce colour output. 'Use Simple PAL decoder' uses a PAL-S decoder instead - it produces better colour resolution, but it's sensitive to phase errors in the input (producing "Hanover bars"), so at present it's only useful for very high quality input video.
+
+### NTSC
+
+The 'Chroma filter' radio betters let you choose between three different chroma filters, corresponding to `ntsc1d`, `ntsc2d` and `ntsc3d` at the command line. The 1D decoder is a simple notch filter, producing very poor quality output. The 2D decoder is an adaptive 3-line decoder that uses a heuristic to combine information from adjacent lines within a single field. The 3D decoder uses a heuristic that combines information from lines across five fields. 3D will give the best results, particularly for material like animation that often has repeated content between fields, but it's much slower than 2D.
+
+The 3D filter uses the output from the 2D filter, which in turn uses the output of the 1D filter. So if you're seeing an artefact in the 3D output, you can often check the 2D output and the 1D output to see where it came from.
+
+'Enable adaptive filter' disables the 3D filter's heuristic, making it always compute chroma based on the difference from the previous frame. This will produce horrible results for moving images, but essentially perfect output for a still image, so you can use it to get the best quality output if there is absolutely no motion.
+
+'Overlay adaptive filter visualisation' shows you what source the 3D heuristic is using for each sample in the image. Red means the same line, yellow the same field, green field -1 or +1, blue field -2 and purple field +2.
+
+'Use 75 IRE white point' is for (extremely uncommon) video where white corresponds to 75 IRE rather than 100 IRE.
+
+'Use chroma post-filter' applies a low-pass filter to the chroma information after separation (visually: it deliberately blurs the colour information a bit). Most traditional monitors always do this as a byproduct of how their chroma decoders work. ld-analyse's chroma decoder doesn't require it, but it's there as an option if you want to deliberately reduce the chroma bandwidth (e.g. for very noisy video). By default this additional filter uses the modern NTSC convention of the I and Q channels having the same bandwidth; if you want the early NTSC standard with a narrower Q channel, untick 'Use full bandwidth Q channel filter'.
+
+'Chroma noise reduction' and 'Luma noise reduction' apply a simple noise reduction algorithm to the chroma and luma signals -- high-frequency signals will be discarded unless they have an amplitude of larger than the value set here. Many LaserDisc players use this kind of noise reduction. (For command-line decoding, you usually want to disable both of these and use a better-quality external noise reduction algorithm; e.g. ffmpeg provides several.)
+
 # The Help menu
 
 The help menu contains an about option that displays information about the application.
