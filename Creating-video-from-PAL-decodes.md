@@ -57,9 +57,9 @@ The `-flags +ildct+ilme` force x264 to encode native interlaced (using interlace
 
 ## Encode without deinterlacing
 
-To encode mp4 video without deinterlacing:
+To encode mp4 video without deinterlacing (note that the '-top 1' switch tells ffmpeg that the video is first field first; this hint is required for players to correctly de-interlace the video during playback.  If the original LaserDisc is second field first, this switch should be removed) :
 
-`ffmpeg -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -i "input.rgb"  -pix_fmt yuv420p -vcodec libx264 -crf 18 -flags +ildct+ilme -aspect 768:576 "output.576i25.mp4"`
+`ffmpeg -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -i "input.rgb"  -pix_fmt yuv420p -top 1 -vcodec libx264 -crf 18 -flags +ildct+ilme -aspect 768:576 "output.576i25.mp4"`
 
 To add PCM analogue audio to the encoding add the following parameters before the initial -f in the command above:
 
@@ -67,11 +67,11 @@ To add PCM analogue audio to the encoding add the following parameters before th
 
 In order to comb-filter the .tbc file and combine analogue sound (pcm) with the video, use the following command line:
 
-`ld-chroma-decoder input.tbc | ffmpeg -f s16le -ar 44.1k -ac 2 -i input.pcm -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -i - -pix_fmt yuv420p -vcodec libx264 -crf 18 -flags +ildct+ilme -aspect 768:576 output.576i25.mp4`
+`ld-chroma-decoder input.tbc | ffmpeg -f s16le -ar 44.1k -ac 2 -i input.pcm -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -i - -pix_fmt yuv420p -top 1 -vcodec libx264 -crf 18 -flags +ildct+ilme -aspect 768:576 output.576i25.mp4`
 
 For upload to YouTube it is recommended to scale the video to 4:3 1536x1152 to prevent YouTube's own re-encoding from badly degrading the image quality.  An example command is as follows:
 
-`ld-chroma-decoder input.tbc | ffmpeg -f s16le -ar 44.1k -ac 2 -i input.pcm -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -i - -pix_fmt yuv420p -vcodec libx264 -vf scale=1536x1152:flags=lanczos -crf 16 -flags +ildct+ilme -aspect 768:576 output.YT.mp4`
+`ld-chroma-decoder input.tbc | ffmpeg -f s16le -ar 44.1k -ac 2 -i input.pcm -f rawvideo -r 25 -pix_fmt rgb48 -s 928x576 -i - -pix_fmt yuv420p -top 1 -vcodec libx264 -vf scale=1536x1152:flags=lanczos -crf 16 -flags +ildct+ilme -aspect 768:576 output.YT.mp4`
 
 ## Encode with deinterlacing
 
