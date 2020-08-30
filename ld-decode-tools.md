@@ -310,9 +310,11 @@ Arguments:
 ## ld-disc-stacker
 This application performs 'stacking' of multiple versions of the same disc (ideally different copies of discs containing the same mastered contents).  Disc stacking requires a minimum of three input sources in order to work.
 
-Stacking is performed by taking all available input sources and, pixel by pixel, determining the number of available sources for the pixel (by removing outliers marked as dropouts in the source).  If more that 3 sources are available for the pixel the tool will use the median value of the available sources as the output (when there are an even number available of pixel sources, the two centre values of the median are averaged to the output).  If only two sources are available an average is used.  If only one source is available it is passed directly as the output.  If no sources are available the pixel is marked as a dropout in the output (note that none of the original dropout metadata in the source files is passed to the output file).
+Stacking is performed by taking all available input sources and, pixel by pixel, determining the number of available sources for the pixel (by removing outliers marked as dropouts in the source files).  If more that 3 sources are available for the pixel the tool will use the median value of the available sources as the output (when there are an even number available of pixel sources, the two centre values of the median are averaged to the output).  If only two sources are available an average is used.  If only one source is available it is passed directly as the output.  If no sources are available the pixel is marked as a dropout in the output (note that none of the original dropout metadata in the source files is passed to the output file).
 
 Use the tool by specifying the available input .tbc files followed by the desired .tbc output file.
+
+Note that, since dropout metadata in the source files is used as outlier identification, the more accurate the input dropout metadata, the less likely it is that dropouts will appear in the output file.
 
 ```
 Options:
