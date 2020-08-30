@@ -306,3 +306,32 @@ Options:
 Arguments:
   input                         Specify input TBC files (minimum of 3)
 ```
+
+## ld-disc-stacker
+This application performs 'stacking' of multiple versions of the same disc (ideally different copies of discs containing the same mastered contents).  Disc stacking requires a minimum of three input sources in order to work.
+
+Stacking is performed by taking all available input sources and, pixel by pixel, determining the number of available sources for the pixel (by removing outliers marked as dropouts in the source).  If more that 3 sources are available for the pixel the tool will use the median value of the available sources as the output (when there are an even number available of pixel sources, the two centre values of the median are averaged to the output).  If only two sources are available an average is used.  If only one source is available it is passed directly as the output.  If no sources are available the pixel is marked as a dropout in the output (note that none of the original dropout metadata in the source files is passed to the output file).
+
+Use the tool by specifying the available input .tbc files followed by the desired .tbc output file.
+
+```
+Options:
+  -h, --help                Displays this help.
+  -v, --version             Displays version information.
+  -d, --debug               Show debug
+  -q, --quiet               Suppress info and warning messages
+  --input-json <filename>   Specify the input JSON file for the first input
+                            file (default input.json)
+  --output-json <filename>  Specify the output JSON file (default output.json)
+  -r, --reverse             Reverse the field order to second/first (default
+                            first/second)
+  -t, --threads <number>    Specify the number of concurrent threads (default
+                            is the number of logical CPUs)
+
+Arguments:
+  inputs                    Specify input TBC files (- as first source for
+                            piped input)
+  output                    Specify output TBC file (omit or - for piped
+                            output)
+
+```
