@@ -91,8 +91,9 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | ntsc | Object ntsc | NTSC specific information |
 | dropOuts | Object dropOuts | The detected RF drop-outs in the field |
 | medianBurstIRE | Real number | The median point of the colour burst (in IRE) |
-| fieldPhaseID | Integer | The phase of the first field line (currently NTSC only) |
+| fieldPhaseID | Integer | The position of this field in the 4 (NTSC) or 8 (PAL) field sequence |
 | audioSamples | Integer | The number of (stereo, signed 16-bit) audio samples corresponding to the video field |
+| efmTValues | Integer | The number of .efm T-Values (in bytes) corresponding to the video field |
 | pad | Boolean | true = field is padded (contains no valid video data), false = normal field |
 
 ## vitsMetrics
