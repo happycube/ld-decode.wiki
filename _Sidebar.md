@@ -13,10 +13,9 @@
 - [PAL decode guide](Creating-video-from-PAL-decodes)
 - [NTSC decode guide](Creating-video-from-NTSC-decodes)
 - [Working with multiple discs](Working-with-multiple-discs)
-- [TBC median stacking guide](TBC-median-stacking-guide)
+- [vapoursynth median stacking guide](TBC-median-stacking-guide)
 
 ## Technical
-- [EFM metadata](EFM-audio-and-data-metadata-format)
 - [JSON metadata](JSON-metadata-format)
 - [File formats](File-formats)
 - [ld-decode Filter tuning](ld-decode-Filter-tuning-parameters)
