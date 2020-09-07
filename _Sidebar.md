@@ -13,13 +13,15 @@
 - [PAL decode guide](Creating-video-from-PAL-decodes)
 - [NTSC decode guide](Creating-video-from-NTSC-decodes)
 - [Working with multiple discs](Working-with-multiple-discs)
-- [vapoursynth median stacking guide](TBC-median-stacking-guide)
 
 ## Technical
 - [JSON metadata](JSON-metadata-format)
 - [File formats](File-formats)
 - [ld-decode Filter tuning](ld-decode-Filter-tuning-parameters)
 - [ld-decode Framing](ld-decode-Framing-(technical-notes))
+
+## Misc
+- [vapoursynth median stacking guide](TBC-median-stacking-guide)
 
 ## Support
 - [Submitting a bug report](Submitting-a-bug-report)
