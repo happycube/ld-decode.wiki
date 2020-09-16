@@ -54,7 +54,6 @@ VBI Frame numbers and sequential field numbers start from 1.  Scan-lines and fie
 | activeVideoEnd | Integer | Position (in pixels) of the end of the active video line |
 | white16bIre | Integer | The white level IRE in a 16-bit scale |
 | black16bIre | Integer | The black level IRE in a 16-bit scale |
-| samplesPerUs | Real number | The number of pixel samples per uS of time |
 | fieldWidth | Integer | The width of each field in pixels |
 | fieldHeight | Integer | The height of each field in scan-lines |
 | sampleRate | Integer | The sample rate in Hz (17734476 for ld-decode) |
