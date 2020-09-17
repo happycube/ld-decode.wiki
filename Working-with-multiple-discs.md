@@ -102,3 +102,6 @@ Stacking is performed by taking all available input sources and, pixel by pixel,
 Use the tool by specifying the available input .tbc files followed by the desired .tbc output file.
 
 Note that, since dropout metadata in the source files is used as outlier identification, the more accurate the input dropout metadata, the less likely it is that dropouts will appear in the output file.
+
+# Analysing the resulting SNR (Signal to Noise Ratio)
+The tool ld-process-vits is provided to update the white and black SNR metadata of a TBC file.  Each single-source TBC is provided (by the initial ld-decode processing) with the SNR values from the decoding process.  Once multiple TBCs are combined the SNR metadata will be incorrect.  Running ld-process-vits against a stacked TBC will update the SNR metadata and allow analysis of the stacking result in ld-analyse.
