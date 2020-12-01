@@ -21,6 +21,7 @@
 - [ld-decode Framing](ld-decode-Framing-(technical-notes))
 
 ## Misc
+- [Disc images to download](Disc-images-to-download)
 - [vapoursynth median stacking guide](TBC-median-stacking-guide)
 
 ## Support
