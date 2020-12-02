@@ -9,4 +9,6 @@ When downloading from the IA site please ensure that you use either the FLAC or 
 
 # PAL
 
-Coming soon
+## Calibration and test discs
+[Pioneer GGV1011 PAL Test and Calibration disc side 1](https://archive.org/details/ggv-1011-cav-pal-side-1) - Captured on a calibrated LD-V4300D player
+
