@@ -7,6 +7,9 @@ When downloading from the IA site please ensure that you use either the FLAC or 
 ## Calibration and test discs
 [Pioneer GGV1069 NTSC Test and Calibration disc side 1](https://archive.org/details/pioneer-ggv-1069-cav-ntsc-side-1) - Captured on a calibrated LD-V4300D player
 
+## NTSC-J
+[Computer Graphics Special 1988 NTSC-J](https://archive.org/details/computer-graphics-special-cav-ntscj) - Over 100 demonstrations of leading computer graphics in the late 1980s.  NTSC-J format. Captured on a calibrated LD-V4300D player.
+
 # PAL
 
 ## Calibration and test discs
