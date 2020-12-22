@@ -26,7 +26,7 @@ To install ld-decode and the associated tools enter the following commands into 
 
 `cd ~/github/ld-decode`
 
-`make -j8` (where `8` is however many CPUs you want to use)
+`make -j8 all` (where `8` is however many CPUs you want to use)
 
 `sudo make install`
 
