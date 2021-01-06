@@ -154,8 +154,8 @@ Options:
                                   (default 1.0)
   -b, --blackandwhite             Output in black and white
   -f, --decoder <decoder>         Decoder to use (pal2d, transform2d,
-                                  transform3d, ntsc1d, ntsc2d, ntsc3d, mono;
-                                  default automatic)
+                                  transform3d, ntsc1d, ntsc2d, ntsc3d,
+                                  ntsc3dnoadapt, mono; default automatic)
   -t, --threads <number>          Specify the number of concurrent threads
                                   (default number of logical CPUs)
   -o, --oftest                    NTSC: Overlay the adaptive filter map (only
