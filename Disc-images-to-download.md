@@ -15,6 +15,12 @@ When downloading from the IA site please ensure that you use either the FLAC or 
 ## Calibration and test discs
 [Pioneer GGV1011 PAL Test and Calibration disc side 1](https://archive.org/details/ggv-1011-cav-pal-side-1) - Captured on a calibrated LD-V4300D player
 
+## Acorn Interactive Video
+### The Domesday Project
+These sets are the original 1986 BBC Domesday Project LaserDiscs.  Each set consists of two double-sided discs; one is National (A and B) and the other is Community (North and South).  All sets linked here were captured using a calibrated LD-V4300D player:
+
+[The Domesday Project Disc Set 7](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-7)
+
 ## Interactive Video
 [The World, the UN and you](https://archive.org/details/the-world-the-un-and-you-cav-pal) - 7 different discs of the same IV title captured on a calibrated LD-V4300D player.  This title aims to teach children about the UN.  Note that the software for this title has not been preserved (please get in touch if you have access to it)
 
