@@ -19,7 +19,9 @@ When downloading from the IA site please ensure that you use either the FLAC or 
 ### The Domesday Project
 These sets are the original 1986 BBC Domesday Project LaserDiscs.  Each set consists of two double-sided discs; one is National (A and B) and the other is Community (North and South).  All sets linked here were captured using a calibrated LD-V4300D player:
 
+* [The Domesday Project Disc Set 1](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-1)
 * [The Domesday Project Disc Set 2](https://archive.org/details/bbc-domesday-aiv-laserdisc-dd86-disc-set-2_202101)
+* [The Domesday Project Disc Set 3](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-3)
 * [The Domesday Project Disc Set 6](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-6)
 * [The Domesday Project Disc Set 7](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-7)
 
