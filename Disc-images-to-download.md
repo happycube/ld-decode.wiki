@@ -8,6 +8,7 @@ When downloading from the IA site please ensure that you use either the FLAC or 
 
 ## Apple Visual Almanac
 * [Apple Visual Almanac Disc Set 1](https://archive.org/details/Apple-Visual-Almanac-LaserDisc-DD86-Disc-Set-1)
+* [Apple Visual Almanac Disc Set 2](https://archive.org/details/Apple-Visual-Almanac-LaserDisc-DD86-Disc-Set-2)
 * [Apple Visual Almanac Disc Set 3](https://archive.org/details/Apple-Visual-Almanac-LaserDisc-DD86-Disc-Set-3)
 
 Details of the disc are available here: [Apple Visual Almanac disc](https://www.domesday86.com/?page_id=2548).
