@@ -10,6 +10,8 @@ When downloading from the IA site please ensure that you use either the FLAC or 
 * [Apple Visual Almanac Disc Set 1](https://archive.org/details/Apple-Visual-Almanac-LaserDisc-DD86-Disc-Set-1)
 * [Apple Visual Almanac Disc Set 3](https://archive.org/details/Apple-Visual-Almanac-LaserDisc-DD86-Disc-Set-3)
 
+Details of the disc are available here: [Apple Visual Almanac disc](https://www.domesday86.com/?page_id=2548).
+
 # NTSC-J
 ## Miscellaneous
 [Computer Graphics Special 1988 NTSC-J](https://archive.org/details/computer-graphics-special-cav-ntscj) - Over 100 demonstrations of leading computer graphics in the late 1980s.  NTSC-J format. Captured on a calibrated LD-V4300D player.
@@ -35,6 +37,8 @@ Details of the discs are available here: [The Domesday National disc](https://ww
 ### North Polar Expedition
 * [North Polar Expedition Disc Set 1](https://archive.org/details/North-Polar-Expedition-LaserDisc-DD86-Disc-Set-1)
 * [North Polar Expedition Disc Set 2](https://archive.org/details/North-Polar-Expedition-LaserDisc-DD86-Disc-Set-2)
+
+Details of the disc are available here: [North Polar Expedition disc](https://www.domesday86.com/?page_id=1698).
 
 ## Interactive Video
 [The World, the UN and you](https://archive.org/details/the-world-the-un-and-you-cav-pal) - 7 different discs of the same IV title captured on a calibrated LD-V4300D player.  This title aims to teach children about the UN.  Note that the software for this title has not been preserved (please get in touch if you have access to it)
