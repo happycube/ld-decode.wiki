@@ -22,6 +22,7 @@ These sets are the original 1986 BBC Domesday Project LaserDiscs.  Each set cons
 * [The Domesday Project Disc Set 1](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-1)
 * [The Domesday Project Disc Set 2](https://archive.org/details/bbc-domesday-aiv-laserdisc-dd86-disc-set-2_202101)
 * [The Domesday Project Disc Set 3](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-3)
+* [The Domesday Project Disc Set 4](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-4)
 * [The Domesday Project Disc Set 6](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-6)
 * [The Domesday Project Disc Set 7](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-7)
 
