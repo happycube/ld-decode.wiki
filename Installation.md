@@ -36,6 +36,28 @@ The `make all` stage will take the most time - you can speed it up considerably 
 
 For basic use instructions please see the [basic usage](Basic-usage-of-ld-decode) instructions on this wiki.  For more advanced topics please  browse the wiki contents using the navigation pane on the right of this page.
 
+# Upgrading the existing installation
+
+In order to upgrade to the latest code (in the 'master' branch) issue the following commands:
+
+`cd ~/github/ld-decode`
+
+`git pull`
+
+`make -j8 all` (where `8` is however many CPUs you want to use)
+
+`sudo make install`
+
+There is no need to delete the existing files nor use 'make clean' unless you have a specific reason to.  Please note that, in some rare cases, it's possible that the ld-decode tools will not compile due to changes at the qmake level.  In these specific cases the following commands will be required before the commands noted above:
+
+`cd ~/github/ld-decode/tools`
+
+`make distclean`
+
+`cd ~/github/ld-decode`
+
+`make clean`
+
 # Development branches
 
 The installation above will install the 'master' github branch.  This is the tested, (hopefully) stable current version of ld-decode.  Development work on the software happens on 'development' branches that are typically named revX (where X is the release version being worked towards).  The development branch contains software that is being actively worked on so may not work at all or get broken at any point.  
