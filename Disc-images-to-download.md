@@ -4,9 +4,15 @@ When downloading from the IA site please ensure that you use either the FLAC or 
 
 # NTSC
 ## Calibration and test discs
-[Pioneer GGV1069 NTSC Test and Calibration disc side 1](https://archive.org/details/pioneer-ggv-1069-cav-ntsc-side-1) - Captured on a calibrated LD-V4300D player
+### Pioneer GGV1069
+The Pioneer GGV1069 is the last test and calibration disc produced by Pioneer and was used to calibrate both NTSC and dual-format NTSC/PAL players (the disc content is NTSC). Captured on a calibrated LD-V4300D player:
 
-## Apple Visual Almanac
+[Pioneer GGV1069 NTSC Test and Calibration disc side 1](https://archive.org/details/pioneer-ggv-1069-cav-ntsc-side-1)
+
+## Interactive Video
+### Apple Visual Almanac
+The Apple Visual Almanac was a LaserDisc produced by Apple for use in education along with their Macintosh range of computers:
+
 * [Apple Visual Almanac Disc Set 1](https://archive.org/details/Apple-Visual-Almanac-LaserDisc-DD86-Disc-Set-1)
 * [Apple Visual Almanac Disc Set 2](https://archive.org/details/Apple-Visual-Almanac-LaserDisc-DD86-Disc-Set-2)
 * [Apple Visual Almanac Disc Set 3](https://archive.org/details/Apple-Visual-Almanac-LaserDisc-DD86-Disc-Set-3)
