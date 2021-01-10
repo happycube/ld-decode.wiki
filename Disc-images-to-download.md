@@ -42,5 +42,13 @@ Details of the discs are available here: [The Domesday National disc](https://ww
 Details of the disc are available here: [North Polar Expedition disc](https://www.domesday86.com/?page_id=1698).
 
 ## Interactive Video
-[The World, the UN and you](https://archive.org/details/the-world-the-un-and-you-cav-pal) - 7 different discs of the same IV title captured on a calibrated LD-V4300D player.  This title aims to teach children about the UN.  Note that the software for this title has not been preserved (please get in touch if you have access to it)
+### The World, the UN and you
+This archive contains 7 different discs of the same IV title captured on a calibrated LD-V4300D player.  This title aims to teach children about the UN.  Note that the software for this title has not been preserved (please get in touch if you have access to it):
 
+[The World, the UN and you (7 disc sets)](https://archive.org/details/the-world-the-un-and-you-cav-pal)
+
+### British Garden Birds
+British Garden Birds is a disc developed by the BBC and is one of the first examples of video and data being combined in the LaserDisc format.  The disc contains teletext pages within the video and is widely considered to be the proof-of-concept for the later BBC Domesday project:
+
+* [British Garden Birds Disc Set 1](https://archive.org/details/British_Garden_Birds-LaserDisc-DD86-Disc-Set-1)
+* [British Garden Birds Disc Set 2](https://archive.org/details/British_Garden_Birds-LaserDisc-DD86-Disc-Set-2)
