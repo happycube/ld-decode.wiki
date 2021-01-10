@@ -23,7 +23,7 @@ Details of the disc are available here: [Apple Visual Almanac disc](https://www.
 
 ## Acorn Interactive Video
 ### The Domesday Project
-These sets are the original 1986 BBC Domesday Project LaserDiscs.  Each set consists of two double-sided discs; one is National (A and B) and the other is Community (North and South).  All sets linked here were captured using a calibrated LD-V4300D player:
+These sets are the original 1986 BBC Domesday Project LaserDiscs.  Each set consists of two double-sided discs; one is National (A and B) and the other is Community (North and South).  The National discs have an additional marking which is shown below.  NP is “No Plus” (there is no marking), PP is “PlusPlus” (there are two plus symbols) and AK is “Asterisk”.  All sets linked here were captured using a calibrated LD-V4300D player:
 
 * [The Domesday Project Disc Set 1](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-1) PP
 * [The Domesday Project Disc Set 2](https://archive.org/details/bbc-domesday-aiv-laserdisc-dd86-disc-set-2_202101) PP
