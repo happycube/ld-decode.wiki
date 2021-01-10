@@ -5,9 +5,9 @@ When downloading from the IA site please ensure that you use either the FLAC or 
 # NTSC
 ## Calibration and test discs
 ### Pioneer GGV1069
-The Pioneer GGV1069 is the last test and calibration disc produced by Pioneer and was used to calibrate both NTSC and dual-format NTSC/PAL players (the disc content is NTSC). Captured on a calibrated LD-V4300D player:
+The Pioneer GGV1069 is the last NTSC test and calibration disc produced by Pioneer and was used to calibrate both NTSC and dual-format NTSC/PAL players (the disc content is NTSC). Captured on a calibrated LD-V4300D player:
 
-[Pioneer GGV1069 NTSC Test and Calibration disc side 1](https://archive.org/details/pioneer-ggv-1069-cav-ntsc-side-1)
+[Pioneer GGV1069 NTSC Test and Calibration disc](https://archive.org/details/pioneer-ggv-1069-cav-ntsc-side-1)
 
 ## Interactive Video
 ### Apple Visual Almanac
@@ -25,7 +25,10 @@ Details of the disc are available here: [Apple Visual Almanac disc](https://www.
 
 # PAL
 ## Calibration and test discs
-[Pioneer GGV1011 PAL Test and Calibration disc side 1](https://archive.org/details/ggv-1011-cav-pal-side-1) - Captured on a calibrated LD-V4300D player
+### Pioneer GGV1011
+The Pioneer GGV1011 is the last PAL test and calibration disc produced by Pioneer and was used to calibrate PAL players. Captured on a calibrated LD-V4300D player:
+
+[Pioneer GGV1011 PAL Test and Calibration disc](https://archive.org/details/ggv-1011-cav-pal-side-1)
 
 ## Acorn Interactive Video
 ### The Domesday Project
