@@ -25,13 +25,13 @@ Details of the disc are available here: [Apple Visual Almanac disc](https://www.
 ### The Domesday Project
 These sets are the original 1986 BBC Domesday Project LaserDiscs.  Each set consists of two double-sided discs; one is National (A and B) and the other is Community (North and South).  All sets linked here were captured using a calibrated LD-V4300D player:
 
-* [The Domesday Project Disc Set 1](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-1)
-* [The Domesday Project Disc Set 2](https://archive.org/details/bbc-domesday-aiv-laserdisc-dd86-disc-set-2_202101)
-* [The Domesday Project Disc Set 3](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-3)
-* [The Domesday Project Disc Set 4](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-4)
-* [The Domesday Project Disc Set 5](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-5)
-* [The Domesday Project Disc Set 6](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-6)
-* [The Domesday Project Disc Set 7](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-7)
+* [The Domesday Project Disc Set 1](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-1) PP
+* [The Domesday Project Disc Set 2](https://archive.org/details/bbc-domesday-aiv-laserdisc-dd86-disc-set-2_202101) PP
+* [The Domesday Project Disc Set 3](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-3) NP
+* [The Domesday Project Disc Set 4](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-4) PP
+* [The Domesday Project Disc Set 5](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-5) AK
+* [The Domesday Project Disc Set 6](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-6) PP
+* [The Domesday Project Disc Set 7](https://archive.org/details/BBC-Domesday-AIV-LaserDisc-DD86-Disc-Set-7) PP
 
 Details of the discs are available here: [The Domesday National disc](https://www.domesday86.com/?page_id=46) and [The Domesday Community disc](https://www.domesday86.com/?page_id=46).
 
