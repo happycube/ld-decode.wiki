@@ -1,7 +1,7 @@
 - [Home](Home)
 
 ## Installation
-- [Installation](Installation)
+- [Installation and upgrade](Installation)
 - [Domesday Duplicator](Domesday-Duplicator)
 - [Release highlights](Release-Highlights)
 
