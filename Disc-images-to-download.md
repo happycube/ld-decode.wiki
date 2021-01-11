@@ -63,3 +63,5 @@ British Garden Birds is a disc developed by the BBC and is one of the first exam
 
 * [British Garden Birds Disc Set 1](https://archive.org/details/British_Garden_Birds-LaserDisc-DD86-Disc-Set-1)
 * [British Garden Birds Disc Set 2](https://archive.org/details/British_Garden_Birds-LaserDisc-DD86-Disc-Set-2)
+
+Details of the disc are available here: [British Garden Birds](https://www.domesday86.com/?page_id=3147).
