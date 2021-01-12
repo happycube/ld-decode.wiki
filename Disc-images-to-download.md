@@ -47,6 +47,7 @@ These sets are the original 1986 BBC Domesday Project LaserDiscs.  Each set cons
 Details of the discs are available here: [The Domesday National disc](https://www.domesday86.com/?page_id=46) and [The Domesday Community disc](https://www.domesday86.com/?page_id=46).
 
 ### The EcoDisc
+* [The EcoDisc Disc Set 1](https://archive.org/details/EcoDisc-LaserDisc-DD86-Disc-Set-1)
 * [The EcoDisc Disc Set 2](https://archive.org/details/EcoDisc-LaserDisc-DD86-Disc-Set-2)
 * [The EcoDisc Disc Set 3](https://archive.org/details/EcoDisc-LaserDisc-DD86-Disc-Set-3)
 
