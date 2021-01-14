@@ -59,8 +59,8 @@ Details of the disc are available here: [The EcoDisc](https://www.domesday86.com
 * [Countryside Disc Set 1](https://archive.org/details/Countryside-LaserDisc-DD86-Disc-Set-1)
 * [Countryside Disc Set 2](https://archive.org/details/Countryside-LaserDisc-DD86-Disc-Set-2)
 * [Countryside Disc Set 3](https://archive.org/details/Countryside-LaserDisc-DD86-Disc-Set-3)
-* [Countryside Disc Set 2](https://archive.org/details/Countryside-LaserDisc-DD86-Disc-Set-4)
-* [Countryside Disc Set 3](https://archive.org/details/Countryside-LaserDisc-DD86-Disc-Set-5)
+* [Countryside Disc Set 4](https://archive.org/details/Countryside-LaserDisc-DD86-Disc-Set-4)
+* [Countryside Disc Set 5](https://archive.org/details/Countryside-LaserDisc-DD86-Disc-Set-5)
 
 Details of the disc are available here: [Countryside](https://www.domesday86.com/?page_id=52).
 
