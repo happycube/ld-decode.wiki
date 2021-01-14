@@ -55,6 +55,13 @@ Details of the discs are available here: [The Domesday National disc](https://ww
 
 Details of the disc are available here: [The EcoDisc](https://www.domesday86.com/?page_id=149).
 
+### Countryside
+* [Countryside Disc Set 1](https://archive.org/details/Countryside-LaserDisc-DD86-Disc-Set-1)
+* [Countryside Disc Set 2](https://archive.org/details/Countryside-LaserDisc-DD86-Disc-Set-2)
+* [Countryside Disc Set 3](https://archive.org/details/Countryside-LaserDisc-DD86-Disc-Set-3)
+
+Details of the disc are available here: [Countryside](https://www.domesday86.com/?page_id=52).
+
 ### Volcanoes
 * [Volcanoes Disc Set 1](https://archive.org/details/Volcanoes-LaserDisc-DD86-Disc-Set-1)
 * [Volcanoes Disc Set 2](https://archive.org/details/Volcanoes-LaserDisc-DD86-Disc-Set-2)
