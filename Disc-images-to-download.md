@@ -73,7 +73,7 @@ Details of the disc are available here: [Volcanoes](https://www.domesday86.com/?
 
 ### The City Disc
 * [The City Disc Set 1](https://archive.org/details/city-disc-laserdisc-dd86-disc-set-1)
-* [The City Disc Set 2](https://archive.org/details/City-Disc-LaserDisc-DD86-Disc-Set-2)
+* [The City Disc Set 2](https://archive.org/details/city-disc-laserdisc-dd86-disc-set-2)
 
 Details of the disc are available here: [The City Disc](https://www.domesday86.com/?page_id=2643).
 
