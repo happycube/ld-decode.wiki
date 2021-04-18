@@ -60,9 +60,11 @@ There is no need to delete the existing files nor use 'make clean' unless you ha
 
 # Development branches
 
-The installation above will install the 'master' github branch.  This is the tested, (hopefully) stable current version of ld-decode.  Development work on the software happens on 'development' branches that are typically named revX (where X is the release version being worked towards).  The development branch contains software that is being actively worked on so may not work at all or get broken at any point.  
+The installation above will install the 'master' github branch.  This reflects the latest version of the code that's being actively worked on with new features and bug fixes. While the development version of ld-decode usually works well for most purposes, you should be aware that it may contain new bugs as well - if you find problems with it, please let us know!
 
-If you wish to use the development branch (and you know what it is for and how to handle active software development), you can clone the development branch with a command such as the following:
+If you'd like a version of ld-decode that should definitely work - and especially if you're packaging ld-decode for a distribution - then you should use one of the numbered releases instead. We provide a new major release (with new features) about once a year, with occasional minor releases (with just bug fixes).
+
+New features are often developed on separate development branches. If you wish to use a development branch (and you know what it is for and how to handle active software development), you can clone it with a command such as the following:
 
 `git clone --single-branch --branch great-fix-dev https://github.com/happycube/ld-decode`
 
