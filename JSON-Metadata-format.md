@@ -60,6 +60,7 @@ VBI Frame numbers and sequential field numbers start from 1.  Scan-lines and fie
 | fsc | Integer | The fSC in Hz, truncated to an integer (4433619 for PAL, 3579545 for NTSC) |
 | isMapped | Boolean | true if the video has been mapped by ld-discmap |
 | isSubcarrierLocked | Boolean | true if samples are subcarrier-locked |
+| isWidescreen | Boolean | true if the video is 16:9 anamorphic, rather than 4:3 |
 
 Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommended section of the scan-line from which the average black level IRE can be determined.  This is typically from the end of the colour-burst (with some safety margin) to the beginning of the active video (again with some safety margin).
 
