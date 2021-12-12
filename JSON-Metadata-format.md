@@ -61,6 +61,8 @@ VBI Frame numbers and sequential field numbers start from 1.  Scan-lines and fie
 | isMapped | Boolean | true if the video has been mapped by ld-discmap |
 | isSubcarrierLocked | Boolean | true if samples are subcarrier-locked |
 | isWidescreen | Boolean | true if the video is 16:9 anamorphic, rather than 4:3 |
+| gitBranch | String | The git branch ID of ld-decode used to decode the TBC |
+| gitCommit | String | The git commit ID of ld-decode used to decode the TBC |
 
 Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommended section of the scan-line from which the average black level IRE can be determined.  This is typically from the end of the colour-burst (with some safety margin) to the beginning of the active video (again with some safety margin).
 
