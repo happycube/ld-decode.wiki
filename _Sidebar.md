@@ -13,6 +13,7 @@
 - [PAL decode guide](Creating-video-from-PAL-decodes)
 - [NTSC decode guide](Creating-video-from-NTSC-decodes)
 - [Working with multiple discs](Working-with-multiple-discs)
+- [Working with subtitles](Working-with-subtitles)
 
 ## Technical
 - [JSON metadata](JSON-metadata-format)
