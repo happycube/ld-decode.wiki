@@ -1,4 +1,3 @@
-# Working with subtitles
 The NTSC LaserDisc format fully supported standards-based Closed Caption data that allowed various consumer equipment to super-impose subtitles over video.
 
 It should be noted that only NTSC format discs can support Closed Caption.
