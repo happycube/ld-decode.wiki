@@ -1,4 +1,4 @@
-# WOrking with subtitles
+# Working with subtitles
 The NTSC LaserDisc format fully supported standards-based Closed Caption data that allowed various consumer equipment to super-impose subtitles over video.
 
 It should be noted that only NTSC format discs can support Closed Caption.
@@ -8,7 +8,7 @@ The ld-decode tool does not generate the Closed Caption data as the data is enco
 
 Simply use a command line such as:
 
-    ld-process-vbi myntsource.tbc
+    ld-process-vbi my_ntsc_source.tbc
 
 ## Generating a SCC file
 SCC is the Scenarist Closed Caption format V1.0 and uses .scc as the file extension.  SCC is the only supported output from ld-decode tools as the format keeps the closed caption data intact (i.e. no commands or other special data is lost in the convertion).
