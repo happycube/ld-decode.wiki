@@ -96,7 +96,7 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | fieldPhaseID | Integer | The position of this field in the 4 (NTSC) or 8 (PAL) field sequence |
 | audioSamples | Integer | The number of (stereo, signed 16-bit) audio samples corresponding to the video field |
 | efmTValues | Integer | The number of .efm T-Values (in bytes) corresponding to the video field |
-| decodeFaults | Integer | No idea... whomever added it did not document it |
+| decodeFaults | Integer | bit 1: first-field detection failure, bit 2: field phase ID mismatch, bit 3: skipped field (likely a player skip) |
 | pad | Boolean | true = field is padded (contains no valid video data), false = normal field |
 
 ## vitsMetrics
