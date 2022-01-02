@@ -98,7 +98,6 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 | efmTValues | Integer | The number of .efm T-Values (in bytes) corresponding to the video field |
 | decodeFaults | Integer | bit 1: first-field detection failure, bit 2: field phase ID mismatch, bit 3: skipped field (likely a player skip) |
 | pad | Boolean | true = field is padded (contains no valid video data), false = normal field |
-| frameNumber | Integer | CAV disks only:  Frame # in VITS (useful for determining pulldown) |
 
 ## vitsMetrics
 
@@ -137,6 +136,10 @@ Additional fields With --verboseVITS:
 | ntscLine19Color3DPhase | real number | The "3D comb filtered" color phase (second field only) |
 | ntscLine19Color3DRawSNR | real number | The "3D comb filtered" raw SNR (second field only).  This is higher than the per-field values, but still should be below real-world chroma SNR. |
 | palVITSBurst50Level | real number | PAL VITS 50IRE color burst level |
+| cavFrameNr | Integer | CAV Frame # in VITS (useful for determining pulldown) |
+| clvMinutes | Integer | CLV Minute # from VITS |
+| clvSeconds | Integer | CLV Seconds # from VITS (not on early disks) |
+| clvFrameNr | Integer | Computed CLV Frame # from VITS (if clvSeconds is present) |
 
 Note: This object is preliminary, and may still change.
 
