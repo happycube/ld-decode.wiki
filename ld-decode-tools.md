@@ -222,6 +222,10 @@ Arguments:
   output                Specify output audio file
 ```
 
+Extra command line options to allow running headless or via ssh ``` -platform offscreen ``` (_This is supplied via QT and is not part of the application itself and should be included in the \<options> section._)
+
+
+
 GUI options:
 * Audio
   * Conceal corrupt audio data - Attempts to conceal corrupt audio data using the concealment type selected in the following section
