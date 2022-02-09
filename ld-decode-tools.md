@@ -222,7 +222,9 @@ Arguments:
   output                Specify output audio file
 ```
 
-Extra command line options to allow running headless or via ssh ``` -platform offscreen ``` (_This is supplied via QT and is not part of the application itself and should be included in the \<options> section._)
+For headless client operation use the following command arguments:
+
+```ld-process-efm --noninteractive -platform offscreen <options> <input EFM file name> <output PCM file name>``` 
 
 
 
