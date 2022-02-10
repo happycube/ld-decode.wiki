@@ -41,7 +41,7 @@ ld-analyse is so awesome and provides so much good information, it needs it's [o
 # Drop-out correction
 Every now and again there is a loss of RF from a LaserDisc, the signal goes 'poof!' for a very short period.  This is called a drop-out (so we get DO (Drop Out), DOD (Drop Out Detection) and DOC (Drop Out Correction)).  These appear as annoying black/white lines in the frames.  You can correct most of these dropouts using the following command:
 
-    ld-dropout-correct /my/outdisc/outputfile.tbc /my/outdisc/outputfile_doc.tbc
+    ld-dropout-correct /my/outdisc/outputfile.tbc /my/outdisc/outputfile.doc.tbc
 
 Again, you can view the result of this correction in ld-analyse.
 
@@ -52,7 +52,7 @@ To turn NTSC or PAL back into a colour image it has to be processed with a chrom
 
 Running the NTSC/PAL through the chroma-decoder produces a seriously huge raw RGB file or all the frames, you can do this with a command such as:
 
-    ld-chroma-decoder /my/outdisc/outputfile_doc.tbc /my/outdisc/outputfile_doc.rgb
+    ld-chroma-decoder /my/outdisc/outputfile.doc.tbc /my/outdisc/outputfile.doc.rgb
 
 # Making a nice MP4 file of the result
 This is a tricky one as there is no one-size-fits-all solution.  To help with this you can look at the following wonderful wiki pages:
