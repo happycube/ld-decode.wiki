@@ -9,6 +9,10 @@ The Pioneer GGV1069 is the last NTSC test and calibration disc produced by Pione
 
 [Pioneer GGV1069 NTSC Test and Calibration disc](https://archive.org/details/pioneer-ggv-1069-cav-ntsc-side-1)
 
+## Demo Disks
+
+* ["Light Years Ahead" Copy 2](https://archive.org/details/PioneerHE010-Copy2)
+
 ## Interactive Video
 ### Apple Visual Almanac
 The Apple Visual Almanac was a LaserDisc produced by Apple for use in education along with their Macintosh range of computers:
