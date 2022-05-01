@@ -12,16 +12,29 @@ ld-compress <filename>.lds
 
 This script will write a .ldf compressed version of the .lds file to the directory it's called from.
 
+ld-compress also supports GPU acceleration via [FLACCL](https://github.com/gchudov/cuetools.net).  This requires an OpenCL compatible GPU, and a one-time setup to be ran.  First, setup required files:
+
+```
+sudo ld-compress -s
+```
+
+Then, to compress an .lds file with GPU acceleration, use:
+
+```
+ld-compress -a <filename>.lds
+```
+
 The full list of command line options is as follows:
 
 ```
-Usage: /usr/local/bin/ld-compress [-c] [-u] [-v] [-p] [-h] [-l <1-12>] [-g] file(s)
+Usage: /usr/local/bin/ld-compress [-c] [-a] [-u] [-v] [-s] [-p] [-h] [-l <1-12>] [-g] file(s)
 
 Modes:
 -c Compress (default): Takes one or more .lds files and compresses them to .ldf files in the current directory.
 -u Uncompress: Takes one or more .ldf/.raw.oga files and uncompresses them to .lds files in the current directory.
+-a GPU Acceleration.  Uses OpenCL or CUDA to accelerate encoding.
 -v Verify: Returns md5 checksums of the given .ldf/.raw.oga files and their contained .lds files for verification purposes.
-
+-s Setup: Set up GPU acceleration requirements.  Modifies mono for OpenCL support and installs FLACCL.
 Options
 -p Progress: displays progress bars - requires pv to be installed.
 -h Help: This dialog.
