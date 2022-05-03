@@ -266,7 +266,7 @@ Options:
   -i, --input <file>   Specify input laserdisc sample file (default is stdin)
   -o, --output <file>  Specify output laserdisc sample file (default is stdout)
   -u, --unpack         Unpack 10-bit data into 16-bit (default)
-  -r, --riff           Unpack 10-bit data into 16-bit with RIFF WAV headers
+  -r, --riff           Unpack 10-bit data into 16-bit with RIFF WAV headers (use with -u)
   -p, --pack           Pack 16-bit data into 10-bit
 ```
 
