@@ -12,7 +12,7 @@ ld-compress <filename>.lds
 
 This script will write a .ldf compressed version of the .lds file to the directory it's called from.
 
-## Enabling GPU acceleration for ld-compress
+### Enabling GPU acceleration for ld-compress
 
 ld-compress also supports GPU acceleration via [FLACCL](https://github.com/gchudov/cuetools.net).  This requires an OpenCL compatible GPU, and and configuring the environment to support this. Instructions:
 
