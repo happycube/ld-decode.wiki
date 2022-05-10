@@ -12,6 +12,8 @@ ld-compress <filename>.lds
 
 This script will write a .ldf compressed version of the .lds file to the directory it's called from.
 
+## Enabling GPU acceleration for ld-compress
+
 ld-compress also supports GPU acceleration via [FLACCL](https://github.com/gchudov/cuetools.net).  This requires an OpenCL compatible GPU, and and configuring the environment to support this. Instructions:
 
 Check if your system supports openCL:
@@ -32,10 +34,10 @@ Next, setup mono, as flaccl is a .NET application
 
 Download the latest CUETools release zip (https://github.com/gchudov/cuetools.net/releases/), and extract to /opt/flaccl
 
-Add the relevant line to `/opt/flaccl/CUETools.FLACCL.cmd.exe.config`, within \<configuration\>:
+Add the relevant line to the mono configuration file, `/etc/mono/config` on most systems, within \<configuration\>:
 ```
 <dllmap os="osx" dll="opencl.dll" target="/System/Library/Frameworks/OpenCL.framework/OpenCL"/>
-<dllmap os="Linux" dll="opencl.dll" target="libOpenCL.so" />
+<dllmap os="linux" dll="opencl.dll" target="libOpenCL.so" />
 ```
 The target library name may change depending on your environment.
 
