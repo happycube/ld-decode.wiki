@@ -16,19 +16,19 @@ Before attempting to install ld-decode ensure you have a sane (preferably fresh)
 ## Ubuntu 22.04 LTS
 To install ld-decode and the associated tools enter the following commands into a command terminal in the order shown (you will need root access to the machine via the sudo command to perform the installation):
 
-sudo apt install clang libfann-dev python3-setuptools python3-numpy python3-scipy python3-matplotlib git qt5-qmake qtbase5-dev libqwt-qt5-dev libfftw3-dev python3-tk python3-pandas python3-numba libavformat-dev libavcodec-dev libavutil-dev ffmpeg openssl pv python3-distutils make ocl-icd-opencl-dev mono-runtime
+`sudo apt install clang libfann-dev python3-setuptools python3-numpy python3-scipy python3-matplotlib git qt5-qmake qtbase5-dev libqwt-qt5-dev libfftw3-dev python3-tk python3-pandas python3-numba libavformat-dev libavcodec-dev libavutil-dev ffmpeg openssl pv python3-distutils make ocl-icd-opencl-dev mono-runtime`
 
-mkdir ~/github
+`mkdir ~/github`
 
-cd ~/github
+`cd ~/github`
 
-git clone https://github.com/happycube/ld-decode
+`git clone https://github.com/happycube/ld-decode`
 
-cd ~/github/ld-decode
+`cd ~/github/ld-decode`
 
-make -j8 all (where 8 is however many CPUs you want to use)
+`make -j8 all` (where 8 is however many CPUs you want to use)
 
-sudo make install
+`sudo make install`
 
 The make all stage will take the most time - you can speed it up considerably by telling it to use multiple CPUs, e.g. make -j8 all to use 8 CPUs.
 
