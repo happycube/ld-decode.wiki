@@ -13,15 +13,17 @@ All required sources must first be decoded using ld-decode.  It's recommended th
     dragonslair_ds3.tbc
     dragonslair_ds4.tbc
 
-Once you have the disc images decoded it is possible to use ld-analyse (specifically the SNR and DO graphs) to work out how good each copy is.  Rank them in order of best to worse.  In this wiki we will assume that ds1 is the best copy and ds4 is the worst.
+Once you have the disc images decoded it is possible to use ld-analyse (specifically the SNR and DO graphs) to work out how good each copy is.  Rank them in order of best to worse.  In this wiki we will assume that ds1 is the best copy and ds4 is the worst.  This ranking is important because the majority of the following tools will use all the available sources to 'repair' the initial source.  So the first specified source should always be the best available (to allow for the possibility that the tools may miss something along the way).
 
 # Process the VBI
-It is very important that the VBI metadata is as good as possible for any discs used with combinational tools.  Ensure that ld-process-vbi is used with all source .tbc files:
+It is very important that the VBI metadata is as good as possible for any discs used with multi-source tools.  Ensure that ld-process-vbi is used with all source .tbc files:
 
     ld-process-vbi dragonslair_ds1.tbc
     ld-process-vbi dragonslair_ds2.tbc
     ld-process-vbi dragonslair_ds3.tbc
     ld-process-vbi dragonslair_ds4.tbc
+
+Note that ld-process-vbi is more accurate and comprehensive that the on-the-fly VBI processing in ld-decode; so this extra step is required for the best possible results.
 
 # Disc mapping
 ## Overview
