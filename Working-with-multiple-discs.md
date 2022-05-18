@@ -33,12 +33,14 @@ As there can be many capture issues (especially with damaged/rotten discs) combi
 
 Another important note is around VBI frame number rewriting.  If a disc contains pulldown frames (i.e. NTSC CAV discs) the disc mapper will rewrite all frame numbers to ensure that even the pulldown frames are numbered in sequence.  This will mean that the resulting VBI isn't the same as the original disc.
 
-All sources must be successfully disc mapped before any other combinational tool can be used:
+All sources must be successfully disc mapped before any other multi-source tool can be used:
 
     ld-discmap dragonslair_ds1.tbc dragonslair_ds1_mapped.tbc
     ld-discmap dragonslair_ds2.tbc dragonslair_ds2_mapped.tbc
     ld-discmap dragonslair_ds3.tbc dragonslair_ds3_mapped.tbc
     ld-discmap dragonslair_ds4.tbc dragonslair_ds4_mapped.tbc
+
+As disc-mapping is **highly automated guess-work**; it is important to check and verify each mapped copy using ld-analyse to ensure that the resulting TBC looks correct before continuing with the process - especially if ld-discmap reports a suspected problem with a disc.
 
 ## Troublesome discs
 ### Odd pulldown sequences
