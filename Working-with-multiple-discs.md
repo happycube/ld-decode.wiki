@@ -61,35 +61,24 @@ In certain cases it may not be possible for the disc mapper to map certain frame
 
 The normal action when there are un-mappable frames is to abort the disc mapping process and report the error.  It is possible to override this with the --delete-unmappable-frames which will tell the disc mapper to simply delete any frames that can't be successfully mapped.  If you use the --delete-unmappable-frames option be sure to manually check the disc map results in ld-analyse for errors.
 
-# Differential Dropout Detection
-## Basic usage
-Differential dropout detection works by looking at the difference between multiple copies of the same disc.  Each matching field in the source .tbc files is compared to all other matching fields to produce a difference map.  The differences between the fields is caused only by errors - and these errors are marked as dropouts in the metadata.
+# Stacking multiple discs
+The ld-disc-stacker application performs 'stacking' of multiple versions of the same disc (ideally different copies of discs containing the same mastered contents). Disc stacking requires a minimum of two input sources in order to work (although 3 or more are strongly recommended).
+
+Stacking is performed by taking all available input sources and, pixel by pixel, determining the number of available sources for the pixel (by removing outliers marked as dropouts in the source files). If more than 3 sources are available for the pixel the tool will use the median value of the available sources as the output (when there are an even number available of pixel sources, the two centre values of the median are averaged to the output). If only two sources are available an average is used. If only one source is available it is passed directly as the output.
+
+If no sources are available for a pixel the tool will attempt to use differential dropout detection (diffDOD) to recover a value (in the case where ld-decode marked the pixel as a false-negative) unless the --no-diffdod option is specified. See below for details.
+
+## Dropout pass-through
+If the --passthrough option is specified the tool will, when all pixel sources are marked as a dropout, mark the resulting output pixel as a dropout (regardless of the diffDOD result). The --passthrough is useful in non-preservation cases where it is desirable for master plate errors (which cause dropouts in the same place on all resulting LaserDisc copies) to be marked for dropout concealment (where-as diffDOD would correctly identify the plate error as present on all discs (and therefore not an error)).
+
+## Differential Dropout Detection in ld-disc-stacker
+Differential dropout detection (diffDOD) works by looking at the difference between multiple copies of the same disc.  Each matching field in the source .tbc files is compared to all other matching fields to produce a difference map.  The differences between the fields is caused only by errors - and these errors are marked as dropouts in the metadata.
 
 The process becomes more accurate as the number of sources increase.  With only 3 sources, 2 frames should match with 1 in error, with 4 sources 3 should match with 1 in error.  If multiple sources have dropouts in the same place (or dropouts that overlap in the same place) this will produce false-positives.
 
-Although differential dropout detection will work with 3 sources, 4 is the recommended minimum (as this exponentially decreases the chances of false-positive detection).
+Since all disc sources must be compared against all other disc sources for the differential comparison to work, ld-diffdod will rewrite the dropout metadata for all sources in a single process.
 
-Since all disc sources must be compared against all other disc sources for the differential comparison to work, ld-diffdod will rewrite the dropout metadata for all sources in a single process.  Therefore, to perform differential dropout detection on the four example sources, the following command is used:
-
-    ld-diffdod dragonslair_ds1_mapped.tbc dragonslair_ds2_mapped.tbc \
-    dragonslair_ds3_mapped.tbc dragonslair_ds4_mapped.tbc
-
-Note that all sources must be processed with ld-discmap otherwise ld-diffdod will refuse to process the .tbc files.
-
-Once ld-diffdod has processed the source .tbc files you can use ld-analyse to examine the result and check the quality of the dropout detection.
-
-Note that ld-diffdod rewrites all of the dropout metadata and therefore removes any dropout detection performed by the original ld-decode process.
-
-ld-diffdod provides an additional check called clip detection (this is invoked by default, but can be turned off using the --noclip option from the example above).  With clip checking on the tool will check that the input signal doesn't clip at the top or bottom of the expected input range.  If parts of the signal are clipped outside the expected range, the field areas will be marked as dropouts.  This method allows the tool to detect dropouts that are in the original master.  Dropouts in the original master will be present on all sources and therefore will not be detected by the differential comparison.
-
-There are two schools of thought around master dropouts.  One is 'they degrade the picture and should be removed', the other is 'they are part of the master and therefore shouldn't be corrected'.  The --noclip option allows you to make your own choice.
-
-## Tuning the differential comparison
-The differential comparison works by comparing each picture 'dot' in the NTSC or PAL field to the equivalent fields in the other sources.  If the compared dots are over a certain threshold of difference, the dot is marked as a dropout (i.e. an error).
-
-ld-decode's .tbc files output the NTSC/PAL field information as a 16-bit unsigned gray-scale in the range of 0 to 65,535.  The default tolerance is 7%, meaning that the compared dots need to have a difference of 7% or above to get marked.  Clearly this is a balance; too low and any minor variation between captures will trigger it, too high and the detection won't be sensitive enough to spot all the errors.
-
-You can override the default tolerance using the --dod-threshold option with a value between 1 and 100. Since the diffdod process is quite time consuming it can be useful to use the --length option to limit the process to a specified number of frames.  This allows you to quickly process and check the results using ld-analyse without having to process the complete number of frames.  Note that a --start option is also provided if you want to check from a particular start frame (using a combination of --start and --length allows you to examine a particular bit of the disc if required).
+If you do not require diffDOD use the --no-diffdod option to turn it off.
 
 # Dropout Correction
 The ld-dropout-correct tool supports both single source correction and multi-source correction.  The advantage of multi-source correction is that dropouts can be corrected by copying in good data from another source so, unlike single disc correction, the data is actually corrected (rather than being substituted using a similar field line).
@@ -101,17 +90,6 @@ The dropout correction tool corrects only one source at a time; so the first sou
     ld-dropout-correct dragonslair_ds1_mapped.tbc dragonslair_ds2_mapped.tbc \
     dragonslair_ds3_mapped.tbc dragonslair_ds4_mapped.tbc \
     dragonslair_ds1_mapped_doc.tbc
-
-Note that it is not necessary to perform differential dropout detection before using multi-source correction; in that case the original dropout detection from ld-decode will be used.  This is useful if you only have 2 sources available (but is greatly inferior to using the recommended 4 sources).  Again, all sources must be mapped before use (even in the case of only 2 sources being available).
-
-# Stacking
-The tool ld-disc-stacker performs 'stacking' of multiple versions of the same disc (ideally different copies of discs containing the same mastered contents). Disc stacking requires a minimum of three input sources in order to work.
-
-Stacking is performed by taking all available input sources and, pixel by pixel, determining the number of available sources for the pixel (by removing outliers marked as dropouts in the source files). If more that 3 sources are available for the pixel the tool will use the median value of the available sources as the output (when there are an even number available of pixel sources, the two centre values of the median are averaged to the output). If only two sources are available an average is used. If only one source is available it is passed directly as the output. If no sources are available the pixel is marked as a dropout in the output (note that none of the original dropout metadata in the source files is passed to the output file).
-
-Use the tool by specifying the available input .tbc files followed by the desired .tbc output file.
-
-Note that, since dropout metadata in the source files is used as outlier identification, the more accurate the input dropout metadata, the less likely it is that dropouts will appear in the output file.
 
 # Analysing the resulting SNR (Signal to Noise Ratio)
 The tool ld-process-vits is provided to update the white and black SNR metadata of a TBC file.  Each single-source TBC is provided (by the initial ld-decode processing) with the SNR values from the decoding process.  Once multiple TBCs are combined the SNR metadata will be incorrect.  Running ld-process-vits against a stacked TBC will update the SNR metadata and allow analysis of the stacking result in ld-analyse.
