@@ -13,14 +13,6 @@ All required sources must first be decoded using ld-decode.  It's recommended th
     dragonslair_ds3.tbc
     dragonslair_ds4.tbc
 
-Once you have the disc images decoded it is possible to use ld-analyse (specifically the SNR and DO graphs) to work out how good each copy is.  Rank them in order of best to worse.  In this wiki we will assume that ds1 is the best copy and ds4 is the worst.  This ranking is important because the majority of the following tools will use all the available sources to 'repair' the initial source.  So the first specified source should always be the best available (to allow for the possibility that the tools may miss something along the way).
-
-The simplest way to range discs is based on completeness and SNR - firstly use ld-decode to scan the disc looking for obvious errors or skipped frames then using the black SNR graph function, make a note of the best and worst SNR averages across the disc.
-
-Lastly, use the dropout graph to see how much dropout loss the disc is estimated to have. Note: The 'Visible Dropout Loss Analysis' is the most important as that shows the number of dropouts in the actual picture area of the video (which is the most important part).
-
-If you are not comfortable with making notes of the general disc condition, simply screen grab the SNR and dropout graph from each disc; then you can look at the results side-by-side making comparison easy.
-
 # Process the VBI
 It is very important that the VBI metadata is as good as possible for any discs used with multi-source tools.  Ensure that ld-process-vbi is used with all source .tbc files:
 
@@ -80,6 +72,9 @@ Since all disc sources must be compared against all other disc sources for the d
 
 If you do not require diffDOD use the --no-diffdod option to turn it off.
 
+# Analysing the resulting SNR (Signal to Noise Ratio) of the stacked TBC
+The tool ld-process-vits is provided to update the white and black SNR metadata of a TBC file.  Each single-source TBC is provided (by the initial ld-decode processing) with the SNR values from the decoding process.  Once multiple TBCs are combined the SNR metadata will be incorrect.  Running ld-process-vits against a stacked TBC will update the SNR metadata and allow analysis of the stacking result in ld-analyse.
+
 # Dropout Correction
 Note: Dropout correction is generally not required when stacking discs unless the --passthrough option was used.  Dropouts will be corrected by the Stacker by substituting data from another source which does not have the dropout.
 
@@ -93,5 +88,10 @@ The dropout correction tool corrects only one source at a time; so the first sou
     dragonslair_ds3_mapped.tbc dragonslair_ds4_mapped.tbc \
     dragonslair_ds1_mapped_doc.tbc
 
-# Analysing the resulting SNR (Signal to Noise Ratio)
-The tool ld-process-vits is provided to update the white and black SNR metadata of a TBC file.  Each single-source TBC is provided (by the initial ld-decode processing) with the SNR values from the decoding process.  Once multiple TBCs are combined the SNR metadata will be incorrect.  Running ld-process-vits against a stacked TBC will update the SNR metadata and allow analysis of the stacking result in ld-analyse.
+Once you have the disc images decoded it is possible to use ld-analyse (specifically the SNR and DO graphs) to work out how good each copy is.  Rank them in order of best to worse.  This ranking is important for the dropout-correction tool as it will use all the available sources to 'repair' the initial source.  So the first specified source should always be the best available.
+
+The simplest way to range discs is based on completeness and SNR - firstly use ld-decode to scan the disc looking for obvious errors or skipped frames then using the black SNR graph function, make a note of the best and worst SNR averages across the disc.
+
+Lastly, use the dropout graph to see how much dropout loss the disc is estimated to have. Note: The 'Visible Dropout Loss Analysis' is the most important as that shows the number of dropouts in the actual picture area of the video (which is the most important part).
+
+If you are not comfortable with making notes of the general disc condition, simply screen grab the SNR and dropout graph from each disc; then you can look at the results side-by-side making comparison easy.
