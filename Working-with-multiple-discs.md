@@ -83,6 +83,10 @@ If you do not require diffDOD use the --no-diffdod option to turn it off.
 # Analysing the resulting SNR (Signal to Noise Ratio) of the stacked TBC
 The tool ld-process-vits is provided to update the white and black SNR metadata of a TBC file.  Each single-source TBC is provided (by the initial ld-decode processing) with the SNR values from the decoding process.  Once multiple TBCs are combined the SNR metadata will be incorrect.  Running ld-process-vits against a stacked TBC will update the SNR metadata and allow analysis of the stacking result in ld-analyse.
 
+A sample command for ld-process-vits is as follows:
+
+    ld-process-vits dragonslair_stacked.tbc
+
 # Multi-Source Dropout Correction
 Note: Dropout correction is generally not required when stacking discs unless the --passthrough option was used.  Dropouts will be corrected by the Stacker by substituting data from another source which does not have the dropout.  If, for some reason, you do not wish to use the disc stacker, then multi-source dropout correction is an alternative which only corrects missing pixels (rather than stacking them for greater accuracy).
 
