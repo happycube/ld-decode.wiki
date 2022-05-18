@@ -60,6 +60,14 @@ Stacking is performed by taking all available input sources and, pixel by pixel,
 
 If no sources are available for a pixel the tool will attempt to use differential dropout detection (diffDOD) to recover a value (in the case where ld-decode marked the pixel as a false-negative) unless the --no-diffdod option is specified. See below for details.
 
+Stacking of the example files in this wiki would be performed with a command such as:
+
+    ld-disc-stacker dragonslair_ds1_mapped.tbc \
+    dragonslair_ds2_mapped.tbc \
+    dragonslair_ds3_mapped.tbc \
+    dragonslair_ds4_mapped.tbc \
+    dragonslair_stacked.tbc
+
 ## Dropout pass-through
 If the --passthrough option is specified the tool will, when all pixel sources are marked as a dropout, mark the resulting output pixel as a dropout (regardless of the diffDOD result). The --passthrough is useful in non-preservation cases where it is desirable for master plate errors (which cause dropouts in the same place on all resulting LaserDisc copies) to be marked for dropout concealment (where-as diffDOD would correctly identify the plate error as present on all discs (and therefore not an error)).
 
