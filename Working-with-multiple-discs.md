@@ -17,7 +17,7 @@ Once you have the disc images decoded it is possible to use ld-analyse (specific
 
 The simplest way to range discs is based on completeness and SNR - firstly use ld-decode to scan the disc looking for obvious errors or skipped frames then using the black SNR graph function, make a note of the best and worst SNR averages across the disc.
 
-Lastly, use the dropout graph to see how much dropout loss the disc is estimated to have.
+Lastly, use the dropout graph to see how much dropout loss the disc is estimated to have. Note: The 'Visible Dropout Loss Analysis' is the most important as that shows the number of dropouts in the actual picture area of the video (which is the most important part).
 
 If you are not comfortable with making notes of the general disc condition, simply screen grab the SNR and dropout graph from each disc; then you can look at the results side-by-side making comparison easy.
 
