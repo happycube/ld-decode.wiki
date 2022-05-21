@@ -56,8 +56,7 @@ VBI Frame numbers and sequential field numbers start from 1.  Scan-lines and fie
 | black16bIre | Integer | The black level IRE in a 16-bit scale |
 | fieldWidth | Integer | The width of each field in pixels |
 | fieldHeight | Integer | The height of each field in scan-lines |
-| sampleRate | Integer | The sample rate in Hz (17734476 for ld-decode) |
-| fsc | Integer | The fSC in Hz, truncated to an integer (4433619 for PAL, 3579545 for NTSC) |
+| sampleRate | Double | The sample rate in Hz (usually 4 * fSC for ld-decode) |
 | isMapped | Boolean | true if the video has been mapped by ld-discmap |
 | isSubcarrierLocked | Boolean | true if samples are subcarrier-locked |
 | isWidescreen | Boolean | true if the video is 16:9 anamorphic, rather than 4:3 |
@@ -74,7 +73,7 @@ Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommende
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| sampleRate | Integer | The sample rate in Hz |
+| sampleRate | Double | The sample rate in Hz |
 | isLittleEndian | Boolean | true = sample is little endian, false = sample is big endian |
 | isSigned | Boolean | true = sample data is signed, false = sample data is unsigned |
 | bits | Integer | The number of bits used per sample (i.e. 16) |
