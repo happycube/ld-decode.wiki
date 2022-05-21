@@ -11,7 +11,7 @@ This document describes the metadata format to be used by all tools in the tool-
 | **Name** | **Qt Equivalent** | **Description** |
 | --- | --- | --- |
 | String | QString | String of UTF-8 characters |
-| Number | qint32 or qreal | Integer or real number |
+| Number | qint32 or double | Integer or real number |
 | JSON object | Object | Object |
 | Array | Vector | Vector of another type |
 | Boolean | Qbool | Boolean value of true or false |
