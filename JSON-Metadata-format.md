@@ -18,7 +18,7 @@ This document describes the metadata format to be used by all tools in the tool-
 
 ##  File names
 
-When producing a JSON metadata file the application/utility will use its normal file extension with '.json' added.  For example, ld-decode producing a .tbc file will also produce a .tbc.json file containing the metadata.
+When producing a JSON metadata file the application/utility will use its normal file extension with `.json` added.  For example, ld-decode produces a `.tbc` file containing the composite signal, and a `.tbc.json` file containing the metadata. (For colour-under formats, vhs-decode additionally produces a file with the suffix `_chroma.tbc` containing the chroma signal; this can be processed using the same `.tbc.json` metadata.)
 
 All metadata should be considered as optional.  Each tool will add metadata as appropriate but should be able to handle the case when metadata is not available.
 
