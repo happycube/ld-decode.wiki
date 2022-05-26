@@ -28,7 +28,7 @@ A field with a null or -1 value (for integers) should be considered as invalid.
 
 ## Object numbering
 
-VBI Frame numbers and sequential field numbers start from 1.  Scan-lines and field-lines start from 1 (i.e. a PAL decode contains scan-lines 1 to 625 and NTSC 1 to 525).  In both cases a value of 0 should be considered as invalid.
+VBI frame numbers, sequential field numbers and field-lines are numbered starting from 1. A value of 0 should be considered as invalid.
 
 # Objects
 
@@ -55,7 +55,7 @@ VBI Frame numbers and sequential field numbers start from 1.  Scan-lines and fie
 | white16bIre | Integer | The white level IRE in a 16-bit scale |
 | black16bIre | Integer | The black level IRE in a 16-bit scale |
 | fieldWidth | Integer | The width of each field in pixels |
-| fieldHeight | Integer | The height of each field in scan-lines |
+| fieldHeight | Integer | The height of each field in field-lines |
 | sampleRate | Double | The sample rate in Hz (usually 4 * fSC for ld-decode) |
 | isMapped | Boolean | true if the video has been mapped by ld-discmap |
 | isSubcarrierLocked | Boolean | true if samples are subcarrier-locked |
@@ -69,7 +69,7 @@ A video system is a combination of a line standard and a colour standard - see [
 
 The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommended section of the scan-line from which the average black level IRE can be determined.  This is typically from the end of the colour-burst (with some safety margin) to the beginning of the active video (again with some safety margin).
 
-`fieldHeight` represents the taller of the two video fields. In the `.tbc` file, the shorter field will be padded with an additional line at the end to make both fields the same size.
+`fieldHeight` represents the taller of the two video fields. In the `.tbc` file, the shorter field will be padded with an additional line at the end to make both fields the same size. The first field is always the taller of the two - that is, in 625-line systems, the whole of line 313 is considered to be part of the first field, not the second (which is not always the convention used).
 
 `isSubcarrierLocked` indicates, for video sampling rates where there are not an integer number of samples in each line of video, whether the samples are aligned to the start of lines (line-locked) or to the colour subcarrier (subcarrier-locked). For subcarrier-locked sampling, any additional samples at the end of the frame can be found at the start of the second field's padding line. PAL digital video is often subcarrier-locked with a sample rate of 4fSC, giving four extra samples after the end of the second field; for NTSC, there are an integer number of 4fSC samples in a line so it doesn't make a difference.
 
