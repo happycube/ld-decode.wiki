@@ -45,7 +45,7 @@ VBI Frame numbers and sequential field numbers start from 1.  Scan-lines and fie
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | numberOfSequentialFields | Integer | The total number of fields decoded |
-| isSourcePal | Boolean | true = source is PAL, false = source is NTSC |
+| system | String | The video system in use: `"PAL"`, `"NTSC"`, `"PAL-M"` |
 | colourBurstStart | Integer | Position (in pixels) of the colour-burst start |
 | colourBurstEnd | Integer | Position (in pixels) of the colour-burst end |
 | blackLevelStart | Integer | Position (in pixels) of the black-level start |
@@ -63,7 +63,11 @@ VBI Frame numbers and sequential field numbers start from 1.  Scan-lines and fie
 | gitBranch | String | The git branch ID of ld-decode used to decode the TBC |
 | gitCommit | String | The git commit ID of ld-decode used to decode the TBC |
 
-Note: The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommended section of the scan-line from which the average black level IRE can be determined.  This is typically from the end of the colour-burst (with some safety margin) to the beginning of the active video (again with some safety margin).
+Notes:
+
+A video system is a combination of a line standard and a colour standard - see [World TV Standards](http://web.archive.org/web/20190506044136/http://www.radios-tv.co.uk/Pembers/World-TV-Standards/index.html). `"PAL"` is standard 625-line PAL, and `"NTSC"` is standard 525-line NTSC; these are the only two systems used on LaserDisc. `"PAL-M"` is the 525-line PAL system used in Brazil, and is supported by vhs-decode. Other systems may be supported in the future.
+
+The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommended section of the scan-line from which the average black level IRE can be determined.  This is typically from the end of the colour-burst (with some safety margin) to the beginning of the active video (again with some safety margin).
 
 `fieldHeight` represents the taller of the two video fields. In the `.tbc` file, the shorter field will be padded with an additional line at the end to make both fields the same size.
 
