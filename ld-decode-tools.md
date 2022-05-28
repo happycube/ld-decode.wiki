@@ -204,7 +204,7 @@ Arguments:
 
 
 ## ld-process-efm
-This application processes the .efm output from ld-decode into either digital audio or data.  The application implements both audio and data error detection and correction.  Audio output is a stereo 44.1KHz 16-bit PCM file.  Note that this tool can be run as an interactive GUI or non-interactive via the CLI.  Many more decoding options are available in the GUI for more complex EFM processing.
+This application processes the .efm output from ld-decode into either digital audio or data.  The application implements both audio and data error detection and correction.  Audio output is a stereo 44.1KHz 16-bit PCM file.
 
 Syntax:
 
