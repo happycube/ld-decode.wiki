@@ -208,7 +208,7 @@ This application processes the .efm output from ld-decode into either digital au
 
 Syntax:
 
-ld-process-efm \<options> \<input EFM file name> (\<output data file name>)
+ld-process-efm \<options> \<input EFM file name> \<output data file name>
   
 ```
 Options:
