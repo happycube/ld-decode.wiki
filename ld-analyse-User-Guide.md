@@ -1,10 +1,10 @@
 # Introduction
 
-ld-analyse is a graphical application originally designed to assist with the analysis of LaserDisc images decoded by ld-decode but now supports a wider range of used including analysis of VHS tapes and other sources.  The primary file-type is TBC (time-base corrected) video files containing the raw NTSC or PAL fields.  TBC files are usually identified by the '.tbc' file-extension.  The application also presents source and tool-chain metadata (supplied by JSON files) that provide additional details about the .tbc file.
+ld-analyse is a graphical application originally designed to assist with the analysis of LaserDisc images decoded by ld-decode but now supports a wider range of uses including analysis of VHS tapes and other sources.  The primary file-type is TBC (time-base corrected) video files containing the raw NTSC or PAL fields.  TBC files are usually identified by the '.tbc' file-extension.  The application also presents source and tool-chain metadata (supplied by JSON files) that provide additional details about the TBC file's contents.
 
-# Opening a time-base corrected video file (.tbc)
+# Opening a Time-Base Corrected (TBC) video file
 
-To open a .tbc file for analysis, click on the File menu and select open
+To open a TBC file for analysis, click on the File menu and select open
 
 ![](assets/ld-analyse-202206/ld-analyse-202206_Open_TBC_file.png)
 
@@ -12,7 +12,7 @@ This will display a list of available files filtered by the .tbc extension.  Sim
 
 # The ld-analyse main window
 
-Once a TBC file is opened the main window provides a view of the currently selected video frame as well as information about the current frame.  There are three primary frame views selected by the 'Source' button which changes to 'Chroma' and then 'LPF' to indicate the currently selected mode.
+Once a TBC file is opened the main window provides a view of the currently selected video frame as well as information about the current frame.  There are two primary frame views selected by the 'Source' button which changes to 'Chroma' when clicked to indicate the currently selected viewing mode.
 
 When 'Source' is selected the main window displays the raw frame data (which is grey-scale) including both visible and non-visible picture information:
 
@@ -46,6 +46,13 @@ The decoded frame is made up of several distinct areas.  The following diagram s
 
 ![](assets/ld-analyse-202206/ld-analyse-202206_Annotated_video_areas.png)
 
+* VBI - The Vertical Blanking Interval or VBI is the an area that is used to store general information about the frame/field including time-codes and picture numbers.
+* VITS - Vertical Interval Test Signals are a set of signals designed to assist with testing
+* VSYNC - The Vertical picture synchronization pulse
+* HSYNC - THe Horizontal picture synchronization pulse
+* Colour burst - a timing signal used to corrected decode colour from the field line
+* Visible area - The area of the frame which is usually visible on the end-system device such as a TV set
+
 ## Frame navigaion and analysis controls
 
 The most common controls are present on the main window under the frame slider-bar:
@@ -55,16 +62,16 @@ The most common controls are present on the main window under the frame slider-b
 The button in left to right order are:
 
 * Current frame number
-* Previous chapter
+* Previous chapter / start of source
 * Back one frame
 * Forwards one frame
-* Next chapter
+* Next chapter / End of source
 * Zoom in
 * Zoom out
 * Reset zoom
 * Interactive oscilloscope
 
-If the source disc contains chapter numbers the start and end frame buttons will move back/forth one chapter at a time, otherwise the chapter buttons will advance to the beginning or the end of the source.
+If the source TBC contains chapter numbers the start and end frame buttons will move back/forth one chapter at a time, otherwise the chapter buttons will advance to the beginning or the end of the source.
 
 Note that clicking on the 'interactive oscilloscope' button opens the line oscilloscope.  When the interactive oscilloscope button is activated it is possible to click in the frame viewer to highlight the required line in the line scope.  It is also possible to click-drag the mouse to interactively display video lines (both in the oscilloscope window and the main window).
 
@@ -72,7 +79,7 @@ Note that clicking on the 'interactive oscilloscope' button opens the line oscil
 
 ## Highlight dropouts
 
-Dropouts are temporary losses of signal caused by dirt, damage, scratches or other defects on the originally sampled LaserDisc.  ld-decode detects areas of dropouts during the decoding process.  These detected areas are shown in the currently selected frame.  Red lines represent drop-outs in the first field of the frame and blue lines represent drop-outs in the second field.
+Dropouts are temporary losses of signal caused by dirt, damage, scratches or other defects on the originally sampled LaserDisc or other source media.  ld-decode detects areas of dropouts during the decoding process.  These detected areas are shown in the currently selected frame.  Red lines represent drop-outs in the first field of the frame and blue lines represent drop-outs in the second field.
 
 Dropouts are highlighted by clicking on the 'Dropouts Off' button which will then change to 'Dropouts On' (clicking again reverses this action):
 
@@ -80,7 +87,7 @@ Dropouts are highlighted by clicking on the 'Dropouts Off' button which will the
 
 ## Normal/Reverse field order
 
-Some LaserDiscs discs are mastered with the expected field order reversed.  This causes ld-analyse to combine the wrong fields and the resulting frame is a mix of two adjacent frames.  Clicking on the 'Normal Field-order' button reverses the displayed field order:
+Some sources are mastered with the expected field order reversed.  This causes ld-analyse to combine the wrong fields and the resulting frame is a mix of two adjacent frames.  Clicking on the 'Normal Field-order' button reverses the displayed field order:
 
 ![](assets/ld-analyse-202206/ld-analyse-202206_Reverse_field_order.png)
 
@@ -148,22 +155,26 @@ The visible dropout analysis shows a similar view to the overall dropout analysi
 
 ![](assets/ld-analyse-202206/ld-analyse-202206_Visible_dropout_loss_analysis.png)
 
+This view is useful as only dropouts in the visible area will be noticeable to the end-viewer; therefore sources that have less visible dropouts are more desirable that sources with more visible dropouts.
+
 ## Black SNR analysis
 
-The Black SNR analysis window shows the reported black peak SNR across the whole TBC video file (the black lines) and the average (the red line).  Black SNR (Signal to Noise Ratio) gives a view of the quality of the original disc (and the capture player).  Higher values represent a better source signal.
+The Black SNR analysis window shows the reported black peak SNR across the whole TBC video file (the black lines) and the average (the red line).  Black SNR (Signal to Noise Ratio) gives a view of the quality of the original source (and the capture set-up).  Higher values represent a better source signal and can be gained by the use of clean, undamaged source material as well as carefully calibrated and tested capture environments.  A rule of thumb for LaserDisc sources is as follows:
 
 * 35-40 - Good signal
 * 30-35 - Ok signal
 * 25-30 - Poor signal
 * 25 and below - rotten or badly damaged disc
 
-Generally the signal will be worst at the beginning of a disc (due to the MTF effect on the optics) and then reach a peak quality around frame 15,000.  Some discs exhibit quality loss towards the end of the disc (as this area is most likely damaged by both handling and edge-rot issues).
+Generally the signal will be worst at the beginning of a LaserDisc disc (due to the MTF effect on the optics) and then reach a peak quality around frame 15,000.  Some discs exhibit quality loss towards the end of the disc (as this area is most likely damaged by both handling and edge-rot issues).
+
+Note that SNR analysis is specific to the source media type; do not expect the same performance from LaserDiscs compared to VHS tape for example.
 
 ![](assets/ld-analyse-202206/ld-analyse-202206_BlackSNR.png)
 
 ## White SNR analysis
 
-White SNR signal analysis is similar to black SNR however, the measurement is taken at the white IRE video point rather than the black.  White SNR is a measure of signal quality but is less important (in general) than the black SNR result:
+White SNR signal analysis is similar to black SNR however, the measurement is taken at the white IRE video point rather than the black.  White SNR is a measure of signal quality but is less important (in general) than the black SNR result (since noise at the white level has generally less visible effect on the overall image):
 
 ![](assets/ld-analyse-202206/ld-analyse-202206_WhiteSNR.png)
 
@@ -248,13 +259,15 @@ If you select YC and Y or C, the YC line will dim to allow easier viewing of the
 
 ## Vectorscope
 
-This section needs updating:
+DESCRIBE ME:
 
 ![](assets/ld-analyse-202206/ld-analyse-202206_Vectorscope.png)
 
 ## Closed Captions
 
-On some NTSC discs closed caption subtitle information is included.  When the closed caption window is open it is possible to scroll through a contiguous sequence of frames (using the next frame button) - if CC information is present it will be typed out into the closed caption window.  Text in the CC window can be cut and pasted into another application if required.
+On some NTSC sources closed caption subtitle information is included.  When the closed caption window is open it is possible to scroll through a contiguous sequence of frames (using the next frame button) - if CC information is present it will be typed out into the closed caption window.  Text in the CC window can be cut and pasted into another application if required.  For export of closed-captions from the entire source please see the ld-export-metadata tool.  Note that skipping over more than a single frame will automatically clear the CC output window.
+
+The closed captions viewer is as follows:
 
 ![](assets/ld-analyse-202206/ld-analyse-202206_ClosedCaptions.png)
 
@@ -262,7 +275,21 @@ On some NTSC discs closed caption subtitle information is included.  When the cl
 
 This window lets you adjust the chroma decoder's settings. Most of the options here correspond to command-line arguments to the `ld-chroma-decoder` tool, so you can use it prior to decoding to find the best settings.
 
-The 'Chroma gain' slider adjusts the overall strength of the colour information in the image; it's like the Colour control on a monitor. (If you need to adjust this very far away from 1.0, then your video source probably needs frequency equalisation; look at the VITS multiburst signal if present.)
+### Chroma gain
+
+The 'Chroma gain' slider adjusts the overall strength of the colour information in the image; it's like the Colour control on a monitor. (If you need to adjust this very far away from 1.0, then your video source probably needs frequency equalisation; look at the VITS multi- burst signal if present.)
+
+### Chroma phase
+
+DESCRIBE ME
+
+### Luma noise reduction
+
+Luma noise reduction applies a simple noise reduction algorithm to the luma signal.  High-frequency signals will be discarded unless they're larger than the value set here.
+
+Many LaserDisc players use this kind of noise reduction. For command-line decoding, you usually want to disable this and use a better-quality external noise reduction algorithm (ffmpeg provides several).
+
+### PAL and NTSC tabs
 
 There are separate tabs for PAL- and NTSC-specific options. In both cases, there are some options that control how chroma (colour) and luma (brightness) information are separated - the chroma filter - and then some that control how chroma information is turned into actual colours.
 
@@ -298,7 +325,7 @@ Unticking 'Enable adaptive filter' disables the 3D filter's heuristic, making it
 
 'Use chroma post-filter' applies a low-pass filter to the chroma information after separation (visually: it deliberately blurs the colour information a bit). Most traditional monitors always do this as a byproduct of how their chroma decoders work. ld-analyse's chroma decoder doesn't require it, but it's there as an option if you want to deliberately reduce the chroma bandwidth (e.g. for very noisy video). By default this additional filter uses the modern NTSC convention of the I and Q channels having the same bandwidth; if you want the early NTSC standard with a narrower Q channel, untick 'Use full bandwidth Q channel filter'.
 
-'Chroma noise reduction' and 'Luma noise reduction' apply a simple noise reduction algorithm to the chroma and luma signals -- high-frequency signals will be discarded unless they're larger than the value set here. Many LaserDisc players use this kind of noise reduction. (For command-line decoding, you usually want to disable both of these and use a better-quality external noise reduction algorithm; e.g. ffmpeg provides several.)
+'Chroma noise reduction' applies a simple noise reduction algorithm to the chroma signals.  High-frequency signals will be discarded unless they're larger than the value set here. Many LaserDisc players use this kind of noise reduction. For command-line decoding, you usually want to disable both of these and use a better-quality external noise reduction algorithm (ffmpeg provides several).
 
 # The Help menu
 
