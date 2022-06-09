@@ -235,7 +235,7 @@ The amendment 2 tab shows the VBI according to the amendment 2 version of the La
 
 ## Line scope
 
-The line scope provides an oscilloscope style view of a video line.  The current video line can be selected by clicking on the current frame (this will also open the line scope window if required).  Once the line scope window is open you can also use the 'previous' and 'next' buttons to select another line or simply type the required line in the spin-box provided.
+The line scope provides an oscilloscope style view of a video line.  The current video line can be selected by clicking on the current frame (this will also open the line scope window if required).
 
 The view is divided into sections by several vertical lines.  The sections are as follows:
 
@@ -247,7 +247,9 @@ The view is divided into sections by several vertical lines.  The sections are a
 
 The top horizontal line represents the expected white-level IRE and the bottom horizontal line represents the expected black level IRE.
 
-When in interactive mode a green line shows the position on the line that is selected in the main frame view window.
+The two spinboxes on the right show the selected position within the frame using 0-based coordinates within the uncropped output image. The 'Previous' and 'Next' buttons move up or down a line; you can also use the mouse scrollwheel over the spinboxes. When in interactive mode, a green crosshair shows the selected position in the main frame view window.
+
+The number of the selected line is shown using the standard line numbering convention for the current video standard, and as a 1-based line number within the field as used in the ld-decode metadata.
 
 The YC tick-box shows the combined Y (Luminance) and C (Chrominance) values (the combined YC signal is the actual signal present in the original TBC video):
 
