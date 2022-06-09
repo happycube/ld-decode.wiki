@@ -289,11 +289,15 @@ This window lets you adjust the chroma decoder's settings. Most of the options h
 
 ### Chroma gain
 
-The 'Chroma gain' slider adjusts the overall strength of the colour information in the image; it's like the Colour control on a monitor. (If you need to adjust this very far away from 1.0, then your video source probably needs frequency equalisation; look at the VITS multi- burst signal if present.)
+The 'Chroma gain' slider adjusts the saturation of the colour information in the image; it's like the Colour control on a monitor.
+
+If you need to adjust this very far away from 1.0, then your video source probably needs frequency equalisation; look at the VITS multi-burst signal if present.
 
 ### Chroma phase
 
-DESCRIBE ME
+The 'Chroma phase' slider adjusts the phase of the chroma signal before it is decoded into colour information. For NTSC, this behaves like the Hue control on a monitor. PAL monitors don't have a Hue control because they cancel phase errors automatically at the cost of reduced saturation; you can adjust this to maximise saturation with a standard PAL decoder, or to minimise Hanover bars with a Simple PAL decoder.
+
+The best way to adjust chroma gain and phase is to use the vectorscope display with colour bars; see above.
 
 ### Luma noise reduction
 
