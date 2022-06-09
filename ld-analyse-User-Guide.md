@@ -10,6 +10,8 @@ To open a TBC file for analysis, click on the File menu and select open
 
 This will display a list of available files filtered by the .tbc extension.  Simply double click on the required TBC file to open it.
 
+If you decoded a videotape using vhs-decode, then you will have two TBC files, one for luma and one from chroma - you can select either of them and ld-analyse will open both automatically.
+
 # The ld-analyse main window
 
 Once a TBC file is opened the main window provides a view of the currently selected video frame as well as information about the current frame.  There are two primary frame views selected by the 'Source' button which changes to 'Chroma' when clicked to indicate the currently selected viewing mode.
@@ -84,6 +86,16 @@ Dropouts are temporary losses of signal caused by dirt, damage, scratches or oth
 Dropouts are highlighted by clicking on the 'Dropouts Off' button which will then change to 'Dropouts On' (clicking again reverses this action):
 
 ![](assets/ld-analyse-202206/ld-analyse-202206_Highlight_dropouts.png)
+
+## Source selection
+
+For TBC files produced by ld-decode, this button will say 'One Source' and be greyed out.
+
+If you opened a TBC file produced by vhs-decode, where luma and chroma are stored in separate files, this button allows you to cycle between three different modes:
+
+* 'Y+C Sources' - View the sum of the luma and chroma signals (i.e. the full composite signal; the usual mode)
+* 'Y Source' - View only the luma signal
+* 'C Source' - View only the chroma signal
 
 ## Normal/Reverse field order
 
