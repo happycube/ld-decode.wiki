@@ -10,7 +10,7 @@ To open a TBC file for analysis, click on the File menu and select open
 
 This will display a list of available files filtered by the .tbc extension.  Simply double click on the required TBC file to open it.
 
-If you decoded a videotape using vhs-decode, then you will have two TBC files, one for luma and one from chroma - you can select either of them and ld-analyse will open both automatically.
+If you decoded a videotape using vhs-decode, then you will have two TBC files, one for luma and one for chroma - you can select either of them and ld-analyse will open both automatically.
 
 # The ld-analyse main window
 
