@@ -13,7 +13,7 @@
 - [Working with subtitles](Working-with-subtitles)
 
 ## Tools
-- [ld-process-vbi](tools/ld-process-vbi.md)
+- [ld-process-vbi](tools/ld-process-vbi)
 - [ld-export-metadata](tools/ld-export-metadata)
 - [ld-dropout-correct](tools/ld-dropout-correct)
 - [ld-chroma-decoder](tools/ld-chroma-decoder)
