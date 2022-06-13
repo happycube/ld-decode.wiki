@@ -26,7 +26,7 @@ Once you've got the new .lds file and verified it, zip it up to make it nice and
 
 Now head over to the github repo and click on '[Issues](https://github.com/happycube/ld-decode/issues)' then 'New issue' (the big green button on the top-right). Cut and paste in the output from ld-decode and drag your .lds zip file over to the issue reporting window.  Github will attach it for you.  With any issue, more information is better than less.  Feel free to write your new novel about how it crashed and what you did.
 
-If you are not running on the supported Ubuntu 18.04 LTS environment or there is any else unusual about your set-up *absolutely make sure you mention this*.  It will save a lot of time and effort for the developers.
+If you are not running on the supported Ubuntu 22.04 LTS environment or there is any else unusual about your set-up *absolutely make sure you mention this* even if you don't think it's important.  It will save a lot of time and effort for the developers.
 
 # What happens next?
 
