@@ -253,6 +253,8 @@ The top horizontal line represents the expected white-level IRE and the bottom h
 
 The two spinboxes on the right show the selected position within the frame using 0-based coordinates within the uncropped output image. The 'Previous' and 'Next' buttons move up or down a line; you can also use the mouse scrollwheel over the spinboxes. When in interactive mode, a green crosshair shows the selected position in the main frame view window.
 
+Left-clicking on the scope view will select the corresponding X position in the main window. Shift-left-clicking will set the black or white level (see 'Video Properties' below).
+
 The number of the selected line is shown using the standard line numbering convention for the current video standard, and as a 1-based line number within the field as used in the ld-decode metadata.
 
 The YC tick-box shows the combined Y (Luminance) and C (Chrominance) values (the combined YC signal is the actual signal present in the original TBC video):
@@ -301,6 +303,30 @@ The closed captions viewer is as follows:
 
 ![](assets/ld-analyse-202206/ld-analyse-202206_ClosedCaptions.png)
 
+## Video parameters
+
+The Video Parameters window allows you to adjust some of the metadata for the current TBC file. You can save these parameters back to the TBC's JSON file using 'File > Save JSON'.
+
+![](assets/ld-analyse-202206/ld-analyse-202206_Video_parameters_NTSC.png)
+
+### Black/white level
+
+The 'Black level' and 'White level' adjust the signal levels in the input file that correspond to black and white. The 'Black level' control is like the Brightness control on a monitor, and the difference between the two is equivalent to the Contrast control.
+
+By default, these are set by ld-decode or vhs-decode to the standard values for the current video system. They are shown here as 16-bit hexadecimal numbers, corresponding to the sample values in the TBC file -- digital video standards usually refer to 8-bit values, which correspond to the first two digits here.
+
+You can also set the black and white level in the Line Scope window, by holding down Shift and left-clicking on the scope view. Clicking in the top half of the scope will set the white level, and in the bottom half will set the black level.
+
+The 'Reset' buttons return the black or white level to their standard values. For NTSC video, there are two black level reset buttons, one for standard NTSC and one for the Japanese NTSC-J standard; if you selected the wrong NTSC variant when decoding the video, you can use this to switch between NTSC and NTSC-J.
+
+Note that the difference between the white and black levels is used to adjust the scaling of colour information, so you should set the black/white levels correctly before adjusting the chroma gain.
+
+### Display aspect ratio
+
+'Display aspect ratio' allows you to choose the aspect ratio at which the video is intended to be displayed.
+
+For most video, this should be set to 4:3. You should only change it to 16:9 if your video consists of anamorphic widescreen material, filling the whole screen and compressed horizontally (e.g. "Squeeze LD" LaserDiscs).
+
 ## Chroma decoder configuration
 
 This window lets you adjust the chroma decoder's settings. Most of the options here correspond to command-line arguments to the `ld-chroma-decoder` tool, so you can use it prior to decoding to find the best settings.
@@ -309,7 +335,7 @@ This window lets you adjust the chroma decoder's settings. Most of the options h
 
 The 'Chroma gain' slider adjusts the saturation of the colour information in the image; it's like the Colour control on a monitor.
 
-If you need to adjust this very far away from 1.0, then your video source probably needs frequency equalisation; look at the VITS multi-burst signal if present.
+In an ideal world, this should be set to 1.0. Because colour information is stored in high frequencies in composite video, and high frequencies are usually the first to be lost in low-quality video, in practice you will often need to set this to a higher value in order to get correct colour reproduction. Make sure that you've set the black and white levels correctly first, though (see Video Parameters above).
 
 ### Chroma phase
 
