@@ -7,13 +7,26 @@
 
 ## Usage
 - [Basic usage](Basic-usage-of-ld-decode)
-- [ld-analyse guide](ld-analyse-User-Guide)
-- [ld-decode tools](ld-decode-tools)
-- [ld-decode utilities](ld-decode-utilities)
 - [PAL decode guide](Creating-video-from-PAL-decodes)
 - [NTSC decode guide](Creating-video-from-NTSC-decodes)
 - [Working with multiple discs](Working-with-multiple-discs)
 - [Working with subtitles](Working-with-subtitles)
+
+## Tools
+- [ld-process-vbi](tools/ld-process-vbi.md)
+- [ld-export-metadata](tools/ld-export-metadata)
+- [ld-dropout-correct](tools/ld-dropout-correct)
+- [ld-chroma-decoder](tools/ld-chroma-decoder)
+- [ld-chroma-encoder](tools/ld-chroma-encoder)
+- [ld-analyse](tools/ld-analyse)
+- [ld-process-efm](tools/ld-process-efm)
+- [ld-lds-converter](tools/ld-lds-converter)
+- [ld-discmap](tools/ld-discmap)
+- [ld-disc-stacker](tools/ld-disc-stacker)
+- [ld-process-vits](tools/ld-process-vits)
+- [ld-compress](tools/ld-compress)
+- [ld-cut](tools/ld-cut)
+- [ld-ldf-reader](tools/ld-ldf-reader)
 
 ## Technical
 - [JSON metadata](JSON-metadata-format)
