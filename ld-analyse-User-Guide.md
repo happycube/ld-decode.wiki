@@ -117,6 +117,10 @@ This option opens a new TBC file as described above.
 
 This option reloads the current TBC file (this is useful when checking a TBC file that is still being decoded in order to view any new frames that have decoded since the file was originally loaded).
 
+## Save JSON
+
+This action saves any changes you've made to the JSON metadata for the current TBC file. The menu item is greyed out if no changes have been made.
+
 ## Save frame as PNG
 
 This option saves the currently selected frame as a PNG image.  The image saved contains both the visible and non-visible frame image.  The option saves the currently displayed image (however, drop-out highlighting is not included).
