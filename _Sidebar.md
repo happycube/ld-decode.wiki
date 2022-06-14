@@ -14,6 +14,7 @@
 - [Disc images to download](Disc-images-to-download)
 
 ## Tools
+- [ld-decode](ld-decode)
 - [ld-analyse](ld-analyse)
 - [ld-chroma-decoder](ld-chroma-decoder)
 - [ld-process-vbi](ld-process-vbi)
