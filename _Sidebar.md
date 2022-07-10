@@ -40,7 +40,7 @@
 
 ## Support
 - [Submitting a bug report](Submitting-a-bug-report)
-- [IRC channel](IRC-channel)
+- [IRC and Discord channels](IRC-channel)
 - [Facebook](Facebook-group)
 - [ld-decode on the web](ld-decode-on-the-web)
 - [Donations](Donations)
