@@ -72,6 +72,7 @@ Details of the disc are available here: [Countryside](https://www.domesday86.com
 ### Volcanoes
 * [Volcanoes Disc Set 1](https://archive.org/details/Volcanoes-LaserDisc-DD86-Disc-Set-1)
 * [Volcanoes Disc Set 2](https://archive.org/details/Volcanoes-LaserDisc-DD86-Disc-Set-2)
+* [Volcanoes Disc Set 3](https://archive.org/details/Volcanoes-LaserDisc-DD86-Disc-Set-3)
 
 Details of the disc are available here: [Volcanoes](https://www.domesday86.com/?page_id=55).
 
