@@ -57,6 +57,7 @@ Details of the discs are available here: [The Domesday National disc](https://ww
 * [The EcoDisc Disc Set 2](https://archive.org/details/EcoDisc-LaserDisc-DD86-Disc-Set-2)
 * [The EcoDisc Disc Set 3](https://archive.org/details/EcoDisc-LaserDisc-DD86-Disc-Set-3)
 * [The EcoDisc Disc Set 4](https://archive.org/details/EcoDisc-LaserDisc-DD86-Disc-Set-4)
+* [The EcoDisc Disc Set 5](https://archive.org/details/EcoDisc-LaserDisc-DD86-Disc-Set-5)
 
 Details of the disc are available here: [The EcoDisc](https://www.domesday86.com/?page_id=149).
 
