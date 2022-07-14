@@ -30,9 +30,9 @@ sudo apt-get install intel-opencl-icd
 
 Next, setup mono, as flaccl is a .NET application
 
-`sudo apt install mono` (or download for your system from [https://www.mono-project.com/download/stable/](https://tracker.iplocation.net/hnwc/))
+`sudo apt install mono` (or download for your system from [https://www.mono-project.com/download/stable/](https://www.mono-project.com/download/stable/))
 
-Download the latest CUETools release zip [(https://github.com/gchudov/cuetools.net/releases/)](https://tracker.iplocation.net/hnwc/), and extract to /opt/flaccl
+Download the latest CUETools release zip [(https://github.com/gchudov/cuetools.net/releases/)](https://github.com/gchudov/cuetools.net/releases/), and extract to /opt/flaccl
 
 Add the relevant line to the mono configuration file, `/etc/mono/config` on most systems, within \<configuration\>:
 ```
