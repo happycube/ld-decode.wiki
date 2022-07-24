@@ -13,43 +13,50 @@ The `mono` filter isn't available in ld-analyse. It treats the whole signal as b
 
 ```
 Options:
-  -h, --help                      Displays this help.
-  -v, --version                   Displays version information.
-  -d, --debug                     Show debug
-  -q, --quiet                     Suppress info and warning messages
-  --input-json <filename>         Specify the input JSON file (default
-                                  input.json)
-  -s, --start <number>            Specify the start frame number
-  -l, --length <number>           Specify the length (number of frames to
-                                  process)
-  -r, --reverse                   Reverse the field order to second/first
-                                  (default first/second)
-  --chroma-gain <number>          Gain factor applied to chroma components
-                                  (default 1.0)
-  -b, --blackandwhite             Output in black and white
-  -f, --decoder <decoder>         Decoder to use (pal2d, transform2d,
-                                  transform3d, ntsc1d, ntsc2d, ntsc3d,
-                                  ntsc3dnoadapt, mono; default automatic)
-  -t, --threads <number>          Specify the number of concurrent threads
-                                  (default number of logical CPUs)
-  -o, --oftest                    NTSC: Overlay the adaptive filter map (only
-                                  used for testing)
-  -w, --white                     NTSC: Use 75% white-point (default 100%)
-  --chroma-nr <number>            NTSC: Chroma noise reduction level in dB
-                                  (default 0.0)
-  --luma-nr <number>              NTSC: Luma noise reduction level in dB
-                                  (default 1.0)
-  --simple-pal                    Transform: Use 1D UV filter (default 2D)
-  --transform-mode <mode>         Transform: Filter mode to use (level,
-                                  threshold; default threshold)
-  --transform-threshold <number>  Transform: Uniform similarity threshold in
-                                  'threshold' mode (default 0.4)
-  --transform-thresholds <file>   Transform: File containing per-bin similarity
-                                  thresholds in 'threshold' mode
-  --show-ffts                     Transform: Overlay the input and output FFTs
+  -h, --help                                  Displays help on commandline options.
+  --help-all                                  Displays help including Qt specific options.
+  -v, --version                               Displays version information.
+  -d, --debug                                 Show debug
+  -q, --quiet                                 Suppress info and warning messages
+  --input-json <filename>                     Specify the input JSON file (default input.json)
+  -s, --start <number>                        Specify the start frame number
+  -l, --length <number>                       Specify the length (number of frames to process)
+  -r, --reverse                               Reverse the field order to second/first (default first/second)
+  --chroma-gain <number>                      Gain factor applied to chroma components (default 1.0)
+  --chroma-phase <number>                     Phase rotation applied to chroma components (degrees; default 0.0)
+  -p, --output-format <output-format>         Output format (rgb, yuv, y4m; default rgb); 
+                                              RGB48, YUV444P16, GRAY16 pixel formats are supported
+  -b, --blackandwhite                         Output in black and white
+  --pad, --output-padding <number>            Pad the output frame to a multiple of this many pixels on
+                                              both axes (1 means no padding, maximum is 32)
+  -f, --decoder <decoder>                     Decoder to use (pal2d, transform2d, transform3d, ntsc1d,
+                                              ntsc2d, ntsc3d, ntsc3dnoadapt, mono; default automatic)
+  -t, --threads <number>                      Specify the number of concurrent threads 
+                                              (default number of logical CPUs)
+  --ffll, --first_active_field_line <number>  The first visible line of a field. 
+                                                  Range 1-259 for NTSC (default: 20),
+                                                        2-308 for PAL  (default: 22)
+  --lfll, --last_active_field_line <number>   The last visible line of a field.
+                                                  Range 1-259 for NTSC (default: 259),
+                                                        2-308 for PAL  (default: 308)
+  --ffrl, --first_active_frame_line <number>  The first visible line of a frame. 
+                                                  Range 1-525 for NTSC (default: 40),
+                                                        1-620 for PAL  (default: 44)
+  --lfrl, --last_active_frame_line <number>   The last visible line of a frame.
+                                                  Range 1-525 for NTSC (default: 525),
+                                                        1-620 for PAL (default: 620)
+  -o, --oftest                                NTSC: Overlay the adaptive filter map (only used for testing)
+  --chroma-nr <number>                        NTSC: Chroma noise reduction level in dB (default 0.0)
+  --luma-nr <number>                          Luma noise reduction level in dB (default 1.0)
+  --simple-pal                                Transform: Use 1D UV filter (default 2D)
+  --transform-mode <mode>                     Transform: Filter mode to use (level, threshold; default threshold)
+  --transform-threshold <number>              Transform: Uniform similarity threshold in 'threshold' mode (default 0.4)
+  --transform-thresholds <file>               Transform: File containing per-bin similarity thresholds in 'threshold' mode
+  --show-ffts                                 Transform: Overlay the input and output FFTs
+  --ntsc-phase-comp                           Use NTSC QADM decoder taking burst phase into account (BETA)
 
 Arguments:
-  input                           Specify input TBC file (- for piped input)
-  output                          Specify output RGB file (omit or - for piped
-                                  output)
+  input                                       Specify input TBC file (- for piped input)
+  output                                      Specify output file (omit or - for piped output)
+
 ```
