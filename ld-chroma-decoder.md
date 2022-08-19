@@ -7,7 +7,7 @@ ld-chroma-decoder \<options> \<input TBC file name> (\<output RGB file name>)
   
 The output RGB file name is optional.  If omitted the output will be sent to stdout (for pipe-lining).
 
-Most of the options here correspond to settings in ld-analyse's 'Chroma decoder configuration' window, so you can experiment with them interactively using ld-analyse. For more information on what the settings mean, see the [ld-analyse User Guide](https://github.com/happycube/ld-decode/wiki/ld-analyse-User-Guide).
+Most of the options here correspond to settings in ld-analyse's 'Chroma decoder configuration' window, so you can experiment with them interactively using ld-analyse. For more information on what the settings mean, see the [ld-analyse manual](https://github.com/happycube/ld-decode/wiki/ld-analyse).
 
 The `mono` filter isn't available in ld-analyse. It treats the whole signal as being luma, so it's the best choice when you know that the input video doesn't contain any colour information (e.g. black-and-white films).
 
