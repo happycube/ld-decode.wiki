@@ -1,5 +1,10 @@
 ## ld-process-efm
+
 This application processes the .efm output from ld-decode into either digital audio or data.  The application implements both audio and data error detection and correction.  Audio output is a stereo 44.1KHz 16-bit PCM file.
+
+LaserDisc digital audio is based on the standards used for CDs, which require the digital audio stream to contain periodic timestamps so the player can tell where it is on the disc. Since LaserDisc players get this information from the video instead, quite a lot of LaserDiscs don't bother to include audio timestamps. You can tell if you're decoding a disc like this by looking at the statistics printed by ld-process-efm: if no data is coming out of the <q>F3 frame synchronisation</q> phase, try using the `--time` option to not require timestamps. (The downside of this is that it makes error padding less effective, so only use it if you need to.)
+
+ld-process-efm can also decode LaserDiscs with DTS audio. If you have a DTS disc, use the `--dts` option: this disables audio error concealment, and makes ld-process-efm accept a variation of the CD audio standard (a different F3 Sync 0 sequence) used by some DTS discs. Many DTS discs need `--time` too. The output will be a `.dts` file.
 
 Syntax:
 
@@ -18,6 +23,8 @@ Options:
   -p, --pad              Pad start of audio from 00:00 to match initial disc
                          time
   -b, --data             Decode F1 frames as data instead of audio
+  -D, --dts              Audio is DTS rather than PCM (allow non-standard F3
+                         syncs)
   -t, --time             Non-standard audio decode (no time-stamp information)
   --debug-efmtof3frames  Show EFM To F3 frame decode detailed debug
   --debug-syncf3frames   Show F3 frame synchronisation detailed debug
