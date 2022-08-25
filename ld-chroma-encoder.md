@@ -5,7 +5,9 @@ Syntax:
 
 ld-chroma-encoder \<options> \<input RGB file name> \<output TBC file name> [\<output chroma TBC file name>]
 
-Specify the input filename as `-` to make it read from standard input. 
+Specify the input filename as `-` to make it read from standard input.
+
+If you specify a chroma TBC filename, then it will split its output in the same way vhs-decode does: it will write syncs and luma to the main TBC, and chroma to the chroma TBC. This is particularly useful for calibrating chroma filters (e.g. Transform PAL), since it gives you the "ideal" output from the filter to compare against.
 
 ```
 Options:
