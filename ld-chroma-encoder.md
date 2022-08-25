@@ -14,14 +14,16 @@ Options:
   -v, --version                Displays version information.
   -d, --debug                  Show debug
   -q, --quiet                  Suppress info and warning messages
-  -c, --sc-locked              Output samples are subcarrier-locked. PAL only.
+  -f, --system <system>        Video system (PAL, NTSC; default PAL)
+  --field-offset <offset>      Offset of the first output field within the
+                               field sequence (0, 2 for NTSC; 0, 2, 4, 6 for
+                               PAL; default: 0)
+  --chroma-mode <chroma-mode>  NTSC: Chroma encoder mode to use (wideband-yuv,
+                               wideband-yiq, narrowband-q; default:
+                               wideband-yuv)
+  --no-setup                   NTSC: Output NTSC-J, without 7.5 IRE setup
+  -c, --sc-locked              PAL: Output samples are subcarrier-locked
                                (default: line-locked)
-  -f, --system <system>        Select color system, PAL or NTSC. (default PAL)
-  --chroma-mode <chroma-mode>  NTSC only. Chroma encoder mode to use
-                               (wideband-yuv, wideband-yiq, narrowband-q;
-                               default: wideband-yuv)
-  --no-setup                   NTSC only. Do not add 7.5 IRE setup (as in
-                               NTSC-J)
 
 Arguments:
   input                        Specify input RGB file (- for piped input)
