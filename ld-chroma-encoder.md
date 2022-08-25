@@ -3,7 +3,7 @@ This application does the opposite of ld-chroma-**de**coder: it reads a stream o
 
 Syntax:
 
-ld-chroma-encoder \<options> \<input RGB file name> \<output TBC file name>
+ld-chroma-encoder \<options> \<input RGB file name> \<output TBC file name> [\<output chroma TBC file name>]
 
 Specify the input filename as `-` to make it read from standard input. 
 
@@ -18,12 +18,13 @@ Options:
                                (default: line-locked)
   -f, --system <system>        Select color system, PAL or NTSC. (default PAL)
   --chroma-mode <chroma-mode>  NTSC only. Chroma encoder mode to use
-                               (wideband-yuv, wideband-yiq; default:
-                               wideband-yuv)
+                               (wideband-yuv, wideband-yiq, narrowband-q;
+                               default: wideband-yuv)
   --no-setup                   NTSC only. Do not add 7.5 IRE setup (as in
                                NTSC-J)
 
 Arguments:
   input                        Specify input RGB file (- for piped input)
   output                       Specify output TBC file
+  chroma                       Specify chroma output TBC file (optional)
 ```
