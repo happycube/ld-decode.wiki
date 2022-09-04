@@ -2,6 +2,8 @@
 
 ld-decode is amazing; but like all amazing software sometimes it crashes.  If this happens to you, don't just sigh and move on; report it!  Reporting bugs is great way to help the project even if you're not a super-coder with 10M lines of GPL behind you.
 
+Please note that the ld-decode project accepts issue reports for issues found on the supported OS only - Ubuntu 22.04 LTS.  If you are running on another Linux distro or OS (such as Mac OS or Windows) please either reproduce the problem on the supported OS version before reporting or submit the issue report to the maintainer of your build.  Generally issues not reproduced on Ubuntu 22.04 LTS will be *rejected without investigation*.
+
 # Here's how to help!
 
 When ld-decode goes wrong it will typically crash with an error report asking you to copy it into the bug report, just like in the following screen shot:
