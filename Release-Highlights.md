@@ -1,5 +1,15 @@
 # Release highlights
 
+## ld-decode revision 7
+
+September 2022
+
+* Lots (and lots and lots) of bug fixes
+* cmake is now used, allowing builds on many more distributions
+* Further improved EFM decoding with better filters and higher accuracy
+* DTS decoding support
+* Improved analog(ue) audio decoding quality (but CX still needs work)
+
 ## ld-decode revision 6
 
 ![](assets/release-highlights/rev6_release.jpg)
