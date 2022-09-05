@@ -5,8 +5,10 @@
 September 2022
 
 * Lots (and lots and lots) of bug fixes
+* Improved ld-analyze UI with more functionality
 * cmake is now used, allowing builds on many more distributions
 * Further improved EFM decoding with better filters and higher accuracy
+* ld-process-efm is now a command line tool
 * DTS decoding support
 * Improved analog(ue) audio decoding quality (but CX still needs work)
 
