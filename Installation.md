@@ -1,10 +1,10 @@
 # Supported operating system
 
-ld-decode and the various included tools are designed for (and tested on) Ubuntu 20.04 LTS and 22.04 LTS.  It may be possible to compile and run ld-decode in other environments however this is not supported nor tested by the project.  For first-time users it is *highly* recommended that you install the recommended environment; if a bare-metal installation is not available, you can use tools such as virtualbox to install ld-decode in a virtual machine or container.
+ld-decode and the various included tools are designed for (and tested on) Ubuntu 22.04 LTS (20.04 LTS support also works for rev7, but is now deprecated).  It is possible to compile and run ld-decode in other Linux environments however this is not supported nor tested by the project.  For first-time users it is *highly* recommended that you install the recommended environment; if a bare-metal installation is not available, you can use tools such as virtualbox to install ld-decode in a virtual machine or container.
 
 # System requirements
 
-ld-decode performs complex mathematics on huge datasets and therefore requires a fairly high-end PC for any serious use.  A Haswell (or newer) i9/i7 or Ryzen with 16Gb of RAM and 8 Tbytes of hard-drive is recommended, however the minimum requirements are a Sandy Bridge i5 with 8Gb RAM and 512Gb of hard-drive.
+ld-decode performs complex mathematics on huge datasets and therefore requires a fairly high-end PC for any serious use, with AVX2 support notably helpful.  A Haswell (or newer) i9/i7 or Ryzen with 16Gb of RAM and 8 Tbytes of hard-drive is recommended, however the minimum requirements are a Sandy Bridge i5 with 8Gb RAM and 512Gb of hard-drive.
 
 # Pre-installation
 
@@ -26,30 +26,13 @@ To install ld-decode and the associated tools enter the following commands into 
 
 `cd ~/github/ld-decode`
 
-`make -j8 all` (where 8 is however many CPUs you want to use)
+`cmake .`
+
+`make`
 
 `sudo make install`
 
-The make all stage will take the most time - you can speed it up considerably by telling it to use multiple CPUs, e.g. make -j8 all to use 8 CPUs.
-
-## Ubuntu 21.04 LTS
-To install ld-decode and the associated tools enter the following commands into a command terminal in the order shown (you will need root access to the machine via the sudo command to perform the installation):
-
-`sudo apt install clang libfann-dev python3-setuptools python3-numpy python3-scipy python3-matplotlib git qt5-default libqwt-qt5-dev libfftw3-dev python3-tk python3-pandas python3-numba libavformat-dev libavcodec-dev libavutil-dev ffmpeg openssl pv python3-distutils make ocl-icd-opencl-dev mono-runtime`
-
-`mkdir ~/github`
-
-`cd ~/github`
-
-`git clone https://github.com/happycube/ld-decode`
-
-`cd ~/github/ld-decode`
-
-`make -j8 all` (where `8` is however many CPUs you want to use)
-
-`sudo make install`
-
-The `make all` stage will take the most time - you can speed it up considerably by telling it to use multiple CPUs, e.g. `make -j8 all` to use 8 CPUs.
+The make stage will take the most time.
 
 # Post-installation
 
@@ -63,7 +46,9 @@ In order to upgrade to the latest code (in the 'master' branch) issue the follow
 
 `git pull`
 
-`make -j8 all` (where `8` is however many CPUs you want to use)
+`cmake .`
+
+`make`
 
 `sudo make install`
 
