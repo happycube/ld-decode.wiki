@@ -4,13 +4,15 @@
 
 September 2022
 
-* Lots (and lots and lots) of bug fixes
-* Improved ld-analyze UI with more functionality
+* Improved ld-analyze UI with more functionality, including a vectorscope
 * cmake is now used, allowing builds on many more distributions
+* Improvements to disk stacking
 * Further improved EFM decoding with better filters and higher accuracy
 * ld-process-efm is now a command line tool
 * DTS decoding support
+* Option for line-locked NTSC analog audio output
 * Improved analog(ue) audio decoding quality (but CX still needs work)
+* Lots (and lots and lots) of bug fixes
 
 ## ld-decode revision 6
 
