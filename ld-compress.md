@@ -14,35 +14,11 @@ This script will write a .ldf compressed version of the .lds file to the directo
 
 ### Enabling GPU acceleration for ld-compress
 
-ld-compress also supports GPU acceleration via [FLACCL](https://github.com/gchudov/cuetools.net).  This requires an OpenCL compatible GPU, and and configuring the environment to support this. Instructions:
+ld-compress also supports GPU acceleration via [FlaLDF](https://github.com/TokugawaHeavyIndustries/FlaLDF).  This requires an OpenCL compatible GPU and installation of FlaLDF.
 
-Check if your system supports openCL:
-```
-sudo apt install clinfo
-clinfo
-```
+[Download FlaLDF](https://github.com/TokugawaHeavyIndustries/FlaLDF/releases/latest).  Linux users, install using the .deb.  If you're on Mac, add FlaLDF to your PATH.
 
-If no devices are listed, you may need to install the relevant drivers for your GPU. For example, for modern integrated Intel graphics:
-
-```
-sudo apt-get install intel-opencl-icd
-```
-
-Next, setup mono, as flaccl is a .NET application
-
-`sudo apt install mono` (or download for your system from [https://www.mono-project.com/download/stable/](https://www.mono-project.com/download/stable/))
-
-Download the latest CUETools release zip [(https://github.com/gchudov/cuetools.net/releases/)](https://github.com/gchudov/cuetools.net/releases/), and extract to /opt/flaccl
-
-Add the relevant line to the mono configuration file, `/etc/mono/config` on most systems, within \<configuration\>:
-```
-<dllmap os="osx" dll="opencl.dll" target="/System/Library/Frameworks/OpenCL.framework/OpenCL"/>
-<dllmap os="linux" dll="opencl.dll" target="libOpenCL.so" />
-```
-The target library name may change depending on your environment.
-
-
-Finally, to compress an .lds file with GPU acceleration, use:
+To compress an .lds file with GPU acceleration, use:
 
 ```
 ld-compress -a <filename>.lds
