@@ -2,8 +2,9 @@
 
 ## ld-decode revision 7
 
-September 2022
+December 2022
 
+* AC3 support!  (special thanks to Staffan Ulfberg for figuring out the decoding and error correction, and Ian and Leighton Smallshire for the code here)
 * Improved ld-analyze UI with more functionality, including a vectorscope
 * cmake is now used, allowing builds on many more distributions
 * Improvements to disk stacking
