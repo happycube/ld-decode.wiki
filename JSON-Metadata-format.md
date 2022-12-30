@@ -94,6 +94,7 @@ The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommended sect
 | vits | Object vits | The VITS information |
 | vbi | Object vbi | The VBI information |
 | ntsc | Object ntsc | NTSC specific information |
+| vitc | Object vitc | Vertical Interval Timecode (if present) |
 | dropOuts | Object dropOuts | The detected RF drop-outs in the field |
 | medianBurstIRE | Real number | The median point of the colour burst (in IRE) |
 | fieldPhaseID | Integer | The position of this field in the 4 (NTSC) or 8 (PAL) field sequence |
@@ -154,7 +155,7 @@ Note: See IEC 60857-1986 Amendment 2 and IEC 60856-1986 Amendment 2 for details.
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| vbiData | Array | The field line 16, 17 and 18 raw VBI data (as 3 elements) |
+| vbiData | Integer Array | The field line 16, 17 and 18 raw VBI data (as 3 elements) |
 | vp | Array | Array containing the VBI parameters (see below |
 
 Note: For rev6 'vp' is removed and only vbiData is contained in the JSON.
@@ -207,6 +208,16 @@ Note: This object contains the field data that is specific to NTSC (and not pres
 | ccData1 | Number (integer) | The second closed caption byte |
 
 For `ccData0` and `ccData1`, if the value is `-1` or not present then no valid CC was found. 0 is a valid value - it means that CC is present, but no data is being transferred on this line.
+
+## vitc
+
+This object represents Vertical Interval Timecode data for a field.
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| vitcData | Integer Array | VITC raw data as 8 values |
+
+Each of the values in `vitcData` represents 8 bits of the raw VITC data, without the framing bits or CRC. The LSB of `vitcData[0]` is VITC bit 2 (the LSB of the frame number), and the MSB of `vitcData[7]` is VITC bit 79.
 
 ## dropOuts
 
