@@ -6,6 +6,7 @@ It currently supports:
 
 * LaserDisc biphase code
 * LaserDisc FM code and white flag (NTSC only)
+* Closed Captions (NTSC only)
 * Vertical Interval Timecode
 
 While ld-decode and vhs-decode extract some of this information during decoding, ld-process-vbi supports more formats and does more thorough sanity-checking, so it's a good idea to run it after decoding and before further processing. If you are stacking multiple captures, you should run it again on the stacked TBC file to update the metadata.
