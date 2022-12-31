@@ -56,7 +56,7 @@ The analyser also allows the source to be viewed in one of three aspect ratios.
 
 The displayed frame (as source or chroma) is made up of two fields that form alternate 'lines' of the image.  These fields are referred to as 'first' and 'second' fields denoting the order in which they should be interlaced in order to form the desired image.
 
-The main window shows information about the first and second field including the field numbers in the main window's status bar.
+The main window shows information about the first and second field including the field numbers in the main window's status bar. The status bar will also show the time code from LaserDisc VBI and VITC if available.
 
 The order of the field lines can be reversed if required.  Please see the section 'Normal/Reverse field order' below.
 
