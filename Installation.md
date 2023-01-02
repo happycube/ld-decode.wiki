@@ -40,11 +40,13 @@ For basic use instructions please see the [basic usage](Basic-usage-of-ld-decode
 
 # Upgrading the existing installation
 
-In order to upgrade to the latest code (in the 'master' branch) issue the following commands:
+In order to upgrade your source tree to the latest code from the 'master' branch, issue the following commands:
 
 `cd ~/github/ld-decode`
 
 `git pull`
+
+You can then compile and install using the same commands as above:
 
 `cmake .`
 
@@ -52,15 +54,11 @@ In order to upgrade to the latest code (in the 'master' branch) issue the follow
 
 `sudo make install`
 
-There is no need to delete the existing files nor use 'make clean' unless you have a specific reason to.  Please note that, in some rare cases, it's possible that the ld-decode tools will not compile due to changes at the qmake level.  In these specific cases the following commands will be required before the commands noted above:
-
-`cd ~/github/ld-decode/tools`
-
-`make distclean`
-
-`cd ~/github/ld-decode`
+There is usually no need to explicitly delete any existing files when upgrading - `make` will work out what needs to be rebuilt automatically. If you find that ld-decode does fail to compile after an upgrade, though, you should first try the command:
 
 `make clean`
+
+to remove the compiled files, then repeat the compilation commands above.
 
 # Development branches
 
