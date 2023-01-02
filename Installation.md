@@ -28,11 +28,11 @@ To install ld-decode and the associated tools enter the following commands into 
 
 `cmake .`
 
-`make`
+`make -j8`
 
 `sudo make install`
 
-The make stage will take the most time.
+The `make` stage will take the most time. You can speed this up considerably by giving a `-j` argument to parallelise the build (e.g. `make -j8` to use 8 CPU cores).
 
 # Post-installation
 
