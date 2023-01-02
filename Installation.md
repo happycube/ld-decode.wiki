@@ -28,7 +28,7 @@ To install ld-decode and the associated tools enter the following commands into 
 
 `cmake .`
 
-`make -j8`
+`make`
 
 `sudo make install`
 
