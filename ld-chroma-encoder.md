@@ -1,5 +1,5 @@
 ## ld-chroma-encoder
-This application does the opposite of ld-chroma-**de**coder: it reads a stream of RGB48 or YUV444P16 frames and encodes them into PAL or NTSC composite video, writing a TBC file as output. It's mostly useful for testing and development purposes -- for example, you can use it to generate TBC files from standard test videos, then look at the effects of decoding them with different options in ld-analyse or ld-chroma-decoder.
+This application does the opposite of ld-chroma-**de**coder.  It reads a stream of RGB48 or YUV444P16 frames, encodes them into PAL or NTSC composite video, and writes a TBC file as output.  It's mostly useful for testing and development purposes.  For example, you can use it to generate TBC files from standard test videos and then look at the effects of decoding them with different options in ld-analyse or ld-chroma-decoder.
 
 The input is assumed to be either 922x576 for PAL (top field first) or 758x486 for NTSC (bottom field first).
 
@@ -7,9 +7,9 @@ Syntax:
 
 ld-chroma-encoder \<options> \<input file name> \<output TBC file name> [\<output chroma TBC file name>]
 
-Specify the input filename as `-` to make it read from standard input.
+Specify the input filename as `-` to read from standard input.
 
-If you specify a chroma TBC filename, then it will split its output in the same way vhs-decode does: it will write syncs and luma to the main TBC, and chroma to the chroma TBC. This is particularly useful for calibrating chroma filters (e.g. Transform PAL), since it gives you the "ideal" output from the filter to compare against.
+If you specify a chroma TBC filename, then output is split in the same way vhs-decode does.  Syncs and luma are written to the main TBC and chroma is written to the chroma TBC.  This is particularly useful for calibrating chroma filters (e.g. Transform PAL) since it gives you the "ideal" output from the filter to compare against.
 
 ```
 Options:
