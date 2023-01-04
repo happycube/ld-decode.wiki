@@ -1,9 +1,11 @@
 ## ld-chroma-encoder
-This application does the opposite of ld-chroma-**de**coder: it reads a stream of RGB 16-16-16 frames, and encodes them into PAL or NTSC composite video, writing a TBC file as output. It's mostly useful for testing and development purposes -- for example, you can use it to generate TBC files from standard test videos, then look at the effects of decoding them with different options in ld-analyse or ld-chroma-decoder.
+This application does the opposite of ld-chroma-**de**coder: it reads a stream of RGB48 or YUV444P16 frames and encodes them into PAL or NTSC composite video, writing a TBC file as output. It's mostly useful for testing and development purposes -- for example, you can use it to generate TBC files from standard test videos, then look at the effects of decoding them with different options in ld-analyse or ld-chroma-decoder.
+
+The input is assumed to be either 922x576 for PAL (top field first) or 758x486 for NTSC (bottom field first).
 
 Syntax:
 
-ld-chroma-encoder \<options> \<input RGB file name> \<output TBC file name> [\<output chroma TBC file name>]
+ld-chroma-encoder \<options> \<input file name> \<output TBC file name> [\<output chroma TBC file name>]
 
 Specify the input filename as `-` to make it read from standard input.
 
@@ -11,24 +13,27 @@ If you specify a chroma TBC filename, then it will split its output in the same 
 
 ```
 Options:
-  -h, --help                   Displays help on commandline options.
-  --help-all                   Displays help including Qt specific options.
-  -v, --version                Displays version information.
-  -d, --debug                  Show debug
-  -q, --quiet                  Suppress info and warning messages
-  -f, --system <system>        Video system (PAL, NTSC; default PAL)
-  --field-offset <offset>      Offset of the first output field within the
-                               field sequence (0, 2 for NTSC; 0, 2, 4, 6 for
-                               PAL; default: 0)
-  --chroma-mode <chroma-mode>  NTSC: Chroma encoder mode to use (wideband-yuv,
-                               wideband-yiq, narrowband-q; default:
-                               wideband-yuv)
-  --no-setup                   NTSC: Output NTSC-J, without 7.5 IRE setup
-  -c, --sc-locked              PAL: Output samples are subcarrier-locked
-                               (default: line-locked)
+  -h, --help                         Displays help on commandline options.
+  --help-all                         Displays help including Qt specific
+                                     options.
+  -v, --version                      Displays version information.
+  -d, --debug                        Show debug
+  -q, --quiet                        Suppress info and warning messages
+  -f, --system <system>              Video system (PAL, NTSC; default PAL)
+  -p, --input-format <input-format>  Input format (rgb, yuv; default rgb);
+                                     RGB48, YUV444P16 formats are supported
+  --field-offset <offset>            Offset of the first output field within
+                                     the field sequence (0, 2 for NTSC; 0, 2, 4,
+                                     6 for PAL; default: 0)
+  --chroma-mode <chroma-mode>        NTSC: Chroma encoder mode to use
+                                     (wideband-yuv, wideband-yiq, narrowband-q;
+                                     default: wideband-yuv)
+  --no-setup                         NTSC: Output NTSC-J, without 7.5 IRE setup
+  -c, --sc-locked                    PAL: Output samples are subcarrier-locked
+                                     (default: line-locked)
 
 Arguments:
-  input                        Specify input RGB file (- for piped input)
-  output                       Specify output TBC file
-  chroma                       Specify chroma output TBC file (optional)
+  input                              Specify input RGB file (- for piped input)
+  output                             Specify output TBC file
+  chroma                             Specify chroma output TBC file (optional)
 ```
