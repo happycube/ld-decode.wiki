@@ -4,6 +4,7 @@ This application reads an ld-decode JSON metadata file, typically as produced by
 - Per-frame signal quality information from the VITS test signals, as CSV
 - Per-frame LaserDisc VBI control signals, as CSV
 - LaserDisc navigation information, as FFMETADATA1 (which FFmpeg can use to add chapter navigation to a video file)
+- Closed Captions, as SCC format (which tools like [ttconv](https://github.com/sandflow/ttconv) can read)
 
 Syntax:
 
@@ -11,14 +12,16 @@ ld-export-metadata \<options> \<input>
 
 ```
 Options:
-  -h, --help           Displays this help.
-  -v, --version        Displays version information.
-  -d, --debug          Show debug
-  -q, --quiet          Suppress info and warning messages
-  --vits-csv <file>    Write VITS information as CSV
-  --vbi-csv <file>     Write VBI information as CSV
-  --ffmetadata <file>  Write navigation information as FFMETADATA1
+  -h, --help                Displays help on commandline options.
+  --help-all                Displays help including Qt specific options.
+  -v, --version             Displays version information.
+  -d, --debug               Show debug
+  -q, --quiet               Suppress info and warning messages
+  --vits-csv <file>         Write VITS information as CSV
+  --vbi-csv <file>          Write VBI information as CSV
+  --ffmetadata <file>       Write navigation information as FFMETADATA1
+  --closed-captions <file>  Write closed captions as Scenarist SCC V1.0 format
 
 Arguments:
-  input                Specify input JSON file
+  input                     Specify input JSON file
 ```
