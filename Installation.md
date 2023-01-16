@@ -26,7 +26,7 @@ To install ld-decode and the associated tools enter the following commands into 
 
 `cd ~/github/ld-decode`
 
-`cmake .`
+`cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo .`
 
 `make`
 
