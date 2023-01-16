@@ -33,7 +33,8 @@ Options:
                                      (default: line-locked)
 
 Arguments:
-  input                              Specify input RGB file (- for piped input)
+  input                              Specify input RGB/YCbCr file (- for piped
+                                     input)
   output                             Specify output TBC file
   chroma                             Specify chroma output TBC file (optional)
 ```
