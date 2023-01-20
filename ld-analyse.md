@@ -1,6 +1,12 @@
 # Introduction
 
-ld-analyse is a graphical application originally designed to assist with the analysis of LaserDisc images decoded by ld-decode but now supports a wider range of uses including analysis of VHS tapes and other sources.  The primary file-type is TBC (time-base corrected) video files containing the raw NTSC or PAL fields.  TBC files are usually identified by the '.tbc' file-extension.  The application also presents source and tool-chain metadata (supplied by JSON files) that provide additional details about the TBC file's contents.
+ld-analyse is a graphical application originally designed to assist with the analysis of LaserDisc images decoded by ld-decode but now supports a wider range of uses including analysis of video tapes and decoded raw composite sources.  
+
+The primary file-type is TBC (time-base corrected) video files containing the raw NTSC or PAL fields.  
+
+TBC files are usually identified by the `.tbc` & `_chroma.tbc` file-extensions.  
+
+The application also presents source and tool-chain metadata (supplied by JSON files) that provide additional details about the TBC file's contents such as VBI data and TV System. 
 
 # Command line
 
@@ -72,6 +78,12 @@ The decoded frame is made up of several distinct areas.  The following diagram s
 * HSYNC - THe Horizontal picture synchronization pulse
 * Colour burst - a timing signal used to corrected decode colour from the field line
 * Visible area - The area of the frame which is usually visible on the end-system device such as a TV set
+
+## VITC - Timecode Readout
+
+`ld-process-vbi` can scan for common [SMPTE VITC Timecode](https://github.com/oyvindln/vhs-decode/wiki/VITC-SMPTE-Timecode) and add that to the .JSON files if the data is detected you will see the `HH:MM:SS:FF` readout automatically, this is the exact hour/min/sec/frame information the for current frame displayed at the bottem, typically this is runtime on commercial media or time of day information on prosumer/brodcast tapes.
+
+![](assets/ld-analyse-rev7/ld-analyse_VITC_readout.png)
 
 ## Frame navigaion and analysis controls
 
@@ -193,16 +205,26 @@ This view is useful as only dropouts in the visible area will be noticeable to t
 
 ## Black SNR analysis
 
-The Black SNR analysis window shows the reported black peak SNR across the whole TBC video file (the black lines) and the average (the red line).  Black SNR (Signal to Noise Ratio) gives a view of the quality of the original source (and the capture set-up).  Higher values represent a better source signal and can be gained by the use of clean, undamaged source material as well as carefully calibrated and tested capture environments.  A rule of thumb for LaserDisc sources is as follows:
+The Black SNR analysis window shows the reported black peak SNR across the whole TBC video file (the black lines) and the average (the red line).  Black SNR (Signal to Noise Ratio) gives a view of the quality of the original source (and the capture set-up).  
 
+Higher values represent a better source signal and can be gained by the use of clean, undamaged source material as well as carefully calibrated and tested capture environments.  
+
+A rule of thumb scale is as follows:
+
+* 44-50 - Excellent Signal
 * 35-40 - Good signal
 * 30-35 - Ok signal
 * 25-30 - Poor signal
-* 25 and below - rotten or badly damaged disc
+* 10-20 - Severe Signal loss (rotten or badly damaged media)
+
+### Video Tape
+
+Generally the signal will be quite "flat" profile of SNR per recording segment, excluding areas of high mould or damage or multible years diffrance between recordings on a particular tape, however of course any thermal shift, magnetic or moisture exposure can be a verying factor in terms of cause of dropout and loss of signal, alongside the inital level of clean amplifcation the VCR provides for capture.
+
+### LaserDisc
+
 
 Generally the signal will be worst at the beginning of a LaserDisc disc (due to the MTF effect on the optics) and then reach a peak quality around frame 15,000.  Some discs exhibit quality loss towards the end of the disc (as this area is most likely damaged by both handling and edge-rot issues).
-
-Note that SNR analysis is specific to the source media type; do not expect the same performance from LaserDiscs compared to VHS tape for example.
 
 ![](assets/ld-analyse-rev7/ld-analyse_BlackSNR.png)
 
@@ -216,6 +238,7 @@ White SNR signal analysis is similar to black SNR however, the measurement is ta
 
 The VBI (Vertical Banking Interval) contains a number of metadata fields providing information about the current frame and LaserDisc such as frame number, audio type and disc type.
 
+* SMPTE VITC TimeCode - Runtime & segment runtime timecode
 * Disc type - CAV or CLV
 * Picture number - The current frame number (only for CAV discs)
 * CLV time code - The current time code (only for CLV discs)
