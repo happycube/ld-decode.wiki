@@ -1,11 +1,20 @@
 - [Home](Home)
 
 ## Installation
+
 - [Installation and upgrade](Installation)
-- [Domesday Duplicator](Domesday-Duplicator)
+- [Windows 10/11 WSL2 Setup Guide](https://github.com/oyvindln/vhs-decode/wiki/WSL2-Setup)
+- [Windows Native Builds (Alpha)](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
 - [Release highlights](Release-Highlights)
 
+## Hardware 
+
+- [Domesday Duplicator](https://github.com/harrypm/DomesdayDuplicator)
+- [CX Cards & CXADC](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#what-is-a-cx-card)
+- [FL2K TBC to CVBS/S-Video Playback](https://github.com/oyvindln/vhs-decode/wiki/TBC-To-Analogue)
+
 ## How-to guides
+
 - [Basic usage](Basic-usage-of-ld-decode)
 - [PAL decode guide](Creating-video-from-PAL-decodes)
 - [NTSC decode guide](Creating-video-from-NTSC-decodes)
@@ -14,6 +23,8 @@
 - [Disc images to download](Disc-images-to-download)
 
 ## Tools
+
+- [ld-tools for Windows 7~11](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
 - [ld-decode](ld-decode)
 - [ld-analyse](ld-analyse)
 - [ld-chroma-decoder](ld-chroma-decoder)
@@ -28,22 +39,36 @@
 - [ld-chroma-encoder](ld-chroma-encoder)
 
 ## Scripts
+
 - [ld-compress](ld-compress)
 - [ld-cut](ld-cut)
 - [ld-ldf-reader](ld-ldf-reader)
 
 ## Development
+
 - [JSON metadata](JSON-metadata-format)
 - [File formats](File-formats)
 - [ld-decode Filter tuning](ld-decode-Filter-tuning-parameters)
 - [ld-decode Framing](ld-decode-Framing-(technical-notes))
+- [Download & Contribute Test Samples](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=sharing)
 
 ## Support
+
 - [Submitting a bug report](Submitting-a-bug-report)
-- [IRC and Discord channels](IRC-channel)
+- [Discord & IRC channels](IRC-channel)
 - [Facebook](Facebook-group)
 - [ld-decode on the web](ld-decode-on-the-web)
 - [Donations](Donations)
 
 ## Misc
-- [vapoursynth median stacking guide](TBC-median-stacking-guide)
+
+- [Vapoursynth median stacking guide](TBC-median-stacking-guide)
+- [Tony's GNU Radio Scripts](https://github.com/tandersn/GNRC-Flowgraphs/wiki)
+- [Tony's GNU Tools](https://github.com/tandersn/GNRC-Flowgraphs)
+
+## Other Decoders
+
+- [Composite (CVBS) Decode](https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode)
+- [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage)
+- [VHS (Tape Media) Decode](https://github.com/oyvindln/vhs-decode#readme)
+- [CD Decode](https://github.com/happycube/cd-decode)
