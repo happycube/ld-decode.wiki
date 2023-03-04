@@ -5,7 +5,6 @@
 - [Installation and upgrade](Installation)
 - [Windows 10/11 WSL2 Setup Guide](https://github.com/oyvindln/vhs-decode/wiki/WSL2-Setup)
 - [Windows Native Builds (Alpha)](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
-- [ld-tools for Windows 7~11](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
 - [Release highlights](Release-Highlights)
 
 ## Hardware 
