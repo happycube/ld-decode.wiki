@@ -55,8 +55,7 @@
 ## Support
 
 - [Submitting a bug report](Submitting-a-bug-report)
-- [Discord & IRC channels](IRC-channel)
-- [Facebook](Facebook-group)
+- [Discord / IRC / Facebook](Social-Media)
 - [ld-decode on the web](ld-decode-on-the-web)
 - [Donations](Donations)
 
@@ -72,3 +71,4 @@
 - [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage)
 - [VHS (Tape Media) Decode](https://github.com/oyvindln/vhs-decode#readme)
 - [CD Decode](https://github.com/happycube/cd-decode)
+
