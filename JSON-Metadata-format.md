@@ -204,10 +204,21 @@ Note: This object contains the field data that is specific to NTSC (and not pres
 | fmCodeData | Number (integer) | The 20-bit FM code data payload (X5 to X1) |
 | fieldFlag | Boolean | true = first video field, false = not first video field |
 | whiteFlag | Boolean | true = white flag, false = white flag not present |
+| isVideoIdDataValid | Boolean | true = VIDEO ID data is valid, false = VIDEO ID data is invalid |
+| videoIdData | Number (integer) | The 14-bit VIDEO ID code data payload (IEC 61880) |
+
+## cc
+
+This object represents Closed Caption data for a field.
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
 | ccData0 | Number (integer) | The first closed caption byte |
 | ccData1 | Number (integer) | The second closed caption byte |
 
 For `ccData0` and `ccData1`, if the value is `-1` or not present then no valid CC was found. 0 is a valid value - it means that CC is present, but no data is being transferred on this line.
+
+Note: See ANSI/CTA-608 for details.
 
 ## vitc
 
