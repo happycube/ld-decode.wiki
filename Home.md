@@ -2,11 +2,15 @@
 
 Welcome to the ld-decode Wiki.
 
-ld-decode is an open-source effort to provide a "software defined LaserDisc player".  The project aims to take raw RF captures of LaserDiscs (produced by the [Domesday Duplicator](Domesday-Duplicator) hardware and software) and decode the RF back into usable component parts such as video, analogue audio and digital data and audio too.
+ld-decode is an open-source effort to provide a "software defined LaserDisc player".  
+
+The project aims to take raw FM RF captures of LaserDiscs, Captured by the [Domesday Duplicator](Domesday-Duplicator) hardware and software but can also take captures from outher RF capture devices such as the [CX Cards](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) using the [CXADC driver](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) and decode the RF back into usable component parts such as video, analogue audio and digital data and audio too.
 
 The decoding process (like a real LaserDisc player) is a multi-stage process.  The raw RF must be demodulated (from the original FM signal) and filtered into video, audio and EFM data.  This data is then framed and passed through a digital time-base correction (TBC) process which attempts to remove errors caused by the mechanical nature of a LaserDisc player during capture.
 
-The resulting TBC output is then run through a chroma-decoder (comb-filter in NTSC speak) which recovers the original color as raw RGB.  The raw RGB can then be processed into PNG frames or video files such as mp4 or avi for viewing using open tools such as ffmpeg.
+The resulting lossless TBC output is then run through a chroma-decoder (comb-filter in NTSC speak) which recovers the original color and can output it as a RGB or YUV stream.  
+
+This raw stream can then be with a single command saved as a Y4M file or processed via FFmpeg into video files like mov or mkv etc for viewing using media players such as [VLC](https://www.videolan.org/) or [MPC](https://mpc-hc.org/).
 
 Please see the [Installation guide](Installation) for details of how to download and install ld-decode and the [basic usage guide](Basic-usage-of-ld-decode) for instructions on how to use ld-decode.
 
@@ -14,6 +18,8 @@ An overview of how a LaserDisc player functions (which can help you to understan
 
 # Current status
 
-ld-decode revision 6 is the current release of the decoder and associated tools.  ld-decode is capable of decoding a wide-range of PAL and NTSC LaserDiscs with support for both analog and digital sound tracks (as well as EFM data tracks as used in Interactive Video systems such as the BBC Domesday system).
+ld-decode revision 7 is the current release of the decoder and associated tools.  ld-decode is capable of decoding a wide-range of PAL and NTSC LaserDiscs with support for both analog and digital sound tracks (as well as EFM data tracks as used in Interactive Video systems such as the BBC Domesday system) 
+
+The tool suite and decoder has also been ported to [Windows](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build) bundled alongside with [vhs-decode](https://github.com/oyvindln/vhs-decode/wiki/) & [cvbs-decode](https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode) projects.
 
 ![](assets/release-highlights/rev6_release.jpg)
