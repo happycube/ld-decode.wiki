@@ -1,5 +1,10 @@
 ## ld-chroma-decoder
-This application takes the PAL or NTSC TBC input video and performs chroma decoding (i.e colourises it).  Output is a sequence of RGB 16-16-16 video frames suitable for pipelining to an external application such as ffmpeg.
+
+This application takes the PAL or NTSC TBC input video and performs chroma decoding (i.e colourises it).  
+
+Output is a sequence of RGB 16-16-16 video frames suitable for pipelining to an external application such as ffmpeg.
+
+The output can also be easily encoded to a y4m or YUV codecs with such [example commands](https://github.com/oyvindln/vhs-decode/wiki/Command-List#ld-chroma-decoder-export-commands).
 
 Syntax:
 
