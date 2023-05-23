@@ -10,7 +10,7 @@ The decoding process (like a real LaserDisc player) is a multi-stage process.  T
 
 The resulting lossless TBC output is then run through a chroma-decoder (comb-filter in NTSC speak) which recovers the original color and can output it as a RGB or YUV stream.  
 
-This raw stream can then be with a single command saved as a Y4M file or processed via FFmpeg into video files like mov or mkv etc for viewing using media players such as [VLC](https://www.videolan.org/) or [MPC](https://mpc-hc.org/).
+This raw stream can then be with a single command saved as a Y4M file or processed via FFmpeg into video files like ProRes or FFV1 in the mov or mkv containers etc for viewing using media players such as [VLC](https://www.videolan.org/) or [MPC](https://mpc-hc.org/) and editing/archival. 
 
 Please see the [Installation guide](Installation) for details of how to download and install ld-decode and the [basic usage guide](Basic-usage-of-ld-decode) for instructions on how to use ld-decode.
 
