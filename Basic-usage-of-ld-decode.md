@@ -1,5 +1,6 @@
 # Obtaining a LaserDisc RF sample
-Before you can decode anything with ld-decode, you will need something to decode.  There are two choices; find someone awesome with a RF capture you desire and get a copy of it or use the [Domesday Duplicator](https://www.domesday86.com/?page_id=978) (along with a calibrated LaserDisc player) and capture your own.
+
+Before you can decode anything with ld-decode, you will need something to decode.  There are a few choices; find someone awesome with a RF capture you desire and get a copy of it or use the [Domesday Duplicator](https://www.domesday86.com/?page_id=978) (along with a calibrated LaserDisc player) and capture your own, but there is also plenty of samples of the DD86 Discs on [The Internet Archive](https://github.com/happycube/ld-decode/wiki/Disc-images-to-download) & [The Community Shared Drive](https://drive.google.com/drive/u/1/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6) has samples of LaserDiscs and many outher analouge formats.
 
 The resulting file has the extension .lds (or .ldf if it's been FLAC compressed with ld-compress which you can find in the ld-decode github repo under scripts).  The .lds is a 10-bit packed RF sample file, if you want to view the raw RF in a tool like audacity use a command such as the following to convert it into a 16-bit signed raw format:
 
