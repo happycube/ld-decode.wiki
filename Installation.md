@@ -1,6 +1,6 @@
 # Supported operating system
 
-ld-decode and the various included tools are designed for (and tested on) Ubuntu 22.04 LTS (20.04 LTS support also works for rev7, but is now deprecated).  It is possible to compile and run ld-decode in other Linux environments however this is not supported nor tested by the project.  For first-time users it is *highly* recommended that you install the recommended environment; if a bare-metal installation is not available, you can use tools such as virtualbox to install ld-decode in a virtual machine or container.
+ld-decode and the various included tools are designed for (and tested on) Ubuntu 22.04 LTS (20.04 LTS no longer works).  It is possible to compile and run ld-decode in other Linux environments however this is not supported nor tested by the project.  For first-time users it is *highly* recommended that you install the recommended environment; if a bare-metal installation is not available, you can use tools such as virtualbox to install ld-decode in a virtual machine or container.
 
 # System requirements
 
