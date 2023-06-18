@@ -38,9 +38,11 @@ The `make` stage will take the most time. You can speed this up considerably by 
 
 (preliminary instructions, can run ld-decode itself, but not sure if every option works yet - Chad)
 
-Load all dependencies to build Python, then once built:
+An alternate installation route is to use a Python virtualenv.  One nice trick is that you can build a later version of Python (such as 3.11 on 22.04, and probably 3.10 on 20.04) and run python as built to make a venv without installing the python binaries themselves.
 
-`python -mvenv $VIRTUALENV_DIR`
+Once you have a Python you want to use, run:
+
+`python -mvenv $VIRTUALENV_DIR # ./ if a local copy`
 `source $VIRTUALENV_DIR/bin/activate # or windows equivalent`
 `pip install numpy numba scipy`
 
