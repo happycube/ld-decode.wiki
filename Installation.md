@@ -34,6 +34,18 @@ To install ld-decode and the associated tools enter the following commands into 
 
 The `make` stage will take the most time. You can speed this up considerably by giving a `-j` argument to parallelise the build (e.g. `make -j8` to use 8 CPU cores).
 
+## Python virtualenv installation
+
+(preliminary instructions, can run ld-decode itself, but not sure if every option works yet - Chad)
+
+Load all dependencies to build Python, then once built:
+
+`python -mvenv $VIRTUALENV_DIR`
+`source $VIRTUALENV_DIR/bin/activate # or windows equivalent`
+`pip install numpy numba scipy`
+
+Then go to your ld-decode directory, use source when needed, then run ld-decode normally.
+
 # Post-installation
 
 For basic use instructions please see the [basic usage](Basic-usage-of-ld-decode) instructions on this wiki.  For more advanced topics please  browse the wiki contents using the navigation pane on the right of this page.
