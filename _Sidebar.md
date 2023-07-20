@@ -2,7 +2,7 @@
 
 ## Installation
 
-- [Liunx Native Installation & Upgrading](Installation)
+- [Linux Native Installation & Upgrading](Installation)
 - [Windows 10/11 WSL2 Setup Guide](https://github.com/oyvindln/vhs-decode/wiki/WSL2-Setup)
 - [Windows Native Builds (Alpha)](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
 - [MacOS Native Installation](https://github.com/oyvindln/vhs-decode/wiki/MacOS-Build)
