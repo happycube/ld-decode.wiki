@@ -25,6 +25,34 @@ ld-compress -a <filename>.lds
 ```
 Flaccl does not presently support ogg file containers, so the the output will be with the file extension of .flac.ldf to distinguish from traditionally compressed captures.
 
+## Windows Bash Scripts
+
+Requires FLAC [Installed in path](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build#install-ffmpegsoxflac-inside-windows) / [FLACLDF](https://github.com/TokugawaHeavyIndustries/FlaLDF) Installed in the directory of tools.
+
+Save files to `.bat` to make them drag and drop scripts. 
+
+CPU (Native)
+
+```````
+@echo off
+title Compressing : %~n1
+C:\ld-tools-suite-windows\ld-lds-converter.exe -u -i "%~1" | ffmpeg -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 11 -f ogg "%~dp1%~n1.ldf"
+
+pause
+```````
+
+GPU (Nvida CUDA)
+
+```````
+@echo off
+title Compressing : %~n1
+C:\ld-tools-suite-windows\ld-lds-converter.exe -i "%~1" -u -r | C:\ld-tools-suite-windows\CUETools.FLACCL.cmd.exe -11 -o "%~dp1%~n1.ldf" --lax --ignore-chunk-sizes --task-size 16 --fast-gpu -
+
+pause
+````````
+
+
+## Command List
 
 The full list of command line options is as follows:
 
