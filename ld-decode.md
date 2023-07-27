@@ -1,7 +1,7 @@
 ## ld-decode
 
 
-This application processes raw LaserDisc capture files (`.lds` 10-bit packed or `.ldf` 16-bit signed comrpessed in FLAC) into Time Base Corrected files (.tbc) for use with the rest of the ld-decode tool-chain.
+This application processes raw LaserDisc capture files (`.lds` 10-bit packed or `.ldf` 16-bit signed compressed in FLAC) into Time Base Corrected files (.tbc) for use with the rest of the ld-decode tool-chain.
 
 
 -----------
