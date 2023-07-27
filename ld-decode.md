@@ -1,15 +1,18 @@
 ## ld-decode
-This application processes raw LaserDisc capture files (usually .ldf) into Time Base Corrected files (.tbc) for use with the rest of the ld-decode tool-chain.
+
+
+This application processes raw LaserDisc capture files (`.lds` 10-bit packed or `.ldf` 16-bit signed comrpessed in FLAC) into Time Base Corrected files (.tbc) for use with the rest of the ld-decode tool-chain.
+
+
+-----------
 
 Syntax:
-  
+
 ```
-usage: ld-decode [-h] [--start file-location] [--length frames] [--seek frame] [--PAL] [--NTSC] [--NTSCJ] [-m mtf]
-                 [--MTF_offset mtf_offset] [--noAGC] [--noDOD] [--noEFM] [--preEFM] [--disable_analog_audio]
-                 [--start_fileloc start_fileloc] [--ignoreleadout] [--verboseVITS] [--RF_TBC] [--lowband] [--NTSC_color_notch_filter]
-                 [--V4300D_notch_filter] [-d deemp_adjust] [--deemp_low deemp_low] [--deemp_high deemp_high] [-t threads] [-f FREQ]
-                 [--analog_audio_frequency AFREQ] [--video_bpf_high FREQ] [--video_lpf FREQ] [--video_lpf_order VLPF_ORDER]
-                 [--audio_filterwidth FREQ]
+usage: ld-decode [-h] [--start file-location] [--length frames] [--seek frame] [--PAL] [--NTSC] [--NTSCJ] [-m mtf] [--MTF_offset mtf_offset] [--noAGC] [--noDOD]
+                 [--noEFM] [--preEFM] [--disable_analog_audio] [--AC3] [--start_fileloc start_fileloc] [--ignoreleadout] [--verboseVITS] [--RF_TBC] [--lowband]
+                 [--NTSC_color_notch_filter] [--V4300D_notch_filter] [-d deemp_adjust] [--deemp_low deemp_low] [--deemp_high deemp_high] [-t threads] [-f FREQ]
+                 [--analog_audio_frequency AFREQ] [--video_bpf_high FREQ] [--video_lpf FREQ] [--video_lpf_order VLPF_ORDER] [--audio_filterwidth FREQ]
                  infile outfile
 
 Extracts audio and video from raw RF laserdisc captures
@@ -38,6 +41,7 @@ options:
   --preEFM              Write filtered but otherwise pre-processed EFM data
   --disable_analog_audio, --disable_analogue_audio, --daa
                         Disable analog(ue) audio decoding
+  --AC3                 Enable AC3 audio decoding (NTSC only)
   --start_fileloc start_fileloc
                         jump to precise sample # in the file
   --ignoreleadout       continue decoding after lead-out seen
@@ -70,7 +74,5 @@ options:
 
 FREQ can be a bare number in MHz, or a number with one of the case-insensitive suffixes Hz, kHz, MHz, GHz, fSC (meaning NTSC) or
 fSCPAL.
-
-
 ```
   
