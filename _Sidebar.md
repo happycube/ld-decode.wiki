@@ -10,7 +10,7 @@
 
 ## Hardware 
 
-- [Domesday Duplicator](https://github.com/harrypm/DomesdayDuplicator)
+- [Domesday Duplicator](Domesday-Duplicator)
 - [CX Cards & CXADC](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#what-is-a-cx-card)
 - [FL2K TBC to CVBS/S-Video Playback](https://github.com/oyvindln/vhs-decode/wiki/TBC-To-Analogue)
 
