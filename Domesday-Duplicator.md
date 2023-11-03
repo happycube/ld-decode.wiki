@@ -5,8 +5,6 @@
 
 The Domesday Duplicator is a USB 3.0 hardware solution for capturing LaserDisc RF at 40msps 10-bit suitable for use capturing many FM RF based formats as well.
 
-It has capture software for Windows/Linux/MacOS.
-
 Its documentation orignally lived on [Domesday86.com project pages](https://www.domesday86.com/?page_id=978) but is now moved onto GitHub.
 
 
@@ -47,4 +45,17 @@ All selected in this up position is 1111 or 2.02 Minimum Gain When dip’s 2-3-4
 | 2               | 0010              | 4.4    |
 | 4               | 0100              | 6      |
 | 8               | 1000              | 8.5    |
+
+# Software 
+
+The software is a GUI based capture tool, with a serial control interface for LaserDisc players.
+
+[Linux Install](https://github.com/simoninns/DomesdayDuplicator/wiki/User-Guide#installation) / [MacOS Builds](https://github.com/tzaeli/DomesdayDuplicator/releases) / [Windows Builds](https://github.com/TokugawaHeavyIndustries/DomesdayDuplicator-WinBuild/releases/tag/v2.3)
+
+
+Note: Enable RMS Messurement to have a live readout.
+
+<img src="assets/hardware/Domes-Day-Duplicator-Capture-App-Enable-Messurement.png" width="400" height="">
+
+<img src="assets/hardware/Domes-Day-Duplicator-Capture-App-Live-Capture.gif" width="400" height="">
 
