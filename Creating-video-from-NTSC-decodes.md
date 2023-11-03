@@ -1,8 +1,11 @@
 # Overview
 
-The following is a series of notes about how to use FFmpeg to convert the output from ld-decode (and ld-chroma-decoder) into usable video that can be watched using any compatible video player such as VLC.
+
+The following is a series of notes about how to use FFmpeg to convert the output from ld-decode (and ld-chroma-decoder) into usable video that can be watched using any compatible video player such as [VLC](https://www.videolan.org/) or [MPC](https://mpc-hc.org/).
+
 
 # Identifying NTSC Material
+
 
 NTSC video is displayed at 29.97 frames per second, that is 59.94 fields per second (each frame being made of two fields). Except for progressive 29.97 material (commonly referred to as 30p), properly viewing it on modern displays will require some form of deinterlacing and the deinterlacing technique depends on the source.
 
@@ -18,21 +21,29 @@ If there are two frames with interlacing and three without, it is telecined.
 
 If you see no interlacing, it is 29.97p (this is not common).
 
+
+# Export Tool
+
+
+There is now the [TBC-Video-Export](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide) Python script which has pre-made FFmpeg profiles and allows easy exporting of CVBS & Y/C TBC files and encoding the chroma-decoded output to video files on Linux/Windows/MacOS.
+
+
 # Deinterlacing and Encoding with FFmpeg
 
-59.94i material will look smoothest deinterlaced to 59.94p. Generally the best deinterlacer for this is QTGMC, which is an AviSynth/VapourSynth script and is not available in FFmpeg.
+
+59.94i material will look smoothest deinterlaced to 59.94p. Generally the best deinterlacer for this is [QTGMC](http://avisynth.nl/index.php/QTGMC), which is an AviSynth/VapourSynth script and is not available in FFmpeg, but used with ease in tools like [StaxRip](https://github.com/staxrip/staxrip#readme) & [Hybrid](https://www.selur.de/downloads).
 
 A fair substitute using FFmpeg-only filters is:
 
-`ld-chroma-decoder input.tbc -q -qf ntsc2d -p y4m - | ffmpeg -hide_banner -i - -f s16le -r 44.1k -ac 2 -i input.efm.pcm -vcodec libx264 -preset slow -crf 16 -acodec flac -strict -2 -compression_level 8 -vf dedot=m=rainbows,yadif=mode=send_field:parity=auto -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -pix_fmt yuv420p output.yadif.mcdeint.mp4 -y`
+`ld-chroma-decoder input.tbc -q -qf ntsc2d -p y4m - | ffmpeg -hide_banner -i - -f s16le -r 44.1k -ac 2 -i input.efm.pcm -vcodec libx264 -preset slow -crf 16 -acodec flac -strict -2 -compression_level 8 -vf dedot=m=rainbows,yadif=mode=send_field:parity=auto -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -color_range tv -pix_fmt yuv420p output.yadif.mcdeint.mp4 -y`
 
-This will output a 59.94p H.264 MP4 file. To output 29.97p, change `yadif=mode=send_field` to `yadif=mode=send_frame`.
+This will output a 59.94p AVC/H.264 file, in the MP4 container. To output 29.97p, change `yadif=mode=send_field` to `yadif=mode=send_frame`.
 
 Pull-down material will look best restored to its original 23.976 framerate. This process is called inverse telecine (IVTC). FFmpeg has an IVTC filter ported from AviSynth and can do a fair job in most cases.
 
-`ld-chroma-decoder input.tbc -q -qf ntsc2d -p y4m - | ffmpeg -hide_banner -i - -f s16le -r 44.1k -ac 2 -i input.efm.pcm -vcodec libx264 -preset slow -crf 16 -acodec flac -strict -2 -compression_level 8 -vf dedot=m=rainbows,fieldmatch=order=auto:field=auto,decimate -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -pix_fmt yuv420p output.ivtc.mp4 -y`
+`ld-chroma-decoder input.tbc -q -qf ntsc2d -p y4m - | ffmpeg -hide_banner -i - -f s16le -r 44.1k -ac 2 -i input.efm.pcm -vcodec libx264 -preset slow -crf 16 -acodec flac -strict -2 -compression_level 8 -vf dedot=m=rainbows,fieldmatch=order=auto:field=auto,decimate -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -color_range tv -pix_fmt yuv420p output.ivtc.mp4 -y`
 
-This will output a 23.976p H.264 MP4 file.
+This will output a 23.976p AVC/H.264 file, in the MP4 container.
 
 If there are many messages stating that fields are still interlaced and you see interlaced lines in the output, try changing the order from `auto` to `tff` or `bff` and `field` from `auto` to `bottom` or `top`.  If interlacing still remains, you may be dealing with hybrid film/video content and more advanced processing will be required. Nevertheless, you can use yadif `fieldmatch=order=tff:combmatch=full,yadif=deint=interlaced,decimate` but you may need to remove `,decimate` if the output is jerky.
 
@@ -42,17 +53,33 @@ Caveat: not all telecined sources are easy to work with. If there was mishandlin
 
 ![field-blended example](assets/ntscguide/blended.gif "blended")
 
+
+# Uncompresssed Export 
+
+
+V210 4:2:2 YUV Uncompressed - The universal standard for uncompressed capture and encoding is the most widly supported codec sutible for editing in the QuickTime MOV container.
+
+
+`ld-chroma-decoder input.doc.tbc -q -qf ntsc2d -p y4m - | ffmpeg -i - -f s16le -r 44.1k -ac 2 -i input.efm.pcm -vcodec v210 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -acodec copy -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -color_range tv -pix_fmt yuv422p10 output.mov`
+
+
 # (Mostly) Lossless Export
+
 
 While FFmpeg's video filters are convenient, for better results one can compress the video losslessly and work on it with more powerful video software.
 
-`ld-chroma-decoder input.doc.tbc -q -qf ntsc2d -p y4m - | ffmpeg -i - -f s16le -r 44.1k -ac 2 -i input.efm.pcm -vcodec ffv1 -level 3 -threads 8 -slices 8 -coder 1 -context 1 -g 1 -slicecrc 1 -acodec flac -compression_level 11 -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -pix_fmt yuv422p10 output.mkv`
+`ld-chroma-decoder input.doc.tbc -q -qf ntsc2d -p y4m - | ffmpeg -i - -f s16le -r 44.1k -ac 2 -i input.efm.pcm -vcodec ffv1 -level 3 -threads 8 -slices 8 -coder 1 -context 1 -g 1 -slicecrc 1 -acodec flac -compression_level 11 -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -color_range tv -pix_fmt yuv422p10 output.mkv`
 
-This example will convert the video to YUV422P10 (equivalent to 10-bit 4:2:2 SDI) and compress it losslessly with FFV1. Smaller files are possible using `-g 30` and removing `-slices 8`, but decoding will require more CPU power. Replace `ffv1` with `huffyuv` to use Huffyuv (another lossless intra codec) if FFV1 is not supported.
+This example will convert the video to YUV422P10 (equivalent to 10-bit 4:2:2 SDI) and compress it losslessly with FFV1 in the `.mkv` mastroska container.
+
+Smaller files are possible using `-g 30` and removing `-slices 8`, but decoding will require more CPU power. Replace `ffv1` with `huffyuv` to use Huffyuv (another lossless intra codec) if FFV1 is not supported.
+
 
 # Advanced Filtering with VapourSynth
 
+
 Here are simple scripts for [VapourSynth](http://www.vapoursynth.com/), a powerful cross-platform video processing framework. Refer to the lossless export section above for getting your source ready for processing with VapourSynth.
+
 
 ### 59.94i Material
 

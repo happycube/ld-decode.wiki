@@ -4,7 +4,7 @@
 
 - [Linux Native Installation & Upgrading](Installation)
 - [Windows 10/11 WSL2 Setup Guide](https://github.com/oyvindln/vhs-decode/wiki/WSL2-Setup)
-- [Windows Native Builds (Alpha)](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
+- [Windows Native Builds](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
 - [MacOS Native Installation](https://github.com/oyvindln/vhs-decode/wiki/MacOS-Build)
 - [Release highlights](Release-Highlights)
 
@@ -17,6 +17,7 @@
 ## How-to guides
 
 - [Basic usage](Basic-usage-of-ld-decode)
+- [TBC Video Export](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide)
 - [PAL decode guide](Creating-video-from-PAL-decodes)
 - [NTSC decode guide](Creating-video-from-NTSC-decodes)
 - [Working with multiple discs](Working-with-multiple-discs)
@@ -50,7 +51,7 @@
 - [File formats](File-formats)
 - [ld-decode Filter tuning](ld-decode-Filter-tuning-parameters)
 - [ld-decode Framing](ld-decode-Framing-(technical-notes))
-- [Download & Contribute Test Samples](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=sharing)
+- [Download & Contribute Test Samples](https://github.com/oyvindln/vhs-decode/wiki/Submitting-&-Downloading-Sample-Data)
 
 ## Support
 
@@ -67,8 +68,8 @@
 
 ## Other Decoders
 
+- [VHS (Tape Media) Decode](https://github.com/oyvindln/vhs-decode#readme)
 - [Composite (CVBS) Decode](https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode)
 - [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage)
-- [VHS (Tape Media) Decode](https://github.com/oyvindln/vhs-decode#readme)
 - [CD Decode](https://github.com/happycube/cd-decode)
 

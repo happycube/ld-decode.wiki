@@ -1,19 +1,46 @@
-# Supported operating system
+# Supported Operating Systems
 
-ld-decode and the various included tools are designed for (and tested on) Ubuntu 22.04 LTS (20.04 LTS no longer works).  It is possible to compile and run ld-decode in other Linux environments however this is not supported nor tested by the project.  For first-time users it is *highly* recommended that you install the recommended environment; if a bare-metal installation is not available, you can use tools such as virtualbox to install ld-decode in a virtual machine or container.
+ld-decode and the various included tools are designed for (and tested on) Ubuntu 22.04 LTS (20.04 LTS no longer works). 
+
+It is possible to compile and run ld-decode in other Linux environments however this is not regularly tested by the projects. But do read the [Linux Compatability Doc](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ/edit).
+
+For first-time users it is *highly* recommended that you install the recommended environment; if a bare-metal installation is not available, you can use tools such as virtualbox to install ld-decode in a virtual machine or container.
+
+There is also the project combined builds found in the [vhs-decode repository](https://github.com/oyvindln/vhs-decode#installation-on-linux-ubuntudebian-based) which also maintains the Windows releases.
+
+
+## Windows & MacOS 
+
+
+[Windows Builds](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
+
+[MacOS Installation](https://github.com/oyvindln/vhs-decode/wiki/MacOS-Build)
+
 
 # System requirements
 
-ld-decode performs complex mathematics on huge datasets and therefore requires a fairly high-end PC for any serious use, with AVX2 support notably helpful.  A Haswell (or newer) i9/i7 or Ryzen with 16Gb of RAM and 8 Tbytes of hard-drive is recommended, however the minimum requirements are a Sandy Bridge i5 with 8Gb RAM and 512Gb of hard-drive.
+
+ld-decode performs complex mathematics on huge datasets and therefore requires a fairly high-end PC for any expiedent use, with AVX2 support notably helpful.  
+
+A Haswell (or newer) i9/i7 or Ryzen with 16-64Gb of RAM and 2TB of soild state & 8TB of hard-drive storage is recommended, however the minimum requirements are a Sandy Bridge i5 with 8Gb RAM and 512Gb of hard-drive.
+
+Decoding in simple terms is single core bias, so faster higher speed intergrated CPUs like those found in the Apple M1 Max, and AMDs x3D line and newer are todays fastest chips.
+
 
 # Pre-installation
+
 
 Before attempting to install ld-decode ensure you have a sane (preferably fresh) Ubuntu installation that is up to date.  Use the following commands to ensure you have the latest software packages:
 
 `sudo apt update; sudo apt upgrade`
 
+
 # Installation
+
+
 ## Ubuntu 22.04 LTS
+
+
 To install ld-decode and the associated tools enter the following commands into a command terminal in the order shown (you will need root access to the machine via the sudo command to perform the installation):
 
 `sudo apt install python3-setuptools python3-numpy python3-scipy python3-matplotlib git qt5-qmake qtbase5-dev libqwt-qt5-dev libqt5svg5-dev libfftw3-dev python3-tk python3-numba libavformat-dev libavcodec-dev libavutil-dev ffmpeg openssl pv python3-distutils pkg-config cmake make`
@@ -34,7 +61,9 @@ To install ld-decode and the associated tools enter the following commands into 
 
 The `make` stage will take the most time. You can speed this up considerably by giving a `-j` argument to parallelise the build (e.g. `make -j8` to use 8 CPU cores).
 
+
 ## Python virtualenv installation
+
 
 (preliminary instructions, can run ld-decode itself, but not sure if every option works yet - Chad)
 
@@ -48,11 +77,15 @@ Once you have a Python you want to use, run:
 
 Then go to your ld-decode directory, use source when needed, then run ld-decode normally.
 
+
 # Post-installation
+
 
 For basic use instructions please see the [basic usage](Basic-usage-of-ld-decode) instructions on this wiki.  For more advanced topics please  browse the wiki contents using the navigation pane on the right of this page.
 
+
 # Upgrading the existing installation
+
 
 In order to upgrade your source tree to the latest code from the 'master' branch, issue the following commands:
 
@@ -74,7 +107,9 @@ There is usually no need to explicitly delete any existing files when upgrading 
 
 to remove the compiled files, then repeat the compilation commands above.
 
+
 # Development branches
+
 
 The installation above will install the 'master' github branch.  This reflects the latest version of the code that's being actively worked on with new features and bug fixes. While the development version of ld-decode usually works well for most purposes, you should be aware that it may contain new bugs as well - if you find problems with it, please let us know!
 

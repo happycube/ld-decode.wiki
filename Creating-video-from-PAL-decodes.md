@@ -18,6 +18,12 @@ So, for example, PAL SD progressive film source is 576p25 2:2-ed in a 576i25 fra
 PAL SD progressive deinterlaced is 576p50 (which isn't a broadcast standard outside of Australia...) however, 576p50 is a lot easier for computers to handle than 576i25 as it removes the need for them to deinterlace - which many PC based players often can't do, or don't do well.
 
 
+# Export Tool
+
+
+There is now the [TBC-Video-Export](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide) Python script which has pre-made FFmpeg profiles and allows easy exporting of CVBS & Y/C TBC files and encoding the chroma-decoded output to video files on Linux/Windows/MacOS.
+
+
 # Conversion of PAL video using FFmpeg
 
 
@@ -29,6 +35,7 @@ To convert the output of ld-chroma-decoder to playable video, you need to do two
 
 These three subjects are covered in more detail below.
 
+
 ## Tell FFmpeg about the input format
 
 
@@ -38,6 +45,7 @@ This will take a PAL 'input.rgb' source - tell it the source is raw video, at 25
 `ffmpeg -i "input.y4m"`
 This will take a PAL 'input.y4m' source and automatically determine the framerate, pixel format, and resolution.
 
+
 ## Tell FFmpeg if/how you want to process the video
 
 
@@ -46,6 +54,8 @@ This will take a PAL 'input.y4m' source and automatically determine the framerat
 Deinterlacing is the process of taking the 576i25 (i.e. 50 x 288 line fields sampled 1/50th second apart) and create a 576p50 (i.e. 50 x 576 line frames)  Complex forces it to use the complex VT co-efficients, all forces it to deinterlace all frames (not just those flagged as interlaced - which the rawvideo won't be).  This is only required if you want to avoid your display solution deinterlacing.
 
 There is also the newer hybrid deinterlacing filter [BWDIF](https://ffmpeg.org/ffmpeg-filters.html#bwdif-1) (Bob Weaver Deinterlacing Filter) `-vf bwdif=1:0:0` combining elements from yadif & w3fdif.
+
+There is also more modern de-interlacers like [QTGMC](http://avisynth.nl/index.php/QTGMC), which is an AviSynth/VapourSynth script and is not available in FFmpeg, but used with ease in tools like [StaxRip](https://github.com/staxrip/staxrip#readme) & [Hybrid](https://www.selur.de/downloads).
 
 If you want to scale to a standard resolution you can do this with `-vf "scale=768:576"` or you can do a pad and scale to 720 x 576 standard SD video resolution (TBC as I need to work out exact options to this as 4:3 analogue video should be in the central 702x576 area within a 720x576 frame, but a quick and dirty would be to ignore the 9 samples of blanking each side and scale to 720x576 using `-vf "scale=720:576"`
 
@@ -76,7 +86,9 @@ The `-flags +ildct+ilme` force x264 to encode native interlaced (using interlace
 
 # Complete FFmpeg examples
 
+
 You want to edit `input.tbc` and `output.xxx` on each command for your respective input and output file names.
+
 
 ## Encode without deinterlacing
 
@@ -89,13 +101,13 @@ To add PCM analogue audio to the encoding add the following parameters before th
 
 `-f s16le -ar 44.1k -ac 2 -i input.pcm`
 
-To decode the .tbc file and combine analogue sound (pcm) with the video, use the following command line:
+To chroma decode the .tbc file and combine analogue sound (pcm) with the video, use the following command line:
 
 `ld-chroma-decoder --decoder transform3d input.tbc -p y4m | ffmpeg -f s16le -ar 44.1k -ac 2 -i input.pcm -i - -pix_fmt yuv420p -vcodec libx264 -crf 18 -flags +ildct+ilme -aspect 768:576 output.576i25.mp4`
 
 To export a more practical codec for editing or post production you can encode to ProRes HQ.
 
-`ld-chroma-decoder --decoder transform3d -p y4m -q input.tbc | ffmpeg -i - -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10 -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov`
+`ld-chroma-decoder --decoder transform3d -p y4m -q input.tbc | ffmpeg -i - -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov`
 
 
 ## Encode with deinterlacing
@@ -111,6 +123,7 @@ Decode the .tbc file, deinterlace with bwdif, and combine analogue sound (pcm) w
 
 `ld-chroma-decoder -p y4m --decoder transform3d input.tbc| ffmpeg -f s16le -ar 44.1k -ac 2 -i input.pcm -i - -filter:v "bwdif=1" -pix_fmt yuv420p -c:v libx264 -crf 16 -flags +ildct+ilme -aspect 768:576 output.576p50.mp4`
 
+
 ## Online Usage
 
 
@@ -119,11 +132,12 @@ For upload to YouTube (Deinterlaced Files Only) it is recommended to scale the v
 `ld-chroma-decoder --decoder transform3d -p y4m -q input.tbc | ffmpeg -i - -f s16le -ar 44.1k -ac 2 -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -f mov -top 1 -pix_fmt yuv422p10 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -color_range tv -vf bwdif=1:0:0 -vf scale=1536x1152:flags=lanczos -aspect 768:576 output_ProRes_HQ_YT.mov`
 
 
-The `.mov` container is used for compliance as the codec used is ProRes HQ which is natively supported by YouTube however if you do not need to edit or are storing the file long term you are better off using the `.mkv` contrainer which is harder to damage and easyer to stream/upload.  
+The `.mov` container is used for compliance as the codec used is ProRes HQ which is natively supported by YouTube however if you do not need to edit or are storing the file long term you are better off using the `.mkv` container which is harder to damage and easyer to stream/upload.  
 
 For platforms that don't re-encode their uploaded files like [Odysee](https://odysee.com/), you can use a lower bitrate file with this re-encoding script:
 
 `ld-chroma-decoder --decoder transform3d -p y4m -q input.tbc | ffmpeg -i - -f s16le -ar 44.1k -ac 2 -c:v libx264 -bufsize 16000k -crf 20 -maxrate 8000k -movflags +faststart -pix_fmt yuv420p -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -color_range tv -vf bwdif=1:0:0 -vf -aspect 768:576 output_web.mov`
+
 
 ## Bilingual or dual-mono sound
 
