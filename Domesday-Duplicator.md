@@ -1,6 +1,7 @@
 # Domesday Duplicator 
 
-![Domesday Duplicator 3_0](assets/domesdayduplicator3_0.jpg)
+
+<img src="assets/hardware/Domes-Day-Duplicator-Rev3-Trasparent-ver-harrypm.png" width="400" height="">
 
 The Domesday Duplicator is a USB 3.0 hardware solution for capturing LaserDisc RF at 40msps 10-bit suitable for use capturing many FM RF based formats as well.
 
@@ -22,7 +23,8 @@ Its documentation orignally lived on [Domesday86.com project pages](https://www.
 ## Physical Gain Control 
 
 
-![Sony ILCE-7RM3 DdD Gain DIP](https://user-images.githubusercontent.com/56382624/213614733-c80425f3-571f-472f-a17b-b714803fe90c.JPG)
+<img src="assets/hardware/Domes-Day-Duplicator-Rev3-Gain-Dip-Adjustment-harrypm.jpeg" width="300" height="">
+
 
 0000 is 1-2-3-4 dips, In orientation to bottom numbers up is 1 and down is 0.
 
