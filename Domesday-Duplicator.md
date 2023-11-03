@@ -1,6 +1,6 @@
 # Domesday Duplicator 
 
-<img src="https://user-images.githubusercontent.com/56382624/183899501-a1914f3f-0710-4095-8f0e-b84e6d266d1c.png)"  width="500" height="">
+![Domesday Duplicator 3_0](assets/domesdayduplicator3_0.jpg)
 
 The Domesday Duplicator is a USB 3.0 hardware solution for capturing LaserDisc RF at 40msps 10-bit suitable for use capturing many FM RF based formats as well.
 
@@ -45,3 +45,4 @@ All selected in this up position is 1111 or 2.02 Minimum Gain When dip’s 2-3-4
 | 2               | 0010              | 4.4    |
 | 4               | 0100              | 6      |
 | 8               | 1000              | 8.5    |
+
