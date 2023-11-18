@@ -8,6 +8,33 @@ Syntax:
 
 `ld-chroma-decoder [options] <input TBC file name> [output file name]`
 
+## Example:
+
+TBC --> Chroma-Decoder y4m --> FFmpeg --> V210 4:2:2 Uncompressed in the QuickTime MOV contaienr.
+
+NTSC
+
+    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v210 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
+
+PAL
+
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v210 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
+
+
+## Example with full vertical VBI data:
+
+Y4M Only.
+
+NTSC
+
+    ld-chroma-decoder --ffll 1 --lfll 259 --ffrl 2 --lfrl 525 --decoder ntsc3d -p y4m -q INPUT.tbc OUTPUT.mov
+
+PAL
+
+    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 --decoder transform3d -p y4m -q INPUT.tbc OUTPUT.mov
+
+## Notes & Command Argument List
+
 Most options have a corresponding setting in ld-analyse's 'Chroma decoder configuration' window so you can experiment with them interactively there. For more information, see the [ld-analyse manual](https://github.com/happycube/ld-decode/wiki/ld-analyse#chroma-decoder-configuration).
 
 The `mono` filter isn't available in ld-analyse. It treats the whole signal as luma, so it's the best choice when you know that the input video doesn't contain any colour information (e.g. black-and-white films).
@@ -34,10 +61,12 @@ Options:
                                               components (default 1.0)
   --chroma-phase <number>                     Phase rotation applied to chroma
                                               components (degrees; default 0.0)
+  
   -p, --output-format <output-format>         Output format (rgb, yuv, y4m;
                                               default rgb); RGB48, YUV444P16,
                                               GRAY16 pixel formats are supported
   -b, --blackandwhite                         Output in black and white
+
   --pad, --output-padding <number>            Pad the output frame to a
                                               multiple of this many pixels on
                                               both axes (1 means no padding,
