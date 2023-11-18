@@ -15,6 +15,8 @@ Its documentation orignally lived on [Domesday86.com project pages](https://www.
 
 - [How to Order a Domesday Duplicator (DdD) for Dummies](https://docs.google.com/document/d/1k2bPPwHPoG7xXpS1NCYEe3w_jD_ts0yRCp-2aQ6QoKY)
 
+- [Windows 10 Firmware Package](https://drive.google.com/open?id=1uIFqS8PBPw7L4DWuKVc2dPEI4tBV-r3Q&authuser=harry%40opcomedia.com&usp=drive_fs)
+
 - [Simons DomesDay Duplicator Wiki - Hardware & Software Development](https://github.com/simoninns/DomesdayDuplicator/wiki)
 
 
@@ -58,4 +60,3 @@ Note: Enable RMS Messurement to have a live readout.
 <img src="assets/hardware/Domes-Day-Duplicator-Capture-App-Enable-Messurement.png" width="400" height="">
 
 <img src="assets/hardware/Domes-Day-Duplicator-Capture-App-Live-Capture.gif" width="400" height="">
-
