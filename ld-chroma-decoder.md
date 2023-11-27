@@ -1,5 +1,6 @@
 ## ld-chroma-decoder
 
+
 This application takes the output of ld-decode (a PAL or NTSC TBC file) and performs chroma decoding (i.e. colourises it).
 
 The output is a sequence of RGB48, YUV444P16, or GRAY16 video frames suitable for piping to an external application such as FFmpeg.
@@ -8,7 +9,9 @@ Syntax:
 
 `ld-chroma-decoder [options] <input TBC file name> [output file name]`
 
+
 ## Example:
+
 
 TBC --> Chroma-Decoder y4m --> FFmpeg --> V210 4:2:2 Uncompressed in the QuickTime MOV contaienr.
 
@@ -23,6 +26,7 @@ PAL
 
 ## Example with full vertical VBI data:
 
+
 Y4M Only.
 
 NTSC
@@ -33,7 +37,9 @@ PAL
 
     ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 --decoder transform3d -p y4m -q INPUT.tbc OUTPUT.mov
 
+
 ## Notes & Command Argument List
+
 
 Most options have a corresponding setting in ld-analyse's 'Chroma decoder configuration' window so you can experiment with them interactively there. For more information, see the [ld-analyse manual](https://github.com/happycube/ld-decode/wiki/ld-analyse#chroma-decoder-configuration).
 
