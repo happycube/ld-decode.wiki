@@ -52,7 +52,7 @@ All selected in this up position is 1111 or 2.02 Minimum Gain When dip’s 2-3-4
 
 The software is a GUI based capture tool, with a serial control interface for LaserDisc players.
 
-[Linux Install](https://github.com/simoninns/DomesdayDuplicator/wiki/User-Guide#installation) / [MacOS Builds](https://github.com/tzaeli/DomesdayDuplicator/releases) / [Windows Builds](https://github.com/TokugawaHeavyIndustries/DomesdayDuplicator-WinBuild/releases/tag/v2.3)
+[Linux Install](https://github.com/simoninns/DomesdayDuplicator/wiki/User-Guide#installation) / [MacOS Builds](https://github.com/tzaeli/DomesdayDuplicator/releases) / [Windows Builds](https://github.com/vrunk11/DomesdayDuplicator/releases/tag/fix_1.1)
 
 
 Note: Enable RMS Messurement to have a live readout.
