@@ -3,14 +3,21 @@
 ## Installation
 
 - [Linux Native Installation & Upgrading](Installation)
-- [Windows 10/11 WSL2 Setup Guide](https://github.com/oyvindln/vhs-decode/wiki/WSL2-Setup)
 - [Windows Native Builds](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
+- [Windows 10/11 WSL2 Setup Guide](https://github.com/oyvindln/vhs-decode/wiki/WSL2-Setup)
 - [MacOS Native Installation](https://github.com/oyvindln/vhs-decode/wiki/MacOS-Build)
 - [Release highlights](Release-Highlights)
 
+## The Decode Family
+
+- [VHS (Tape Media) Decode](https://github.com/oyvindln/vhs-decode#readme)
+- [Composite (CVBS) Decode](https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode)
+- [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/HiFi-Decode)
+- [CD Decode](https://github.com/happycube/cd-decode)
+
 ## Hardware 
 
-- [Domesday Duplicator](Domesday-Duplicator)
+- [Domesday Duplicator - DdD](Domesday-Duplicator)
 - [CX Cards & CXADC](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#what-is-a-cx-card)
 - [FL2K TBC to CVBS/S-Video Playback](https://github.com/oyvindln/vhs-decode/wiki/TBC-To-Analogue)
 
@@ -65,11 +72,4 @@
 - [Vapoursynth median stacking guide](TBC-median-stacking-guide)
 - [Tony's GNU Radio Scripts](https://github.com/tandersn/GNRC-Flowgraphs/wiki)
 - [Tony's GNU Tools](https://github.com/tandersn/GNRC-Flowgraphs)
-
-## Other Decoders
-
-- [VHS (Tape Media) Decode](https://github.com/oyvindln/vhs-decode#readme)
-- [Composite (CVBS) Decode](https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode)
-- [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage)
-- [CD Decode](https://github.com/happycube/cd-decode)
 
