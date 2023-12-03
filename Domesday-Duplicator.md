@@ -17,6 +17,8 @@ Its documentation orignally lived on [Domesday86.com project pages](https://www.
 
 - [Windows 10 Firmware Package](https://drive.google.com/open?id=1uIFqS8PBPw7L4DWuKVc2dPEI4tBV-r3Q&authuser=harry%40opcomedia.com&usp=drive_fs)
 
+- [Windows 10 Firmware & USB Driver Setup](https://docs.google.com/document/d/1j9QM5dFXIgRhrnFb7q1N1S557zTegOVq0JKApvoDmdE/)
+
 - [Simons DomesDay Duplicator Wiki - Hardware & Software Development](https://github.com/simoninns/DomesdayDuplicator/wiki)
 
 - [FLAC RF Data Compression Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Compression-&-Decompression-Guide)
