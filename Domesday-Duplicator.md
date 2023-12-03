@@ -19,6 +19,8 @@ Its documentation orignally lived on [Domesday86.com project pages](https://www.
 
 - [Simons DomesDay Duplicator Wiki - Hardware & Software Development](https://github.com/simoninns/DomesdayDuplicator/wiki)
 
+- [FLAC RF Data Compression Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Compression-&-Decompression-Guide)
+
 
 ## Physical Gain Control 
 
@@ -55,8 +57,17 @@ The software is a GUI based capture tool, with a serial control interface for La
 [Linux Install](https://github.com/simoninns/DomesdayDuplicator/wiki/User-Guide#installation) / [MacOS Builds](https://github.com/tzaeli/DomesdayDuplicator/releases) / [Windows Builds](https://github.com/vrunk11/DomesdayDuplicator/releases/tag/fix_1.1)
 
 
-Note: Enable RMS Messurement to have a live readout.
+<img src="assets/hardware/Domes-Day-Duplicator-Capture-App-Live-Capture.gif" width="400" height="">
+
+**Note!:**
+
+Enable RMS Messurement to have a live readout.
+
 
 <img src="assets/hardware/Domes-Day-Duplicator-Capture-App-Enable-Messurement.png" width="400" height="">
 
-<img src="assets/hardware/Domes-Day-Duplicator-Capture-App-Live-Capture.gif" width="400" height="">
+
+Enable stop captures on sequence mistmach **if your seeing dropped samples with your setup**.
+
+
+<img src="assets/hardware/Domesday-Duplicator_Capture-Page.png" width="400" height="">
