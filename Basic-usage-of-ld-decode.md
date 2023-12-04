@@ -25,10 +25,10 @@ If you have a new capture environment it can be very useful to make a small 10 s
 # Making your first .tbc file
 
 
-| TV System | Full-Frame 4fsc | Frequency      | Frame Rate | Field Rate | Data Rate CVBS    | Data Rate Y+C       |
-|-----------|-----------------|----------------|------------|------------|-------------------|---------------------|
-| PAL       | 1135x624        | 17727262 Hz    | 25i        | 50i        | 560mbps 4.2GB/min | 280mbps 2.1GB/min   |
-| NTSC      | 910x524         | 14318181 Hz    | 29.97i     | 59.94i     | 453mbps 3.4GB/min | 226.5mbps 1.7GB/min |
+| TV System | Full-Frame 4fsc | Frequency      | Frame Rate | Field Rate | Data Rate CVBS      | Data Rate Y+C       | 
+|-----------|-----------------|----------------|------------|------------|---------------------|---------------------| 
+| PAL       | 1135x624        | 17727262 Hz    | 25i        | 50i        | 280mbps 2.1GB/min   | 560mbps 4.2GB/min   |
+| NTSC      | 910x524         | 14318181 Hz    | 29.97i     | 59.94i     | 226.5mbps 1.7GB/min | 453mbps 3.4GB/min   |
 
 
 The first step in the decoding process is the complicated (and time-consuming) process of converting the raw LaserDisc RF into multiple streams of:
