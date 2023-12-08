@@ -34,6 +34,12 @@ Before attempting to install ld-decode ensure you have a sane (preferably fresh)
 
 `sudo apt update; sudo apt upgrade`
 
+`SoX` can also be quite useful to install for use with scripts and secondary tools. 
+
+    sudo apt instlll sox
+
+[Windows SoX Install](https://sourceforge.net/projects/sox/files/sox/14.4.2/)
+
 
 # Installation
 
