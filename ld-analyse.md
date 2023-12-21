@@ -8,9 +8,17 @@ TBC files are usually identified by the `.tbc` & `_chroma.tbc` file-extensions.
 
 The application also presents source and tool-chain metadata (supplied by JSON files) that provide additional details about the TBC file's contents such as VBI data and TV System. 
 
+
 # Command line
 
+
 Note: The input file name is optional (you can either specify it from the command line or use the GUI once the application is running).
+
+Dark Mode Is automatic on Linux/MacOS with QT but is currently not on Windows builds this can be forced into said mode with:
+
+    ld-analyse -style fusion
+
+This also applys to the DdD capture app. 
 
 Syntax:
 
