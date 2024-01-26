@@ -63,7 +63,7 @@ The software is a GUI based capture tool, with a serial control interface for La
 
 **Note!:**
 
-Enable RMS Messurement to have a live readout.
+Enable RMS Measurement to have a live readout.
 
 
 <img src="assets/hardware/Domes-Day-Duplicator-Capture-App-Enable-Messurement.png" width="400" height="">
@@ -73,3 +73,56 @@ Enable stop captures on sequence mistmach **if your seeing dropped samples with 
 
 
 <img src="assets/hardware/Domesday-Duplicator_Capture-Page.png" width="400" height="">
+
+
+Dark mode on windows can be done via
+
+``
+
+
+## Linux Software Install
+
+
+For Ubuntu 20.2 & Linux Mint 22.3
+
+Install Dependency's
+
+    sudo apt install --no-install-recommends git cmake libgl-dev qt6-base-dev libqt6serialport6-dev libusb-1.0-0-dev qt6-multimedia-dev build-essential
+
+&
+
+    sudo apt install libqt5serialport5-dev
+
+Download The Software
+
+    mkdir ~/github
+    cd ~/github
+    git clone https://github.com/simoninns/    DomesdayDuplicator
+
+Build The Software 
+
+    cd ~/github/DomesdayDuplicator/Linux-Application
+    sudo cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo .
+    sudo make -j8
+    sudo make install
+
+USB Permissions
+
+Make a file called called `40-domesdayduplicator.rules` inside of `/etc/udev/rules.d directory` after opening it as a root user.
+
+    # 1d50:603b - Domesday Duplicator
+    SUBSYSTEM=="usb", ATTRS{idVendor}=="1d50", ATTRS    {idProduct}=="603b", MODE="0666"
+
+Reload Rules
+
+    sudo udevadm control --reload-rules
+
+Lastly take ownership of the files directly as a user
+
+Replace `USER` with your local username.
+
+    sudo chown -R USER ~/DomesdayDuplicator
+
+Then run the DdD App
+
+    DomesdayDuplicator &
