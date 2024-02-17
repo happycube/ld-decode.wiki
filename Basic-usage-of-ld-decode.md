@@ -1,25 +1,45 @@
 # Obtaining a LaserDisc RF sample
 
 
-Before you can decode anything with ld-decode, you will need something to decode.  There are a few choices; find someone awesome with a RF capture you desire and get a copy of it or use the [Domesday Duplicator](Domesday-Duplicator) or [CX Card](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) (along with a calibrated LaserDisc player) and capture your own, but there is also plenty of samples of the DD86 Discs on [The Internet Archive](https://github.com/happycube/ld-decode/wiki/Disc-images-to-download) & [The Community Shared Drive](https://drive.google.com/drive/u/1/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6) has samples of LaserDiscs and many outher analouge formats.
+Before you can decode anything with ld-decode, you will need something to decode.  There are a few choices; find someone awesome with a RF capture you desire and get a copy of it or use the [Domesday Duplicator](Domesday-Duplicator) or [CX Card](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) (along with a calibrated LaserDisc player) and capture your own, but there is also plenty of samples of the DD86 Discs on [The Internet Archive](https://github.com/happycube/ld-decode/wiki/Disc-images-to-download) & [The Community Shared Drive](https://drive.google.com/drive/u/1/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6) has samples of LaserDiscs and many other analogue formats.
 
 The resulting files can be the following:
 
-`.lds` - 10-bit Packed DdD Capture (compressable with ld-compress linux/windows scripts inside the github repo)
+`.lds` - 10-bit Packed DdD Capture (compressible with ld-compress linux/windows scripts inside the github repo)
 
 `.ldf` - FLAC compressed 16-bit singed DdD capture
 
 `.raw` - 16-bit Singed RAW DdD capture
 
-`.u8`  - 8-bit Unsinged CX Card (or outher RF device) capture
+`.u8`  - 8-bit Unsinged CX Card (or other RF device) capture
 
-`.u16` - 16-bit Unsinged CX Card (or outher RF device) capture
+`.u16` - 16-bit Unsinged CX Card (or other RF device) capture
 
-The `.lds` is a 10-bit packed RF sample file, if you want to view the raw RF in a audio tool like audacity or audition use a command such as the following to convert it into a 16-bit signed raw format:
 
-    ld-lds-converter --input my.lds --output my.raw --unpack
+## Inspecting a 10-bit packed Capture
+
+
+The `.lds` is a 10-bit packed RF sample file, if you want to view the raw RF in a audio tool like audacity or audition you have 2 options.
+
+FLAC compress it to a 16-bit flac file.
+
+    ld-compress capture.lds
+
+Or you can unpack it to a 16-bit singed file.
+
+    ld-lds-converter --unpack --input capture.lds --output unpacked_capture.s16
 
 If you have a new capture environment it can be very useful to make a small 10 second .lds at the start, middle and end of a disc, then view in audacity to make sure the capture environment is good.
+
+
+## LaserDisc Support
+
+
+| Format         | Format Type         | Line System | TV System                | Level of Decoding Support | RF Capture Support |
+| -------------- | ------------------- | ----------- | ------------------------ | ------------------------- | ------------------ |
+| LaserDisc CAV  | Composite Modulated | 525 & 625   | NTSC, NTSC-J, PAL, PAL-M | High                      | Yes, Standardised  |
+| LaserDisc CLV  | Composite Modulated | 525 & 625   | NTSC, NTSC-J, PAL, PAL-M | High                      | Yes, Standardised  |
+| LaserDisc MUSE | Composite Modulated | 1125        | HDTV                     | Not Implemented           | Work In Progress   |
 
 
 # Making your first .tbc file
@@ -46,12 +66,35 @@ The other complex things ld-decode does are 'time-base correction' and 'framing'
 
 To remove all of these timing issues (which make the video go wibbily-wobbily) ld-decode picks up on the timing signals in the RF and stretches and contracts things to make everything look right.  As well as this time-base correction, all of the NTSC/PAL information is arranged into fields which then go to make up the frames (every frame has a first and second field which are interlaced to make a complete 'picture').
 
-In order to perform all this work ld-decode needs to know the type of video on the disc.
 
-NTSC is default, but `--pal` selects PAL
+# Setting your decode up 
 
-Where to start (`--start` <sequential frame number>) and how much to do (`--length` <maximum number of frames> although, if you don't specify a length or a start, things will start from the beginning of the .lds/.ldf and continue until the end (or a lead-out frame).
 
+In order to decode somthing, the decoder needs to know what and how you wish to decode an input RF capture. (as its not magic!)
+
+TV System: `--pal` or `--ntsc` (NTSC is default)
+
+If AC3 audio disc then `--AC3` is required.
+
+Decoding has relative positon control of start & duration by frame.
+
+`--start 60` for example starts you on the 60th frame of the file.
+
+`--length` sets the maximum duration in frames although, if you don't specify a length or a start, things will start from the beginning of the RF file and continue until the end (or a lead-out frame).
+
+`--threads` sets the CPU threads, the decoding code is bottlenecked by the TBC, so more then 6 threads wont normally help. (same applys to vhs-decode/cvbs-decode but not hifi-decode)
+
+
+## Example
+
+
+Example decoding command for a PAL disc:
+
+    ld-decode laserdisc-test.ldf --threads 6 --pal --start 300 --length 1000 outputfile
+    
+If your captures are in another directory you will want to define the path of your input and output files:
+
+    ld-decode --threads 6 --pal --start 300 --length 1000 /my/indisc/awesome.ldf /my/outdisc/outputfile 
 
 Some captures include 'spin-up' - this is the bit where the player spins up the disc and settles onto the start of the first field of the first frame.  As the player spins up the RF is all over the place and can't be decoded.
 
@@ -59,11 +102,7 @@ ld-decode will attempt to skip this, but sometimes it needs some guidance with `
 
 The 'sequential frame' is the number of frames included from the start of the .lds/.ldf (it has nothing to do with the VBI frame numbering that might be shown by a real LD player).
 
-So to decode something you might use a command such as:
-
-    ld-decode /my/indisc/awesome.ldf /my/outdisc/outputfile --start 300 --length 1000
-
-Note that the 'outputfile' shouldn't have a .tbc extension - ld-decode will add this itself (no one knows why this is... it will always be a mystery).
+Note that the `outputfile` shouldn't have a `.tbc` extension - ld-decode will add this itself (no one knows why this is... it will always be a mystery).
 
 Once the decode is finished you will have a bunch of files ready for the next parts of the process.
 
@@ -87,10 +126,17 @@ ld-decode will have already put some basic VBI data in the metadata (the .tbc.js
 
 To view your NTSC/PAL decode while decoding or after `.tbc` use the following command:
 
+Linux & MacOS:
+
     ld-analyse
 
-ld-analyse is so awesome and provides so much good information, it needs it's [own wiki just to describe it](https://github.com/happycube/ld-decode/wiki/ld-analyse-User-Guide).
+Windows:
 
+    ld-analyse.exe -style fusion
+
+`-style fusion` is required for darkmode due to QT not automatically setting based off system setting on Windows and some Linux distros.
+
+ld-analyse is so awesome and provides so much good information, it needs it's [own wiki just to describe it](https://github.com/happycube/ld-decode/wiki/ld-analyse-User-Guide).
 
 <img src="assets/ld-analyse-rev7/ld-analyse_Main_Window_DAR43.png" width="600" height="">
 
@@ -126,11 +172,11 @@ PAL:
 
 ----------
 
-You can also create a more reasonable FFV1 10-bit 4:2:2 .mkv file with [tbc-video-export](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide) tool which will also run ld-dropout-correct & ld-process-vbi and handles both CVBS and Y/C tbc file sets, with a wide range of pre-made FFmpeg profiles from editing to web upload use.
+You can also create a more reasonable FFV1 10-bit 4:2:2 .mkv file with [tbc-video-export](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide) tool which will also run `ld-dropout-correct` & `ld-process-vbi` and handles both CVBS and Y/C tbc file sets, with a wide range of pre-made FFmpeg profiles from editing to web upload use.
 
 Linux & MacOS:
 
-    python3 tbc-video-export.py Input-Media.tbc
+    tbc-video-export Input-Media.tbc
 
 Windows:
 
