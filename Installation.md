@@ -40,6 +40,12 @@ Before attempting to install ld-decode ensure you have a sane (preferably fresh)
 
 [Windows SoX Install](https://sourceforge.net/projects/sox/files/sox/14.4.2/)
 
+Install [tbc-video-export](https://github.com/JuniorIsAJitterbug/tbc-video-export) for a quicker export experience.
+
+    pipx install tbc-video-export
+
+To update uninstall and re-install, there is also self-contained binaries for this tool.
+
 
 # Installation
 
