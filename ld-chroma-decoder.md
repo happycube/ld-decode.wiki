@@ -9,11 +9,14 @@ Syntax:
 
 `ld-chroma-decoder [options] <input TBC file name> [output file name]`
 
+> [!NOTE]  
+> This is mostly automated with FFmpeg profiles today with [tbc-video-export](https://github.com/JuniorIsAJitterbug/tbc-video-export#readme).
+
 
 ## Example:
 
 
-TBC --> Chroma-Decoder y4m --> FFmpeg --> V210 4:2:2 Uncompressed in the QuickTime MOV contaienr.
+TBC --> Chroma-Decoder y4m --> Pipe | --> FFmpeg --> V210 4:2:2 Uncompressed in the QuickTime MOV container.
 
 NTSC
 
@@ -44,6 +47,9 @@ PAL
 Most options have a corresponding setting in ld-analyse's 'Chroma decoder configuration' window so you can experiment with them interactively there. For more information, see the [ld-analyse manual](https://github.com/happycube/ld-decode/wiki/ld-analyse#chroma-decoder-configuration).
 
 The `mono` filter isn't available in ld-analyse. It treats the whole signal as luma, so it's the best choice when you know that the input video doesn't contain any colour information (e.g. black-and-white films).
+
+
+# Help Page
 
 ```
 Options:
