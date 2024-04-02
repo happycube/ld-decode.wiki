@@ -10,16 +10,18 @@ The decoding process (like a real LaserDisc player) is a multi-stage process.  T
 
 The resulting lossless TBC output is then run through a chroma-decoder (comb-filter in NTSC speak) which recovers the original color and can output it as a RGB or YUV stream.  
 
-This raw stream can then be with a single command saved as a Y4M file or processed via FFmpeg into video files like ProRes or FFV1 in the mov or mkv containers etc for viewing using media players such as [VLC](https://www.videolan.org/) or [MPC](https://github.com/clsid2/mpc-hc) and be editing/archival ready. 
+This raw stream can then be with a single command saved as a Y4M file or processed via FFmpeg into video files like ProRes or FFV1 in the mov or mkv containers etc for viewing using media players such as [VLC](https://www.videolan.org/) or [MPC](https://github.com/clsid2/mpc-hc) and are editing/archival ready. 
 
 Please see the [Installation guide](Installation) for details of how to download and install ld-decode and the [basic usage guide](Basic-usage-of-ld-decode) for instructions on how to use ld-decode.
 
 An overview of how a LaserDisc player functions (which can help you to understand the component parts of ld-decode) is available from [this link](https://www.domesday86.com/?page_id=1379).
 
+
 # Current status
+
 
 ld-decode revision 7 is the current release of the decoder and associated tools.  ld-decode is capable of decoding a wide-range of PAL and NTSC LaserDiscs with support for both analog and digital sound tracks (as well as EFM data tracks as used in Interactive Video systems such as the BBC Domesday system) 
 
-The tool suite and decoder has also been ported to [Windows](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build) bundled alongside with [vhs-decode](https://github.com/oyvindln/vhs-decode/wiki/) & [cvbs-decode](https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode) projects.
+The tool suite, decoders, and DomesDay Duplicators [capture app](Domesday-Duplicator) now also have self contained builds for [Windows](https://github.com/oyvindln/vhs-decode/Windows-Build), [MacOS](https://github.com/oyvindln/vhs-decode/MacOS-Build) & [Linux](https://github.com/oyvindln/vhs-decode/Linux-Build) bundled alongside with [vhs-decode](https://github.com/oyvindln/vhs-decode/wiki/) (*supports a wide range of tape formats), [cvbs-decode](https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode) & [hifi-decode](https://github.com/oyvindln/vhs-decode/hifi-decode) projects.
 
 ![](assets/release-highlights/rev6_release.jpg)

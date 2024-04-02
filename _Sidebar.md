@@ -14,6 +14,7 @@
 - [Composite (CVBS) Decode](https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode)
 - [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/HiFi-Decode)
 - [CD Decode](https://github.com/happycube/cd-decode)
+- [MUSE Decode](https://bitbucket.org/staffanulfberg/ldaudio/src/master/musecpp/)
 
 ## Hardware 
 

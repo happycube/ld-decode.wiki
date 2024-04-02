@@ -1,20 +1,21 @@
 # Supported Operating Systems
 
+
 ld-decode and the various included tools are designed for (and tested on) Ubuntu 22.04 LTS (20.04 LTS no longer works). 
 
 It is possible to compile and run ld-decode in other Linux environments however this is not regularly tested by the projects. But do read the [Linux Compatability Doc](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ/edit).
 
-For first-time users it is *highly* recommended that you install the recommended environment; if a bare-metal installation is not available, you can use tools such as virtualbox to install ld-decode in a virtual machine or container.
-
-There is also the project combined builds found in the [vhs-decode repository](https://github.com/oyvindln/vhs-decode#installation-on-linux-ubuntudebian-based) which also maintains the Windows releases.
+For first-time users using a self contained combined build will be the most simple, just like installing or deploying any outher piece of portable software this maintained from the [vhs-decode repository](https://github.com/oyvindln/vhs-decode#installation-on-linux-ubuntudebian-based) witch also contains hifi-decode and a cross code developed composite decoder cvbs-decode.
 
 
-## Windows & MacOS 
+## Self Contained Builds
 
 
-[Windows Builds](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
+- [Linux Builds](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
 
-[MacOS Installation](https://github.com/oyvindln/vhs-decode/wiki/MacOS-Build)
+- [Windows Builds](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
+
+- [MacOS Builds](https://github.com/oyvindln/vhs-decode/wiki/MacOS-Build)
 
 
 # System requirements
@@ -24,13 +25,26 @@ ld-decode performs complex mathematics on huge datasets and therefore requires a
 
 A Haswell (or newer) i9/i7 or Ryzen with 16-64Gb of RAM and 2TB of soild state & 8TB of hard-drive storage is recommended, however the minimum requirements are a Sandy Bridge i5 with 8Gb RAM and 512Gb of hard-drive.
 
-Decoding in simple terms is single core bias, so faster higher speed intergrated CPUs like those found in the Apple M1 Max, and AMDs x3D line and newer are todays fastest chips.
+Blu-Ray BDXL Optical discs 100-128GB (M-Disc/DataLifePlus) and LTO5 tapes can be recommended as relatively affordable long term archival storage formats. 
+
+Decoding in simple terms is single core bias, so faster higher speed intergrated CPUs like those found in the Apple M1 Max, and AMDs x3D line and newer are todays fastest chips, the decoders today wont be more efficent past 6 threads. (excluding the chroma-decoder and hifi-decode)
+
+
+# Dedicated Install
+
+
+For dedicated stations it is *highly* recommended that you install the recommended environment; if a bare-metal installation is not available, you can use tools such as virtualbox or VMware to install ld-decode in a virtual machine or container.
+
+
+There is also the project combined builds found in the 
 
 
 # Pre-installation
 
 
-Before attempting to install ld-decode ensure you have a sane (preferably fresh) Ubuntu installation that is up to date.  Use the following commands to ensure you have the latest software packages:
+Before attempting to directly install and deploy ld-decode ensure you have a sane (preferably fresh) Ubuntu installation that is up to date.  
+
+Use the following commands to ensure you have the latest software packages:
 
 `sudo apt update; sudo apt upgrade`
 
