@@ -2,10 +2,9 @@
 
 ## Installation
 
-- [Linux Native Installation & Upgrading](Installation)
-- [Windows Native Builds](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
-- [Windows 10/11 WSL2 Setup Guide](https://github.com/oyvindln/vhs-decode/wiki/WSL2-Setup)
-- [MacOS Native Installation](https://github.com/oyvindln/vhs-decode/wiki/MacOS-Build)
+- [Linux](Installation)
+- [Windows](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
+- [MacOS](https://github.com/oyvindln/vhs-decode/wiki/MacOS-Build)
 - [Release highlights](Release-Highlights)
 
 ## The Decode Family
@@ -73,4 +72,3 @@
 - [Vapoursynth median stacking guide](TBC-median-stacking-guide)
 - [Tony's GNU Radio Scripts](https://github.com/tandersn/GNRC-Flowgraphs/wiki)
 - [Tony's GNU Tools](https://github.com/tandersn/GNRC-Flowgraphs)
-
