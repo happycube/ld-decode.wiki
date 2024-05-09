@@ -111,7 +111,7 @@ USB Permissions
 Make a file called called `40-domesdayduplicator.rules` inside of `/etc/udev/rules.d directory` after opening it as a root user.
 
     # 1d50:603b - Domesday Duplicator
-    SUBSYSTEM=="usb", ATTRS{idVendor}=="1d50", ATTRS    {idProduct}=="603b", MODE="0666"
+    SUBSYSTEM=="usb", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="603b", MODE="0666"
 
 Reload Rules
 
