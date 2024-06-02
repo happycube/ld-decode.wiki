@@ -5,8 +5,10 @@
 
 The Domesday Duplicator is a USB 3.0 hardware solution for capturing LaserDisc RF at 40msps 10-bit suitable for use capturing many FM RF based formats as well.
 
-Its documentation orignally lived on [Domesday86.com project pages](https://www.domesday86.com/?page_id=978) but is now moved onto GitHub.
+Its documentation originally lived on [Domesday86.com project pages](https://www.domesday86.com/?page_id=978) but is now moved onto GitHub.
 
+> [!WARNING]  
+> Currently the Windows application has potential for sample dropouts, only Linux/MacOS is recommended for high value capturing.
 
 # Docs 
 
@@ -61,9 +63,8 @@ The software is a GUI based capture tool, with a serial control interface for La
 
 <img src="assets/hardware/Domes-Day-Duplicator-Capture-App-Live-Capture.gif" width="400" height="">
 
-**Note!:**
-
-Enable RMS Measurement to have a live readout.
+> [!TIP]  
+> Enable RMS Measurement to have a live readout.
 
 
 <img src="assets/hardware/Domes-Day-Duplicator-Capture-App-Enable-Messurement.png" width="400" height="">
@@ -75,9 +76,9 @@ Enable stop captures on sequence mistmach **if your seeing dropped samples with 
 <img src="assets/hardware/Domesday-Duplicator_Capture-Page.png" width="400" height="">
 
 
-Dark mode on windows can be done via
+Dark mode on windows can be done via:
 
-``
+    DomesdayDuplicator.exe --style fusion
 
 
 ## Linux Software Install
@@ -97,7 +98,7 @@ Download The Software
 
     mkdir ~/github
     cd ~/github
-    git clone https://github.com/simoninns/    DomesdayDuplicator
+    git clone https://github.com/simoninns/DomesdayDuplicator
 
 Build The Software 
 
@@ -121,8 +122,21 @@ Lastly take ownership of the files directly as a user
 
 Replace `USER` with your local username.
 
-    sudo chown -R USER ~/DomesdayDuplicator
+    sudo chown -R USER ~/github/DomesdayDuplicator
 
 Then run the DdD App
 
     DomesdayDuplicator &
+
+If you get `Segmentation fault (core dumped)` try using:
+
+    sudo strace DomesdayDuplicator
+
+
+## Desktop Icon In Linux
+
+    sudo xdg-icon-resource install --size 256 --novendor ~/github/DomesdayDuplicator/Linux-Application/DomesdayDuplicator/Graphics/ApplicationIcon/DomesdayDuplicator_256x256.png
+
+Desktop File (App Icon Fix)
+
+    desktop-file-install
