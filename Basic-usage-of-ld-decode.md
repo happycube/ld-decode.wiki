@@ -39,7 +39,7 @@ If you have a new capture environment it can be very useful to make a small 10 s
 | -------------- | ------------------- | ----------- | ------------------------ | ------------------------- | ------------------ |
 | LaserDisc CAV  | Composite Modulated | 525 & 625   | NTSC, NTSC-J, PAL, PAL-M | High                      | Yes, Standardised  |
 | LaserDisc CLV  | Composite Modulated | 525 & 625   | NTSC, NTSC-J, PAL, PAL-M | High                      | Yes, Standardised  |
-| LaserDisc MUSE | Composite Modulated | 1125        | HDTV                     | Not Implemented           | Work In Progress   |
+| LaserDisc MUSE | Composite Modulated | 1125        | HDTV                     | In Developent             | Work In Progress   |
 
 
 # Making your first .tbc file
