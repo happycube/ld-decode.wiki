@@ -11,7 +11,7 @@ For first-time users using a self contained combined build will be the most simp
 ## Self Contained Builds
 
 
-- [Linux Builds](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
+- [Linux Builds](https://github.com/oyvindln/vhs-decode/wiki/Linux-Build)
 
 - [Windows Builds](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
 
