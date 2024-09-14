@@ -68,7 +68,7 @@ To convert the TBC output to playable video, you need to do the following:
 Just edit the `input.doc.tbc` & `input.efm.pcm` with your input file names and `output.mkv` with your desired output name.
 
 
-### Uncompresssed Export 
+### Uncompressed Export 
 
 
 V210 4:2:2 YUV Uncompressed - The universal standard for uncompressed capture and encoding and is a supported codec in broadcast, sutible for editing or playback in the QuickTime MOV container.
@@ -139,7 +139,8 @@ clip.set_output()
 
 `vspipe qtgmc.vpy - -y | ffmpeg -i - -f s16le -r 44.1k -ac 2 -i input.efm.pcm -vcodec libx264 -preset slow -crf 16 -acodec flac -compression_level 8 -pix_fmt yuv420p -aspect 4:3 output.qtgmc.mp4 -y`
 
-Requires [havsfunc](https://github.com/HomeOfVapourSynthEvolution/havsfunc) and its dependencies. 
+> [!CAUTION]  
+> Requires [havsfunc](https://github.com/HomeOfVapourSynthEvolution/havsfunc) and its dependencies. 
 
 
 ### Pull-Down Material
@@ -174,4 +175,10 @@ clip.set_output()
 
 `vspipe deblend.vpy - -y | ffmpeg -i - -f s16le -r 44.1k -ac 2 -i input.efm.pcm -vcodec libx264 -preset slow -crf 16 -acodec flac -compression_level 8 -pix_fmt yuv420p -aspect 4:3 output.deblended.mp4 -y`
 
-Requires [havsfunc](https://github.com/HomeOfVapourSynthEvolution/havsfunc) and its dependencies. 
+> [!CAUTION]  
+> Requires [havsfunc](https://github.com/HomeOfVapourSynthEvolution/havsfunc) and its dependencies.
+
+
+# Page End
+
+Previous Page [Home](Home)
