@@ -10,12 +10,13 @@ Its documentation originally lived on [Domesday86.com project pages](https://www
 > [!WARNING]  
 > Currently the Windows application has potential for sample dropouts, only Linux/MacOS is recommended for high value capturing.
 
+
 # Docs 
 
 
-- [Harry's Current Cross-platform Usage Docs](https://github.com/harrypm/DomesdayDuplicator#domesday-duplicator-ddd-with-docs-version)
+- [How to Order a Domesday Duplicator (DdD) for Dummies](https://github.com/harrypm/DomesdayDuplicator/wiki/How-To-Order)
 
-- [How to Order a Domesday Duplicator (DdD) for Dummies](https://docs.google.com/document/d/1k2bPPwHPoG7xXpS1NCYEe3w_jD_ts0yRCp-2aQ6QoKY)
+- [Harry's Current Cross-platform Usage Docs](https://github.com/harrypm/DomesdayDuplicator#domesday-duplicator-ddd-with-docs-version)
 
 - [Windows 10 Firmware Package](https://drive.google.com/open?id=1uIFqS8PBPw7L4DWuKVc2dPEI4tBV-r3Q&authuser=harry%40opcomedia.com&usp=drive_fs)
 
@@ -54,7 +55,9 @@ All selected in this up position is 1111 or 2.02 Minimum Gain When dip’s 2-3-4
 | 4               | 0100              | 6      |
 | 8               | 1000              | 8.5    |
 
+
 # Software 
+
 
 The software is a GUI based capture tool, with a serial control interface for LaserDisc players.
 
