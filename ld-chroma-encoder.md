@@ -3,6 +3,8 @@ This application does the opposite of ld-chroma-**de**coder.  It reads a stream 
 
 The input is assumed to be either 928x576 for PAL (top field first) or 758x486 for NTSC (bottom field first).
 
+
+
 Syntax:
 
 ld-chroma-encoder \<options> \<input file name> \<output TBC file name> [\<output chroma TBC file name>]
@@ -10,6 +12,36 @@ ld-chroma-encoder \<options> \<input file name> \<output TBC file name> [\<outpu
 Specify the input filename as `-` to read from standard input.
 
 If you specify a chroma TBC filename, then output is split in the same way vhs-decode does.  Syncs and luma are written to the main TBC and chroma is written to the chroma TBC.  This is particularly useful for calibrating chroma filters (e.g. Transform PAL) since it gives you the "ideal" output from the filter to compare against.
+
+
+## Video to TBC Example
+
+
+To use a standard video file as an input source to create an TBC file
+
+NTSC
+
+CVBS (Single .TBC)
+
+`ffmpeg -i INPUT.mkv -an -vf "scale=758:480,pad=758:486:0:3" -vcodec rawvideo -pix_fmt yuv444p16 -f rawvideo - | ld-chroma-encoder -p yuv -f NTSC - OUTPUT.tbc`
+
+S-Video (Two .TBC)
+
+`ffmpeg -i INPUT.mkv -an -vf "scale=758:480,pad=758:486:0:3" -vcodec rawvideo -pix_fmt yuv444p16 -f rawvideo - | ld-chroma-encoder -p yuv -f NTSC - OUTPUT.tbc OUTPUT_chroma.tbc`
+
+PAL
+
+CVBS (Single .TBC)
+
+`ffmpeg -i INPUT.mkv -an -vf "scale=922:576,pad=922:576:0:3" -vcodec rawvideo -pix_fmt yuv444p16 -f rawvideo - | ld-chroma-encoder -p yuv -f PAL - OUTPUT.tbc`
+
+S-Video (Two .TBC)
+
+`ffmpeg -i INPUT.mkv -an -vf "scale=922:576,pad=922:576:0:3" -vcodec rawvideo -pix_fmt yuv444p16 -f rawvideo - | ld-chroma-encoder -p yuv -f PAL - OUTPUT.tbc OUPUT_chroma.tbc`
+
+
+# Help Commands
+
 
 ```
 Options:
