@@ -11,26 +11,59 @@ Use the tool by specifying the available input .tbc files followed by the desire
 
 ```
 Options:
-  -h, --help                Displays this help.
-  -v, --version             Displays version information.
-  -d, --debug               Show debug
-  -q, --quiet               Suppress info and warning messages
-  --input-json <filename>   Specify the input JSON file for the first input
-                            file (default input.json)
-  --output-json <filename>  Specify the output JSON file (default output.json)
-  -r, --reverse             Reverse the field order to second/first (default
-                            first/second)
-  -t, --threads <number>    Specify the number of concurrent threads (default
-                            is the number of logical CPUs)
-  --no-diffdod              Do not use differential dropout detection on low
-                            source pixels
-  --passthrough             Pass-through dropouts present on every source
+  -v, --version                     Displays version information.
+  -d, --debug                       Show debug
+  -q, --quiet                       Suppress info and warning messages
+  -?, -h, --help                    Displays help on commandline options.
+  --help-mode                       Show info about stacking mode
+  -V, --verbose                     Show more info during stacking
+  --input-json <filename>           Specify the input JSON file for the first
+                                    input file (default input.json)
+  --output-json <filename>          Specify the output JSON file (default
+                                    output.json)
+  -r, --reverse                     Reverse the field order to second/first
+                                    (default first/second)
+  -t, --threads <number>            Specify the number of concurrent threads
+                                    (default is the number of logical CPUs)
+  -m, --mode <number>               Specify the stacking mode to use (default
+                                    is 3) 0 = mean / 1 = median / 2 = smart mean
+                                    / 3 = smart neighbor / 4 = neighbor
+  --st, --smart-threshold <number>  Specify the range of value in 8 bit (0~128)
+                                    for selecting sample where the distance to
+                                    the median didnt exceed the selected value
+                                    for applying mean (default is 15)
+  --no-diffdod                      Do not use differential dropout detection
+                                    on low source pixels
+  --no-map                          Disable mapping requirement
+  --passthrough                     Pass-through dropouts present on every
+                                    source
+  --it, --integrity                 Check if frames contain skip or sample drop
+                                    and discard bad source for specific frame
 
 Arguments:
-  inputs                    Specify input TBC files (- as first source for
-                            piped input)
-  output                    Specify output TBC file (omit or - for piped
-                            output)
+  inputs                            Specify input TBC files (- as first source
+                                    for piped input)
+  output                            Specify output TBC file (omit or - for
+                                    piped output)
 
 
+
+--help-mode:
+
+(0) mean            : average all samples not marked as dropouts using mean
+
+(1) median          : find the median from samples not marked as dropout
+
+(2) smart mean      : find the median from samples not marked as dropout then average
+                      all value within (median + smartThreshold) or (median - smart Threshold)
+                      using mean
+
+(3) smart neighbor  : find the median for every surroundings pixel not marked as dropout then find the closest sample to the surrounding median value for each neighbor
+                      then take the closest value to the median of the current sample from the different closest value found
+                      then average all value within (selectedSample + smartThreshold) or (selectedSample - smart threshold) using mean
+                      when only 2 sources are available, it take the closest sample to the neighbor
+
+(4) neighbor        : find the median for every surroundings pixel not marked as dropout then find the closest sample to the surrounding median value for each neighbor
+                      then take the closest value to the median of the current sample from the different closest value found then average the selected sample with the median
+                      when only 2 sources are available, it take the closest sample to the neighbor
 ```
