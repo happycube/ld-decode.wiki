@@ -18,7 +18,7 @@ Its documentation originally lived on [Domesday86.com project pages](https://www
 
 - [Harry's Current Cross-platform Usage Docs](https://github.com/harrypm/DomesdayDuplicator#domesday-duplicator-ddd-with-docs-version)
 
-- [Windows 10 Firmware Package](https://drive.google.com/open?id=1uIFqS8PBPw7L4DWuKVc2dPEI4tBV-r3Q&authuser=harry%40opcomedia.com&usp=drive_fs)
+- [Windows 10 v2.0 Firmware Package](https://drive.google.com/file/d/1rqnqQy7h8KjSP-bJ-Y6uXyeQgXAMRrB6/view?usp=drivesdk)
 
 - [Windows 10 Firmware & USB Driver Setup](https://docs.google.com/document/d/1j9QM5dFXIgRhrnFb7q1N1S557zTegOVq0JKApvoDmdE/)
 
