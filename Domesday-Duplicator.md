@@ -3,9 +3,11 @@
 
 <img src="assets/hardware/Domes-Day-Duplicator-Rev3-Trasparent-ver-harrypm.png" width="400" height="">
 
-The Domesday Duplicator is a USB 3.0 hardware solution for capturing LaserDisc RF at 40msps 10-bit suitable for use capturing many FM RF based formats as well.
 
-Its documentation originally lived on [Domesday86.com project pages](https://www.domesday86.com/?page_id=978) but is now moved onto GitHub.
+The Domesday Duplicator is a USB 3.0 hardware solution for capturing LaserDisc RF at 40msps 10-bit.
+
+> [!TIP]
+> It is also suitable for use capturing many other single channel FM RF based formats, such as Video8/Hi8 & Betamax NTSC.
 
 > [!WARNING]  
 > Currently the Windows application has potential for sample dropouts, only Linux/MacOS is recommended for high value capturing.
@@ -18,13 +20,16 @@ Its documentation originally lived on [Domesday86.com project pages](https://www
 
 - [Harry's Current Cross-platform Usage Docs](https://github.com/harrypm/DomesdayDuplicator#domesday-duplicator-ddd-with-docs-version)
 
-- [Windows 10 v2.0 Firmware Package](https://drive.google.com/file/d/1rqnqQy7h8KjSP-bJ-Y6uXyeQgXAMRrB6/view?usp=drivesdk)
+- [Windows 10 v2.0 Firmware Package](https://drive.google.com/file/d/1rqnqQy7h8KjSP-bJ-Y6uXyeQgXAMRrB6/view?usp=sharing)
 
 - [Windows 10 Firmware & USB Driver Setup](https://docs.google.com/document/d/1j9QM5dFXIgRhrnFb7q1N1S557zTegOVq0JKApvoDmdE/)
 
-- [Simons DomesDay Duplicator Wiki - Hardware & Software Development](https://github.com/simoninns/DomesdayDuplicator/wiki)
+- [Simons Original DdD Wiki - Hardware & Software Development](https://github.com/simoninns/DomesdayDuplicator/wiki)
 
 - [FLAC RF Data Compression Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Compression-&-Decompression-Guide)
+
+
+Its documentation originally lived on [Domesday86.com project pages](https://www.domesday86.com/?page_id=978) but is now moved entirely onto GitHub.
 
 
 ## Physical Gain Control 
@@ -33,7 +38,9 @@ Its documentation originally lived on [Domesday86.com project pages](https://www
 <img src="assets/hardware/Domes-Day-Duplicator-Rev3-Gain-Dip-Adjustment-harrypm.jpeg" width="300" height="">
 
 
-0000 is 1-2-3-4 dips, In orientation to bottom numbers up is 1 and down is 0.
+0000 is 1-2-3-4 dips, In orientation to bottom numbers.
+
+`up is 1` and `down is 0`
 
 All selected in this up position is 1111 or 2.02 Minimum Gain When dip’s 2-3-4 are down it's 1000 this is the maximum gain of 8.5, the table below shows all possible positions.
 
