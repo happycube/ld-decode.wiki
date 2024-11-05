@@ -6,14 +6,13 @@
 
 The Domesday Duplicator is a USB 3.0 hardware solution for capturing LaserDisc RF at 40msps 10-bit.
 
-> [!TIP]
-> It is also suitable for use capturing many other single channel FM RF based formats, such as Video8/Hi8 & Betamax NTSC.
+> [!CAUTION]
+> - The Ddd is also suitable for use capturing many other single channel FM RF based formats, such as Video8/Hi8 & Betamax NTSC.
+> 
+> - However VHS, Betamax PAL and other formats require multible ADC channels for Video RF & HiFi audio (and Baseband or Linear audio) please look at the [Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod) & the new [MISRC](https://github.com/Stefan-Olt/MISRC/) for this.
 
-> [!WARNING]  
-> Currently the Windows application has potential for sample dropouts, only Linux/MacOS is recommended for high value capturing.
 
-
-# Docs 
+# Docs
 
 
 - [How to Order a Domesday Duplicator (DdD) for Dummies](https://github.com/harrypm/DomesdayDuplicator/wiki/How-To-Order)
@@ -68,7 +67,9 @@ All selected in this up position is 1111 or 2.02 Minimum Gain When dip’s 2-3-4
 
 The software is a GUI based capture tool, with a serial control interface for LaserDisc players.
 
-[Linux Install](https://github.com/simoninns/DomesdayDuplicator/wiki/User-Guide#installation) / [MacOS Builds](https://github.com/tzaeli/DomesdayDuplicator/releases) / [Windows Builds](https://github.com/vrunk11/DomesdayDuplicator/releases/tag/fix_1.1)
+[Linux Install](https://github.com/simoninns/DomesdayDuplicator/wiki/User-Guide#installation) / [MacOS Builds](https://github.com/tzaeli/DomesdayDuplicator/releases)
+
+[Windows Build](https://drive.google.com/file/d/10Hte6i0k5u6X9hX6CeV31xrPPbA5APJA/view?usp=drivesdk) / [Ubuntu 22.04 Build](https://drive.google.com/file/d/10G9mYrEjb5m0hoBVxnn7At4KffKn2gNZ/view?usp=drivesdk)
 
 
 <img src="assets/hardware/Domes-Day-Duplicator-Capture-App-Live-Capture.gif" width="400" height="">
