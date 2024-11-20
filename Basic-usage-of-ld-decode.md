@@ -1,19 +1,19 @@
 # Obtaining a LaserDisc RF sample
 
 
-Before you can decode anything with ld-decode, you will need something to decode.  There are a few choices; find someone awesome with a RF capture you desire and get a copy of it or use the [Domesday Duplicator](Domesday-Duplicator) or [CX Card](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) (along with a calibrated LaserDisc player) and capture your own, but there is also plenty of samples of the DD86 Discs on [The Internet Archive](https://github.com/happycube/ld-decode/wiki/Disc-images-to-download) & [The Community Shared Drive](https://drive.google.com/drive/u/1/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6) has samples of LaserDiscs and many other analogue formats.
+Before you can decode anything with ld-decode, you will need something to decode.  There are a few choices; find someone awesome with a RF capture you desire and get a copy of it or use the [Domesday Duplicator](Domesday-Duplicator) or [CX Card](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) (along with a calibrated LaserDisc player) and capture your own. Alternatively, there are also plenty of samples of the DD86 Discs on [The Internet Archive](https://github.com/happycube/ld-decode/wiki/Disc-images-to-download), and [The Community Shared Drive](https://drive.google.com/drive/u/1/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6) has samples of LaserDiscs and many other analogue formats.
 
 The resulting files can be the following:
 
 `.lds` - 10-bit Packed DdD Capture (compressible with ld-compress linux/windows scripts inside the github repo)
 
-`.ldf` - FLAC compressed 16-bit singed DdD capture
+`.ldf` - FLAC compressed 16-bit signed DdD capture
 
-`.raw` - 16-bit Singed RAW DdD capture
+`.raw` - 16-bit signed RAW DdD capture
 
-`.u8`  - 8-bit Unsinged CX Card (or other RF device) capture
+`.u8`  - 8-bit unsigned CX Card (or other RF device) capture
 
-`.u16` - 16-bit Unsinged CX Card (or other RF device) capture
+`.u16` - 16-bit unsigned CX Card (or other RF device) capture
 
 
 ## Inspecting a 10-bit packed Capture
@@ -62,7 +62,7 @@ The first step in the decoding process is the complicated (and time-consuming) p
 `.json` which is a metadata file (i.e. it describes the .tbc file to the rest of the wondrous tools in the ld-decode tool-chain)
 
 
-The other complex things ld-decode does are 'time-base correction' and 'framing' - and, as confusing as it sounds, 'framing' is actually about processing fields... As the disc spins, jitters and flies around merrily in a LaserDisc player, it's not very accurate about it. 
+The other complex things ld-decode does are 'time-base correction' and 'framing' - and, as confusing as it sounds, 'framing' is actually about processing fields: As the disc spins, jitters and flies around merrily in a LaserDisc player, it's not very accurate about it. 
 
 To remove all of these timing issues (which make the video go wibbily-wobbily) ld-decode picks up on the timing signals in the RF and stretches and contracts things to make everything look right.  As well as this time-base correction, all of the NTSC/PAL information is arranged into fields which then go to make up the frames (every frame has a first and second field which are interlaced to make a complete 'picture').
 
@@ -137,7 +137,7 @@ Windows:
 
 `-style fusion` is required for darkmode due to QT not automatically setting based off system setting on Windows and some Linux distros.
 
-ld-analyse is so awesome and provides so much good information, it needs it's [own wiki just to describe it](ld-analyse).
+ld-analyse is so awesome and provides so much good information, it needs its [own wiki just to describe it](ld-analyse).
 
 <img src="assets/ld-analyse-rev7/ld-analyse_Main_Window_DAR43.png" width="600" height="">
 
@@ -145,13 +145,13 @@ ld-analyse is so awesome and provides so much good information, it needs it's [o
 # Drop-out correction
 
 
-Every now and again there is a loss of RF from a LaserDisc, the signal goes 'poof!' for a very short period.  This is called a drop-out (so we get DO (Drop Out), DOD (Drop Out Detection) and DOC (Drop Out Correction)).  These appear as annoying black/white lines in the frames.  You can correct most of these dropouts using the following command:
+Every now and again there is a loss of RF from a LaserDisc, the signal goes 'poof!' for a very short period.  This is called a drop-out - hence the terms DO (Drop Out), DOD (Drop Out Detection) and DOC (Drop Out Correction).  These appear as annoying black/white lines in the frames.  You can correct most of these dropouts using the following command:
 
     ld-dropout-correct /my/outdisc/outputfile.tbc /my/outdisc/outputfile.doc.tbc
 
 Again, you can view the result of this correction in ld-analyse.
 
-As a special note (for all you Unix whizzkids) - ld-dropout-correct, ld-chroma-decoder (see below) and ffmpeg all support 'pipelining' so, if you know what you are doing, there is no need to create intermediate files as you go) and this was first automated with the vhs-decode scripts which today has ended up all rolled together in tbc-video-export the first 100% cross platform tool in the projects.
+As a special note (for all you Unix wiz-kids) - ld-dropout-correct, ld-chroma-decoder (see below) and ffmpeg all support 'pipelining' so, if you know what you are doing, there is no need to create intermediate files as you go) and this was first automated with the vhs-decode scripts which today has ended up all rolled together in tbc-video-export, the first 100% cross platform tool in the projects.
 
 
 # Dude, where's my colour?
