@@ -67,9 +67,11 @@ To update uninstall and re-install, there is also self-contained binaries for th
 ## Ubuntu 22.04 LTS
 
 
-To install ld-decode and the associated tools enter the following commands into a command terminal in the order shown (you will need root access to the machine via the sudo command to perform the installation):
+To install ld-decode's associated tools enter the following commands into a command terminal in the order shown (you will need root access to the machine via the sudo command to perform the installation):
 
-`sudo apt install python3-setuptools python3-numpy python3-scipy python3-matplotlib git qt5-qmake qtbase5-dev libqwt-qt5-dev libqt5svg5-dev libfftw3-dev python3-tk python3-numba libavformat-dev libavcodec-dev libavutil-dev ffmpeg openssl pv python3-distutils pkg-config cmake make`
+(note: previously this apt line included Python packages, but using system Python installs is now deprecated.)
+
+`sudo apt install git qt5-qmake qtbase5-dev libqwt-qt5-dev libqt5svg5-dev libfftw3-dev python3-tk libavformat-dev libavcodec-dev libavutil-dev ffmpeg openssl pv pkg-config cmake make`
 
 `mkdir ~/github`
 
@@ -91,14 +93,14 @@ The `make` stage will take the most time. You can speed this up considerably by 
 ## Python virtualenv installation
 
 
-(preliminary instructions, can run ld-decode itself, but not sure if every option works yet - Chad)
-
-An alternate installation route is to use a Python virtualenv.  One nice trick is that you can build a later version of Python (such as 3.11 on 22.04, and probably 3.10 on 20.04) and run python as built to make a venv without installing the python binaries themselves.
+To run ld-decode itself, you need to create a virtualenv (or similar) to run Python and ld-decode's dependancies.
 
 Once you have a Python you want to use, run:
 
 `python -mvenv $VIRTUALENV_DIR # ./ if a local copy`
+
 `source $VIRTUALENV_DIR/bin/activate # or windows equivalent`
+
 `pip install numpy numba scipy`
 
 Then go to your ld-decode directory, use source when needed, then run ld-decode normally.
