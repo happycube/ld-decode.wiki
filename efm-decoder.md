@@ -8,7 +8,7 @@ Compact disc digital audio system".
 
 [ECMA-130 Specification](https://ecma-international.org/publications-and-standards/standards/ecma-130/)
 
-The EFM decoder is split into a number of individual tools, each providing functionality at different layers of the decoding process.
+The EFM decoder is split into a number of individual tools, each providing functionality at different layers of the decoding process.  In addition, the suite of tools includes an F2 Section stacker that is capable of performing error correction at the F2 Frame level based on multiple EFM input images.
 
 # TL;DR - How do I get digital audio from Disney's Bambi?
 Assuming that you have decoded the LaserDisc using ld-decode (and you specified the output as bambi_1) you will have a EFM file called bambi_1.efm (for side 1).
