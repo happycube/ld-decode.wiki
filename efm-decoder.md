@@ -35,7 +35,7 @@ The decoding sequence is:
 * F2 Sections
 * F2 Section Correction
 
-# Command line
+## Command line
 ```
 Usage: efm-decoder-f2 [options] input output
 efm-decoder-f2 - EFM T-values to F2 Section decoder
@@ -74,7 +74,7 @@ The decoding sequence is:
 
 Note that the decoding from F2 to F1 includes the unscrambling and CIRC based error correction (known as C1 and C2 correction) according to ECMA-130 section 18.  Section metadata from the F2 sections is preserved by the F1 sections.
 
-# Command line
+## Command line
 ```
 Usage: efm-decoder-d24 [options] input output
 efm-decoder-d24 - EFM F2 Section to Data24 Section decoder
@@ -111,7 +111,7 @@ The decoding sequence is:
 
 Note that the silencing and concealment of corrupt samples is optional.  If a sample is corrupt the tool will look and see if the sample before and after is valid.  If valid the sample will be concealed with the average of the two valid samples.  If either the leading or trailing sample is corrupt, the tool will silence the sample with 0 amplitude.
 
-# Command line
+## Command line
 ```
 Usage: efm-decoder-audio [options] input output
 efm-decoder-audio - EFM Data24 to Audio decoder
@@ -138,14 +138,14 @@ Arguments:
   output                         Specify output wav file
 ```
 
-# Metadata format
+## Metadata format
 The metadata output is formatted as an Audacity label file and can be directly loaded into Audacity in order to annotate the WAV output.
 
 Note that the timestamps are in Audacity's millisecond time (with enough resolution to identify individual stereo-sample pairs at 44.1 KHz).  Timestamps in the label text are CDDA format (to match the decoding process output).
 
 Note: Track number metadata is only written if the track number changes
 
-## Example metadata
+### Example metadata
 The following shows an example of the metadata output:
 ```
 2038.365964	2038.366100	Silenced: 33:58:27
