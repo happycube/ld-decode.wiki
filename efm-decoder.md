@@ -15,9 +15,11 @@ Assuming that you have decoded the LaserDisc using ld-decode (and you specified 
 
 The following commands will decode into a 44.1KHz Stereo 16-bit wav file along with an Audacity label file (metadata) that can be used to understand the contents of the resulting audio:
 
-`efm-decoder-f2 ./bambi_1.efm ./bambi_1.f2s`
-`efm-decoder-d24 ./bambi_1.f2s ./bambi_1.d24`
-`efm-decoder-audio ./bambi_1.d24 ./bambi.wav --audacity-labels`
+```
+efm-decoder-f2 ./bambi_1.efm ./bambi_1.f2s
+efm-decoder-d24 ./bambi_1.f2s ./bambi_1.d24
+efm-decoder-audio ./bambi_1.d24 ./bambi.wav --audacity-labels
+```
 
 This process will leave you with two files, bambi_1.wav (which contains the audio) and bambi_1.txt (which contains the labels).
 
