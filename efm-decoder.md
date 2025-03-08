@@ -162,6 +162,112 @@ The following shows an example of the metadata output:
 175.346667	470.520000	Track: 02 [00:00:00-04:55:13]
 470.533333	736.786667	Track: 03 [00:00:00-04:26:19]
 ```
+# efm-decoder-data
+The efm-decoder-data tool takes Data24 sections as input (supplied by a tool such as efm-decoder-d24) and decodes them into ECMA-130 compliant data sectors.
+
+The output is a binary file that represents the original input data to the ECMA-130 encoding process (with the exception of unrecoverable errors).
+
+Note that Data24 sections contain 24x98 = 2352 bytes.  The Data24 sections are stripped of parity and other error correction data when converted into sectors.  Each sector therefore contains 2048 bytes of data (see ECMA-130 for details).  Any sector metadata is preserved and output in the metadata output file.
+
+The decoding sequence is:
+* Data24 Sections
+* Raw Sectors (2048 bytes per sector)
+* Sectors (after unscramble and error correction)
+* Binary data + metadata
+
+Note that the decoding process from Data24 to binary data includes RSPC error correction using Q and P parity according to ECMA-130 section 14.
+
+Note that the output of metadata is optional.
+
+## Command line
+```
+Usage: efm-decoder-data [options] input output
+efm-decoder-data - EFM Data24 to data decoder
+
+(c)2025 Simon Inns
+GPLv3 Open-Source - github: https://github.com/happycube/ld-decode
+
+Options:
+  -h, --help                      Displays help on commandline options.
+  --help-all                      Displays help including Qt specific options.
+  -v, --version                   Displays version information.
+  -d, --debug                     Show debug
+  -q, --quiet                     Suppress info and warning messages
+  --output-metadata               Output bad sector map metadata
+  --show-rawsector                Show Raw Sector frame data
+  --show-rawsector-debug          Show Data24 to raw sector decoding debug
+  --show-sector-debug             Show raw sector to sector decoding debug
+  --show-sector-correction-debug  Show sector correction decoding debug
+  --show-all-debug                Show all decoding debug
+
+Arguments:
+  input                           Specify input Data24 Section file
+  output                          Specify output data file
+```
+
+## Metadata format
+Format: Address
+
+Each address represents a 2048 byte sector.  Since error correction is performed on the whole sector there are no individual error/erasure flags; the resulting sector is either completely valid or invalid.  Only invalid sectors are written to the metadata.
+
+### Example metadata
+```
+28
+29
+30
+31
+32
+33
+34
+```
+# efm-stacker-f2
+The efm-stacker-f2 tool takes F2 section files (produced by efm-decoder-f2) and stacks them together.  The stacking process examines differences between the available F2 section sources and corrects based on a "most likely correct" voting system.  The more available sources, the more error-free the output.
+
+## Command line
+```
+Usage: efm-stacker-f2 [options] inputs output
+efm-stacker-f2 - EFM F2 Section stacker
+
+(c)2025 Simon Inns
+GPLv3 Open-Source - github: https://github.com/happycube/ld-decode
+
+Options:
+  -h, --help     Displays help on commandline options.
+  --help-all     Displays help including Qt specific options.
+  -v, --version  Displays version information.
+  -d, --debug    Show debug
+  -q, --quiet    Suppress info and warning messages
+
+Arguments:
+  inputs         Specify input F2 section files
+  output         Specify output F2 section file
+```
+
+## Example usage
+`./efm-stacker-f2 --debug ../efm-decoder-f2/DS2_NatA_PP.f2s ../efm-decoder-f2/DS4_NatA_PP.f2s ../efm-decoder-f2/DS6_NatA_PP.f2s ../efm-decoder-f2/DS7_NatA_PP.f2s ../efm-decoder-f2/DS8_NatA_PP.f2s ../efm-decoder-f2/DS10_NatA_PP.f2s ./DSstacked_NatA_PP.f2s`
+
+# vfs-verifier
+The VFS verifier is a specific testing tool for BBC Domesday AIV data images produced by EFM decoding.  The VFS verifier takes the output from the efm-decoder-data tool and the valid sector metadata and attempts to read the underlying VFS file structure within the data.  By reading the VFS structure the tool can work out where the actual VFS file data is in the EFM image.  This is compared to the EFM valid sector metadata to verify that all required data for the VFS image is valid in the resulting data output file.
+
+## Command line
+```
+Usage: vfs-verifier [options] input bad-sector-map
+vfs-verifier - Acorn VFS (Domesday) image verifier
+
+(c)2025 Simon Inns
+GPLv3 Open-Source - github: https://github.com/happycube/ld-decode
+
+Options:
+  -h, --help     Displays help on commandline options.
+  --help-all     Displays help including Qt specific options.
+  -v, --version  Displays version information.
+  -d, --debug    Show debug
+  -q, --quiet    Suppress info and warning messages
+
+Arguments:
+  input          Specify input EFM file
+  bad-sector-map Specify bad sector map metadata file
+```
 
 # EFM data structure
 In order to understand the EFM decoding it is necessary to understand the underlying structure of the EFM data.  The various EFM data types are as follows:
