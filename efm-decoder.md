@@ -18,7 +18,7 @@ The following commands will decode into a 44.1KHz Stereo 16-bit wav file along w
 ```
 efm-decoder-f2 ./bambi_1.efm ./bambi_1.f2s
 efm-decoder-d24 ./bambi_1.f2s ./bambi_1.d24
-efm-decoder-audio ./bambi_1.d24 ./bambi.wav --audacity-labels
+efm-decoder-audio ./bambi_1.d24 ./bambi.wav --audacity-labels --zero-pad
 ```
 
 This process will leave you with two files, bambi_1.wav (which contains the audio) and bambi_1.txt (which contains the labels).
