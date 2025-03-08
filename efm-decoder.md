@@ -23,6 +23,146 @@ efm-decoder-audio ./bambi_1.d24 ./bambi.wav --audacity-labels
 
 This process will leave you with two files, bambi_1.wav (which contains the audio) and bambi_1.txt (which contains the labels).
 
+# efm-decoder-f2
+The efm-decoder-f2 tool takes T-values as input (supplied by a tool such as ld-decode) and decodes them into F2 sections.  Each section contains 98 F2 frames.
+
+Note that the reason for 'sections' of 98 frames is due to the ECMA-130 requirements around metadata (which contains addressing information in the form of time-stamps).  The resolution of the time stamps is 1/75th of a second as the q-channel metadata repeats every 98 frames.  So each section contains 98 frames with the same Q and P channel metadata.  Correction of frame order at a higher resolution isn't possible due to the lack of addressing resolution.
+
+The decoding sequence is:
+* T-values
+* Channel frames
+* F3 Frames
+* F2 Sections
+* F2 Section Correction
+
+# Command line
+```
+Usage: efm-decoder-f2 [options] input output
+efm-decoder-f2 - EFM T-values to F2 Section decoder
+
+(c)2025 Simon Inns
+GPLv3 Open-Source - github: https://github.com/happycube/ld-decode
+
+Options:
+  -h, --help               Displays help on commandline options.
+  --help-all               Displays help including Qt specific options.
+  -v, --version            Displays version information.
+  -d, --debug              Show debug
+  -q, --quiet              Suppress info and warning messages
+  --show-f3                Show F3 frame data
+  --show-f2                Show F2 frame data
+  --show-tvalues-debug     Show T-values to channel decoding debug
+  --show-channel-debug     Show channel to F3 decoding debug
+  --show-f3-debug          Show F3 to F2 section decoding debug
+  --show-f2-correct-debug  Show F2 section correction debug
+  --show-all-debug         Show all debug
+
+Arguments:
+  input                    Specify input EFM file
+  output                   Specify output F2 section file
+```
+
+# efm-decoder-d24
+The efm-decoder-d24 tool takes F2 sections as input (supplied by a tool such as efm-decoder-f2) and decodes them into Data24 sections.  Each section contains 98 frames.
+
+Note that Data24 sections are almost identical to F1 Frames (as defined by ECMA-130) except the byte order of the F1 Frame has been corrected (see clause 16 of ECMA-130).  The reason for this extra data type is that Data24 frames can either be interpreted as audio (in accordance to IEC 60908-1999) or as sector-based data (in accordance to ECMA-130). So an intermediate type is required to support both possibilities.
+
+The decoding sequence is:
+* F2 Sections
+* F1 Sections
+* Data24 Sections
+
+Note that the decoding from F2 to F1 includes the unscrambling and CIRC based error correction (known as C1 and C2 correction) according to ECMA-130 section 18.  Section metadata from the F2 sections is preserved by the F1 sections.
+
+# Command line
+```
+Usage: efm-decoder-d24 [options] input output
+efm-decoder-d24 - EFM F2 Section to Data24 Section decoder
+
+(c)2025 Simon Inns
+GPLv3 Open-Source - github: https://github.com/happycube/ld-decode
+
+Options:
+  -h, --help        Displays help on commandline options.
+  --help-all        Displays help including Qt specific options.
+  -v, --version     Displays version information.
+  -d, --debug       Show debug
+  -q, --quiet       Suppress info and warning messages
+  --show-f1         Show F1 frame data
+  --show-data24     Show Data24 frame data
+  --show-f2-debug   Show F2 to F1 decoding debug
+  --show-f1-debug   Show F1 to Data24 decoding debug
+  --show-all-debug  Show all debug options
+
+Arguments:
+  input             Specify input F2 Section file
+  output            Specify output Data24 Section file
+```
+# efm-decoder-audio
+The efm-decoder-audio tool takes Data24 sections as input (supplied by a tool such as efm-decoder-d24) and decodes them into wav-format audio as well as metadata.
+
+Note that wav files do not contain any detailed metadata, so the efm-decoder-audio tool produces a separate CSV file containing the information provided by the q-channel addressing information.  In addition, the CSV file contains the locations of any errors or erasures (missing samples) which have been silenced or concealed by the decoding process.
+
+Note that, in accordance with IEC 60908-1999, the output wav format is 16-bit signed integer stereo at a sampling rate of 44.1KHz.  The tool includes a standard wav format header in the output to allow tools such as Audacity to correctly interpret the format automatically.
+
+The decoding sequence is:
+* Data24 Sections
+* 16-bit WAV audio
+
+Note that the silencing and concealment of corrupt samples is optional.  If a sample is corrupt the tool will look and see if the sample before and after is valid.  If valid the sample will be concealed with the average of the two valid samples.  If either the leading or trailing sample is corrupt, the tool will silence the sample with 0 amplitude.
+
+# Command line
+```
+Usage: efm-decoder-audio [options] input output
+efm-decoder-audio - EFM Data24 to Audio decoder
+
+(c)2025 Simon Inns
+GPLv3 Open-Source - github: https://github.com/happycube/ld-decode
+
+Options:
+  -h, --help                     Displays help on commandline options.
+  --help-all                     Displays help including Qt specific options.
+  -v, --version                  Displays version information.
+  -d, --debug                    Show debug
+  -q, --quiet                    Suppress info and warning messages
+  --audacity-labels              Output WAV metadata as Audacity labels
+  --no-audio-concealment         Do not conceal errors in the audio data
+  --zero-pad                     Zero pad the audio data from 00:00:00
+  --show-audio                   Show Audio frame data
+  --show-audio-debug             Show Data24 to audio decoding debug
+  --show-audio-correction-debug  Show Audio correction debug
+  --show-all-debug               Show all decoding debug
+
+Arguments:
+  input                          Specify input Data24 Section file
+  output                         Specify output wav file
+```
+
+# Metadata format
+The metadata output is formatted as an Audacity label file and can be directly loaded into Audacity in order to annotate the WAV output.
+
+Note that the timestamps are in Audacity's millisecond time (with enough resolution to identify individual stereo-sample pairs at 44.1 KHz).  Timestamps in the label text are CDDA format (to match the decoding process output).
+
+Note: Track number metadata is only written if the track number changes
+
+## Example metadata
+The following shows an example of the metadata output:
+```
+2038.365964	2038.366100	Silenced: 33:58:27
+2038.366281	2038.366281	Concealed: 33:58:27
+2038.366327	2038.366327	Concealed: 33:58:27
+2038.366372	2038.366372	Concealed: 33:58:27
+2038.366531	2038.366531	Concealed: 33:58:27
+2038.366576	2038.366576	Concealed: 33:58:27
+2038.366621	2038.366621	Concealed: 33:58:27
+2038.366825	2038.366825	Concealed: 33:58:27
+2038.366871	2038.366871	Concealed: 33:58:27
+2038.366916	2038.366916	Concealed: 33:58:27
+0.000000	175.333333	Track: 01 [00:00:00-02:53:25]
+175.346667	470.520000	Track: 02 [00:00:00-04:55:13]
+470.533333	736.786667	Track: 03 [00:00:00-04:26:19]
+```
+
 # EFM data structure
 In order to understand the EFM decoding it is necessary to understand the underlying structure of the EFM data.  The various EFM data types are as follows:
 
