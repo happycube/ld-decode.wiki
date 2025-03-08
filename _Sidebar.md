@@ -47,6 +47,7 @@
 - [ld-process-vits](ld-process-vits)
 - [ld-lds-converter](ld-lds-converter)
 - [ld-chroma-encoder](ld-chroma-encoder)
+- [efm-decoder](efm-decoder)
 
 ## Scripts
 
