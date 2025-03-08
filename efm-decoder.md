@@ -99,31 +99,31 @@ A Sync Header shall be the following sequence of 24 Channel bits:
 ### Merging Channel bits
 Merging Channel bits are sequences of three Channel bits set according to ECMA-130 annex E and inserted between the bytes of 14 Channel bits as well as between the Sync Header and the adjacent bytes of 14 Channel bits.
 
-# F2 Frame Sections
+## F2 Frame Sections
 The result of decoding 98 F3 Frames (along with the associated subcode data) produces an F2 Frame Section (containing 98 F2 Frames).  F2 Frames also contain CIRC parity data allowing basic error correction (and detection) to be performed.
 
-# F1 Frame Sections
+## F1 Frame Sections
 Once an F2 Frame has passed through error correction (as well as delay-lines and interleaving, etc) the parity data is stripped leaving an F1 Frame Section that contains 98 F1 Frame (of 24 bytes each) and the associated subcode metadata.  In accordance to the ECMA-130 spec, all F1 frames have the byte order reversed.
 
-# Data24
+## Data24
 When handing raw data (such as input data or input WAV data) the tools use data24 to represent chunks of data. The reason for this is that F1 Frames take 24 bytes as input, so the data24 is a convenient way of handling incoming data. Data24 is not part of the ECMA-130 definitions.  Data24 sections consist of 98 data24 frames.  A Data24 frame is basically an F1 Frame with the byte order of the data corrected.
 
 Note: data24 * 98 frames represents 1/75th of a second 
 
-# Sections of 98 frames
+## Sections of 98 frames
 A section is a group of 98 F2 Frames representing 1/75th of a second of user-data (audio or other data) or a lead-in/lead-out section.
 
 Each section has 98 bytes of subcode data (one byte per F2 Frame).
 
 These requirements mean you need a minimum of 98 F2 Frames in order to produce an F3 Frame (or vice-versa, 98 F3 Frames in order to produce subcode data).
 
-## Why 98 Frames per Section?
-### IEC Sample requirements:
+### Why 98 Frames per Section?
+#### IEC Sample requirements:
 1. **Sample Rate**: 44.1 kHz = 44,100 samples per second (per channel)
 2. **Bit Depth**: 16 bits = 2 bytes (per sample)
 3. **Channels**: Stereo = 2 channels
 
-### Calculation:
+#### Calculation:
 - Data per sample = 2 bytes
 - Data per second per channel = 44,100 samples/second} * 2 bytes/sample = 88,200 bytes/second
 - Total data for stereo = 88,200 bytes/second * 2 channels = 176,400 bytes/second
