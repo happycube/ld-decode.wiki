@@ -81,6 +81,8 @@ To install ld-decode's associated tools enter the following commands into a comm
 
 `cd ~/github/ld-decode`
 
+`git submodule update --init`
+
 `cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo .`
 
 `make`
