@@ -91,6 +91,25 @@ To install ld-decode's associated tools enter the following commands into a comm
 
 The `make` stage will take the most time. You can speed this up considerably by giving a `-j` argument to parallelise the build (e.g. `make -j8` to use 8 CPU cores).
 
+## Ubuntu 25.04
+
+`sudo apt install git qt5-qmake qtbase5-dev libqwt-qt5-dev libqt5svg5-dev libfftw3-dev python3-tk libavformat-dev libavcodec-dev libavutil-dev ffmpeg openssl pv pkg-config cmake make python3-setuptools`
+
+`mkdir ~/github`
+
+`cd ~/github`
+
+`git clone https://github.com/happycube/ld-decode`
+
+`cd ~/github/ld-decode`
+
+`git submodule update --init`
+
+`cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo .`
+
+`make`
+
+`sudo make install`
 
 ## Python virtualenv installation
 
