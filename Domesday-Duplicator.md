@@ -4,31 +4,28 @@
 <img src="assets/hardware/Domes-Day-Duplicator-Rev3-Trasparent-ver-harrypm.png" width="400" height="">
 
 
-The Domesday Duplicator is a USB 3.0 hardware solution for capturing LaserDisc RF at 40msps 10-bit.
+The Domesday Duplicator (DdD) is a USB 3.0 hardware solution originally built for capturing LaserDiscs RF at 40msps 10-bit.
 
 > [!CAUTION]
 > - The DdD is also suitable for use capturing many other single channel FM RF based formats, such as Video8/Hi8 & Betamax NTSC.
 > 
-> - However VHS, Betamax PAL and other formats require multible ADC channels for Video RF & HiFi audio (Also Baseband or Linear audio) please look at the [Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod) & the new [MISRC](https://github.com/Stefan-Olt/MISRC/) for this.
+> - However VHS, Betamax PAL and other formats require multible ADC channels for Video RF & HiFi audio (Also Baseband or Linear audio) please look at the [Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod) & the new [MISRC](https://github.com/Stefan-Olt/MISRC/) for this as the DdD only has a single ADC channel.
 
 
 # Docs
 
+- [How to Order a Domesday Duplicator (DdD) for Dummies](https://github.com/simoninns/DomesdayDuplicator/wiki/How-To-Order)
 
-- [How to Order a Domesday Duplicator (DdD) for Dummies](https://github.com/harrypm/DomesdayDuplicator/wiki/How-To-Order)
-
-- [Harry's Current Cross-platform Usage Docs](https://github.com/harrypm/DomesdayDuplicator#domesday-duplicator-ddd-with-docs-version)
+- [Primary Usage Docs](https://github.com/simoninns/DomesdayDuplicator/wiki/)
 
 - [Windows 10 v2.0 Firmware Package](https://drive.google.com/file/d/1rqnqQy7h8KjSP-bJ-Y6uXyeQgXAMRrB6/view?usp=sharing)
 
 - [Windows 10 Firmware & USB Driver Setup](https://docs.google.com/document/d/1j9QM5dFXIgRhrnFb7q1N1S557zTegOVq0JKApvoDmdE/)
 
-- [Simons Original DdD Wiki - Hardware & Software Development](https://github.com/simoninns/DomesdayDuplicator/wiki)
-
 - [FLAC RF Data Compression Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Compression-&-Decompression-Guide)
 
 
-Its documentation originally lived on [Domesday86.com project pages](https://www.domesday86.com/?page_id=978) but is now moved entirely onto GitHub.
+The DdD documentation originally lived on [Domesday86.com project pages](https://www.domesday86.com/?page_id=978) but is now moved entirely onto GitHub.
 
 
 ## Physical Gain Control 
@@ -67,7 +64,7 @@ All selected in this up position is 1111 or 2.02 Minimum Gain When dip’s 2-3-4
 
 The software is a GUI based capture tool, with a serial control interface for LaserDisc players.
 
-[Linux Install](https://github.com/simoninns/DomesdayDuplicator/wiki/User-Guide#installation) / [MacOS Builds](https://github.com/tzaeli/DomesdayDuplicator/releases)
+[Linux Install](https://github.com/simoninns/DomesdayDuplicator/wiki/User-Guide#installation) / [MacOS Builds](https://github.com/simoninns/DomesdayDuplicator/wiki/User-Guide#installation))
 
 [Windows Build](https://drive.google.com/file/d/10Hte6i0k5u6X9hX6CeV31xrPPbA5APJA/view?usp=drivesdk) / [Ubuntu 22.04 Build](https://drive.google.com/file/d/10G9mYrEjb5m0hoBVxnn7At4KffKn2gNZ/view?usp=drivesdk)
 
@@ -151,3 +148,6 @@ If you get `Segmentation fault (core dumped)` try using:
 Desktop File (App Icon Fix)
 
     desktop-file-install
+
+
+# Page End
