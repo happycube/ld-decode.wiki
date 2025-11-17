@@ -126,6 +126,77 @@ Once you have a Python you want to use, run:
 
 Then go to your ld-decode directory, use source when needed, then run ld-decode normally.
 
+## Fedora 43 installation
+
+### Install required DNF packages
+```
+sudo dnf install -y \
+  qt5-qtbase-devel \
+  qt5-qtsvg-devel \
+  qwt-qt5-devel \
+  fftw-devel \
+  python3-tkinter \
+  ffmpeg \
+  ffmpeg-free-devel \
+  libavformat-free-devel \
+  libavcodec-free-devel \
+  libavutil-free-devel \
+  openssl-devel \
+  pv \
+  pkgconf-pkg-config \
+  cmake \
+  make \
+  python3-setuptools
+```
+
+### Install required Python version (3.12)
+```
+sudo dnf install python3.12 python3.12-devel python3.12-libs
+```
+
+### Set up a Python virtual environment
+
+#### Set VDIR to your target directory
+```
+export VDIR=~/venvs/ld-decode-venv
+```
+
+#### Create a Python 3.12 venv
+```
+python3.12 -m venv "$VDIR"
+source "$VDIR/bin/activate"
+python -m pip install -U pip setuptools wheel
+```
+
+#### Clone ld-decode and install ld-decode into the venv
+```
+cd $VDIR
+git clone https://github.com/happycube/ld-decode.git
+cd ld-decode
+git submodule update --init
+pip install -e .
+pip install numba numpy scipy
+````
+
+### Build ld-decode
+```
+cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo .
+make -j8
+sudo make install
+```
+
+### Notes
+To leave the venv type the following command:
+```
+deactivate
+```
+
+You will need to join the virtual environment before running any python-based ld-decode applications:
+```
+export VDIR=~/venvs/ld-decode-venv
+source "$VDIR/bin/activate"
+```
+
 
 # Post-installation
 
