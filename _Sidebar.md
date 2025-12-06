@@ -2,12 +2,9 @@
 
 ## Installation
 
-- [Release highlights](Release-Highlights)
-
 - <img src="https://github.com/harrypm/vhs-decode/assets/56382624/a46c6dc3-938b-415b-b86d-909c8815cf44" width="15" height="">  [Linux](Installation)
 - <img src="https://github.com/harrypm/vhs-decode/assets/56382624/ab2bf79c-22b6-4b82-87f4-31982be47dc8" width="15" height="">  [Windows](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
 - <img src="https://github.com/harrypm/vhs-decode/assets/56382624/d91c60fb-da05-4112-8b1a-ba2d4181f32e" width="15" height="">  [MacOS](https://github.com/oyvindln/vhs-decode/wiki/MacOS-Build)
-
 
 ## The Decode Family
 
@@ -31,6 +28,7 @@
 - [NTSC decode guide](Creating-video-from-NTSC-decodes)
 - [Working with multiple discs](Working-with-multiple-discs)
 - [Working with subtitles](Working-with-subtitles)
+- [Archiving LaserActive Discs](https://techdocs.exodusemulator.com/Console/PioneerLaserActive/Archiving.html)
 - [Disc images to download](Disc-images-to-download)
 
 ## Tools
@@ -75,3 +73,4 @@
 - [Vapoursynth median stacking guide](TBC-median-stacking-guide)
 - [Tony's GNU Radio Scripts](https://github.com/tandersn/GNRC-Flowgraphs/wiki)
 - [Tony's GNU Tools](https://github.com/tandersn/GNRC-Flowgraphs)
+- [Release highlights](Release-Highlights)

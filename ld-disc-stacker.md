@@ -17,20 +17,21 @@ Options:
   -?, -h, --help                    Displays help on commandline options.
   --help-mode                       Show info about stacking mode
   -V, --verbose                     Show more info during stacking
-  --input-json <filename>           Specify the input JSON file for the first
-                                    input file (default input.json)
-  --output-json <filename>          Specify the output JSON file (default
-                                    output.json)
+  --input-metadata <filename>       Specify the input metadata file for the
+                                    first input file (default input.db)
+  --output-metadata <filename>      Specify the output metadata file (default
+                                    output.db)
   -r, --reverse                     Reverse the field order to second/first
                                     (default first/second)
   -t, --threads <number>            Specify the number of concurrent threads
                                     (default is the number of logical CPUs)
   -m, --mode <number>               Specify the stacking mode to use (default
-                                    is 3) 0 = mean / 1 = median / 2 = smart mean
-                                    / 3 = smart neighbor / 4 = neighbor
+                                    is Auto) -1 = auto / 0 = mean / 1 = median /
+                                    2 = smart mean / 3 = smart neighbor / 4 =
+                                    neighbor
   --st, --smart-threshold <number>  Specify the range of value in 8 bit (0~128)
                                     for selecting sample where the distance to
-                                    the median didnt exceed the selected value
+                                    the median didn't exceed the selected value
                                     for applying mean (default is 15)
   --no-diffdod                      Do not use differential dropout detection
                                     on low source pixels
@@ -50,20 +51,20 @@ Arguments:
 
 --help-mode:
 
-(0) mean            : average all samples not marked as dropouts using mean
+    (-1) auto            : select mode depending on the number off frame available (2f: mean, 3~4f: smart mean, 5+f: smart-neighbor)
 
-(1) median          : find the median from samples not marked as dropout
+    (0) mean            : average all samples not marked as dropouts using mean
 
-(2) smart mean      : find the median from samples not marked as dropout then average
-                      all value within (median + smartThreshold) or (median - smart Threshold)
-                      using mean
+    (1) median          : find the median from samples not marked as dropout
 
-(3) smart neighbor  : find the median for every surroundings pixel not marked as dropout then find the closest sample to the surrounding median value for each neighbor
-                      then take the closest value to the median of the current sample from the different closest value found
-                      then average all value within (selectedSample + smartThreshold) or (selectedSample - smart threshold) using mean
-                      when only 2 sources are available, it take the closest sample to the neighbor
+    (2) smart mean      : find the median from samples not marked as dropout then average all value within (median + smartThreshold) or (median - smart Threshold) using mean
 
-(4) neighbor        : find the median for every surroundings pixel not marked as dropout then find the closest sample to the surrounding median value for each neighbor
-                      then take the closest value to the median of the current sample from the different closest value found then average the selected sample with the median
-                      when only 2 sources are available, it take the closest sample to the neighbor
+    (3) smart neighbor  : find the median for every surroundings pixel not marked as dropout then find the closest sample to the surrounding median value for each neighbor
+                          then take the closest value to the median of the current sample from the different closest value found
+                          then average all value within (selectedSample + smartThreshold) or (selectedSample - smart threshold) using mean
+                          when only 2 sources are available, it take the closest sample to the neighbor
+
+    (4) neighbor        : find the median for every surroundings pixel not marked as dropout then find the closest sample to the surrounding median value for each neighbor
+                          then take the closest value to the median of the current sample from the different closest value found then average the selected sample with the median
+                          when only 2 sources are available, it take the closest sample to the neighbor
 ```
