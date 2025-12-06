@@ -13,10 +13,12 @@ Syntax:
 > This is mostly automated with FFmpeg profiles today with [tbc-video-export](https://github.com/JuniorIsAJitterbug/tbc-video-export#readme).
 
 
-## Example:
+## Direct Command Example:
 
 
-TBC --> Chroma-Decoder y4m --> Pipe | --> FFmpeg --> V210 4:2:2 Uncompressed in the QuickTime MOV container.
+`.tbc` --> Chroma-Decoder y4m --> Pipe | --> FFmpeg --> V210 4:2:2 Uncompressed in the QuickTime MOV container.
+
+--------------
 
 NTSC
 
@@ -29,6 +31,8 @@ PAL
 
 ## Example with full vertical VBI data:
 
+
+--------------------
 
 Y4M Only.
 
@@ -46,10 +50,151 @@ PAL
 
 Most options have a corresponding setting in ld-analyse's 'Chroma decoder configuration' window so you can experiment with them interactively there. For more information, see the [ld-analyse manual](https://github.com/happycube/ld-decode/wiki/ld-analyse#chroma-decoder-configuration).
 
-The `mono` filter isn't available in ld-analyse. It treats the whole signal as luma, so it's the best choice when you know that the input video doesn't contain any colour information (e.g. black-and-white films).
+The `mono` filter treats the whole signal as luma, so it's the best choice when you know that the input video doesn't contain any colour information (e.g. black-and-white films).
+
+
+# Output Framing Control
+
+
+### First Active Field Line
+
+
+`--first-active-field-line int`, `--ffll int`  
+
+The first visible line of a field.  
+
+Ranges:
+
+| Format | Range   | Default |
+| ------ | ------- | ------- |
+| NTSC   | 1 - 259 | 20      |
+| PAL    | 2 - 308 | 22      |
+
+
+### Last Active Field Line
+
+
+`--last-active-field-line int`, `--lfll int`  
+
+The last visible line of a field.  
+
+Ranges:
+
+| Format | Range   | Default |
+| ------ | ------- | ------- |
+| NTSC   | 1 - 259 | 259     |
+| PAL    | 2 - 308 | 308     |
+
+
+### First Active Frame Line
+
+
+`--first-active-frame-line int`, `--ffrl int`  
+
+The first visible line of a field.  
+
+Ranges:
+
+| Format | Range   | Default |
+| ------ | ------- | ------- |
+| NTSC   | 1 - 525 | 40      |
+| PAL    | 2 - 620 | 44      |
+
+
+### Last Active Frame Line
+
+
+`--last-active-frame-line int`, `--lfrl int`  
+
+The last visible line of a field.  
+
+
+Ranges:
+
+| Format | Range   | Default |
+| ------ | ------- | ------- |
+| NTSC   | 1 - 525 | 525     |
+| PAL    | 2 - 620 | 620     |
+
+
+# Chroma Decoding Control
+
+
+### Luma Decoder
+
+
+`--chroma-decoder-luma decoder`  
+
+Chroma decoder to use for the luma instance.
+
+
+>[!CAUTION]
+> It is unlikely you need to adjust this.  
+
+Available decoders:
+
+| Format | Decoder         | Default |
+| ------ | --------------- | ------- |
+| B/W    | `MONO`          | LUMA    |
+| PAL    | `PAL2D`         |         |
+| PAL    | `TRANSFORM2D`   |         |
+| PAL    | `TRANSFORM3D`   |         |
+| NTSC   | `NTSC1D`        |         |
+| NTSC   | `NTSC2D`        |         |
+| NTSC   | `NTSC3D`        |         |
+| NTSC   | `NTSC3DNOADAPT` |         |
+
+
+### Chroma Decoder
+
+
+`--chroma-decoder decoder`  
+
+Chroma decoder to use.  
+
+Available decoders:
+
+| Format | Decoder         | Default     |
+| ------ | --------------- | ----------- |
+| B/W    | `MONO`          | LUMA        |
+| PAL    | `PAL2D`         | PAL/PAL-M   |
+| PAL    | `TRANSFORM2D`   |             |
+| PAL    | `TRANSFORM3D`   | PAL CVBS/LD |
+| NTSC   | `NTSC1D`        |             |
+| NTSC   | `NTSC2D`        | NTSC        |
+| NTSC   | `NTSC3D`        | NTSC CVBS   |
+| NTSC   | `NTSC3DNOADAPT` |             |
+
+
+### Chroma Gain
+
+
+`--chroma-gain 0`  
+
+Gain factor applied to chroma components normally you will not adjust this over `1~3` in value. 
+
+### Chroma Phase
+
+
+`--chroma-phase float`  
+
+Phase rotation applied to chroma components (degrees `0~360`).
+
+
+### Luma NR
+
+
+`--luma-nr float`  
+
+Luma noise reduction level in dB.  
+
+>[!CAUTION]
+> It is unlikely you need to adjust this.  
+> We recommend applying noise reduction in post via avisynth. vapoursynth or tools like Resolve. 
 
 
 # Help Page
+
 
 ```
 Options:
