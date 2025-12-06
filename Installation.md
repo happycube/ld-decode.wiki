@@ -5,10 +5,10 @@ ld-decode and the various included tools are designed for (and tested on) Ubuntu
 
 It is possible to compile and run ld-decode in other Linux environments however this is not regularly tested by the projects. But do read the [Linux Compatability Doc](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ/edit).
 
-For first-time users using a self contained combined build will be the most simple, just like installing or deploying any outher piece of portable software this maintained from the [vhs-decode repository](https://github.com/oyvindln/vhs-decode#installation-on-linux-ubuntudebian-based) witch also contains hifi-decode and a cross code developed composite decoder cvbs-decode.
+For first-time users using a self contained combined build will be the most simple, just like installing or deploying any outher piece of portable software this maintained from the [vhs-decode repository](https://github.com/oyvindln/vhs-decode/releases) witch also contains hifi-decode and a cross code developed composite decoder cvbs-decode.
 
 
-## Self Contained Builds
+### Self Contained Builds
 
 
 - [Linux Builds](https://github.com/oyvindln/vhs-decode/wiki/Linux-Build)
@@ -21,13 +21,13 @@ For first-time users using a self contained combined build will be the most simp
 # System requirements
 
 
-ld-decode performs complex mathematics on huge datasets and therefore requires a fairly high-end PC for any expiedent use, with AVX2 support notably helpful.  
+ld-decode performs complex mathematics on huge datasets and therefore requires a fairly high-end PC for any expedient use, with AVX2 support notably helpful.  
 
 A Haswell (or newer) i9/i7 or Ryzen with 16-64Gb of RAM and 2TB of soild state & 8TB of hard-drive storage is recommended, however the minimum requirements are a Sandy Bridge i5 with 8Gb RAM and 512Gb of hard-drive.
 
 Blu-Ray BDXL Optical discs 100-128GB (M-Disc/DataLifePlus) and LTO5 tapes can be recommended as relatively affordable long term archival storage formats. 
 
-Decoding in simple terms is single core bias, so faster higher speed intergrated CPUs like those found in the Apple M1 Max, and AMDs x3D line and newer are todays fastest chips, the decoders today wont be more efficent past 6 threads. (excluding the chroma-decoder and hifi-decode)
+Decoding in simple terms is single core bias, so faster higher speed intergrated CPUs like those found in the Apple M1 Max, and AMDs x3D line and newer are today's fastest chips, the decoders today wont be more efficient past 6 threads. (excluding the chroma-decoder and hifi-decode)
 
 
 # Dedicated Install
@@ -46,7 +46,7 @@ Before attempting to directly install and deploy ld-decode ensure you have a san
 
 Use the following commands to ensure you have the latest software packages:
 
-`sudo apt update; sudo apt upgrade`
+    sudo apt update; sudo apt upgrade
 
 `SoX` can also be quite useful to install for use with scripts and secondary tools. 
 
@@ -71,45 +71,59 @@ To install ld-decode's associated tools enter the following commands into a comm
 
 (note: previously this apt line included Python packages, but using system Python installs is now deprecated.)
 
-`sudo apt install git qt5-qmake qtbase5-dev libqwt-qt5-dev libqt5svg5-dev libfftw3-dev python3-tk libavformat-dev libavcodec-dev libavutil-dev ffmpeg openssl pv pkg-config cmake make`
+    sudo apt install git qt5-qmake qtbase5-dev libqwt-qt5-dev libqt5svg5-dev libfftw3-dev python3-tk libavformat-dev libavcodec-dev libavutil-dev ffmpeg openssl pv pkg-config cmake make
 
-`mkdir ~/github`
+Download the soruce repository
 
-`cd ~/github`
+    git clone https://github.com/happycube/ld-decode ld-decode
 
-`git clone https://github.com/happycube/ld-decode`
+-----
 
-`cd ~/github/ld-decode`
+    git submodule update --init
 
-`git submodule update --init`
+Configure cmake for building
 
-`cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo .`
+    cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo .`
 
-`make`
+----- 
 
-`sudo make install`
+    make
+
+-----
+
+    sudo make install
+
 
 The `make` stage will take the most time. You can speed this up considerably by giving a `-j` argument to parallelise the build (e.g. `make -j8` to use 8 CPU cores).
 
+
 ## Ubuntu 25.04
 
-`sudo apt install git qt5-qmake qtbase5-dev libqwt-qt5-dev libqt5svg5-dev libfftw3-dev python3-tk libavformat-dev libavcodec-dev libavutil-dev ffmpeg openssl pv pkg-config cmake make python3-setuptools`
 
-`mkdir ~/github`
+First install dependencies 
 
-`cd ~/github`
+    sudo apt install git qt5-qmake qtbase5-dev libqwt-qt5-dev libqt5svg5-dev libfftw3-dev python3-tk libavformat-dev libavcodec-dev libavutil-dev ffmpeg openssl pv pkg-config cmake make python3-setuptools
 
-`git clone https://github.com/happycube/ld-decode`
+Go to the directory you wish to insall ld-decode into normally username/home
 
-`cd ~/github/ld-decode`
+    git clone https://github.com/happycube/ld-decode ld-decode
 
-`git submodule update --init`
+-----
 
-`cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo .`
+    git submodule update --init
 
-`make`
+-----
 
-`sudo make install`
+    cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo .`
+
+----- 
+
+    make
+
+-----
+
+    sudo make install
+
 
 ## Python virtualenv installation
 
@@ -118,11 +132,16 @@ To run ld-decode itself, you need to create a virtualenv (or similar) to run Pyt
 
 Once you have a Python you want to use, run:
 
-`python -mvenv $VIRTUALENV_DIR # ./ if a local copy`
 
-`source $VIRTUALENV_DIR/bin/activate # or windows equivalent`
+    python -mvenv $VIRTUALENV_DIR # ./ if a local copy`
 
-`pip install numpy numba scipy`
+-----
+
+    source $VIRTUALENV_DIR/bin/activate # or windows equivalent`
+
+-----
+
+    install numpy numba scipy
 
 Then go to your ld-decode directory, use source when needed, then run ld-decode normally.
 
@@ -138,21 +157,29 @@ For basic use instructions please see the [basic usage](Basic-usage-of-ld-decode
 
 In order to upgrade your source tree to the latest code from the 'master' branch, issue the following commands:
 
-`cd ~/github/ld-decode`
+Go into install
 
-`git pull`
+     cd ~/ld-decode
+
+Pull current changes
+
+    git pull
 
 You can then compile and install using the same commands as above:
 
-`cmake .`
+    cmake .
 
-`make`
+-----
 
-`sudo make install`
+    make
+
+-----
+
+    sudo make install
 
 There is usually no need to explicitly delete any existing files when upgrading - `make` will work out what needs to be rebuilt automatically. If you find that ld-decode does fail to compile after an upgrade, though, you should first try the command:
 
-`make clean`
+    make clean
 
 to remove the compiled files, then repeat the compilation commands above.
 
@@ -166,6 +193,9 @@ If you'd like a version of ld-decode that should definitely work - and especiall
 
 New features are often developed on separate development branches. If you wish to use a development branch (and you know what it is for and how to handle active software development), you can clone it with a command such as the following:
 
-`git clone --single-branch --branch great-fix-dev https://github.com/happycube/ld-decode`
+     git clone --single-branch --branch great-fix-dev https://github.com/happycube/ld-decode
 
 This example command will clone the great-fix-dev branch onto your local machine.
+
+
+## Page End
