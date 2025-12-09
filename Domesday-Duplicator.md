@@ -8,15 +8,14 @@ The Domesday Duplicator (DdD) is a USB 3.0 hardware solution originally built fo
 
 > [!CAUTION]
 > - The DdD is also suitable for use capturing many other single channel FM RF based formats, such as Video8/Hi8 & Betamax NTSC.
-> 
-> - However VHS, Betamax PAL and other formats require multible ADC channels for Video RF & HiFi audio (Also Baseband or Linear audio) please look at the [Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod) & the new [MISRC](https://github.com/Stefan-Olt/MISRC/) for this as the DdD only has a single ADC channel.
+> - However VHS, Betamax PAL and other formats require multiple ADC channels for Video FM RF & HiFi FM audio (Also Baseband HiFi or Linear audio) please look at the [Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod) & the new [MISRC](https://github.com/Stefan-Olt/MISRC/) for this as the DdD only has a single ADC channel.
 
 
 # Docs
 
-- [How to Order a Domesday Duplicator (DdD) for Dummies](https://github.com/simoninns/DomesdayDuplicator/wiki/How-To-Order)
+- [How to Order a Domesday Duplicator (DdD) for Dummies](https://github.com/harrypm/DomesdayDuplicator/wiki/How-To-Order)
 
-- [Primary Usage Docs](https://github.com/simoninns/DomesdayDuplicator/wiki/)
+- [Primary Usage Docs](https://github.com/harrypm/DomesdayDuplicator/wiki/)
 
 - [Windows 10 v2.0 Firmware Package](https://drive.google.com/file/d/1rqnqQy7h8KjSP-bJ-Y6uXyeQgXAMRrB6/view?usp=sharing)
 
@@ -78,7 +77,7 @@ The software is a GUI based capture tool, with a serial control interface for La
 <img src="assets/hardware/Domes-Day-Duplicator-Capture-App-Enable-Messurement.png" width="400" height="">
 
 
-Enable stop captures on sequence mistmach **if your seeing dropped samples with your setup**.
+Enable stop captures on sequence mismatch **if your seeing dropped samples with your setup**.
 
 
 <img src="assets/hardware/Domesday-Duplicator_Capture-Page.png" width="400" height="">
