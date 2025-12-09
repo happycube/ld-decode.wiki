@@ -1,3 +1,5 @@
+# This page has moved
+
 > [!IMPORTANT]
 >The ld-decode wiki has now moved to GitHub pages:
 >
