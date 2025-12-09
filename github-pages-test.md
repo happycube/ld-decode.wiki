@@ -1,1 +1,8 @@
-<meta http-equiv="refresh" content="0; url=https://happycube.github.io/ld-decode-docs/">
+> [!IMPORTANT]
+>The ld-decode wiki has now moved to GitHub pages:
+>
+> [Follow this link to access the latest project documentation](https://happycube.github.io/ld-decode-docs/)
+>
+
+Please update your bookmarks: https://happycube.github.io/ld-decode-docs/ 
+
