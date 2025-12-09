@@ -60,11 +60,15 @@ The channel map is as follows for surround 5.1
 6. LFE (Subwoofer)
 
 
-## Note 
+## Audio Export 
 
-Note: you can convert the `.pcm` analog audio to standard `.wav` with:
+
+> [!NOTE]  
+> you can convert the `.pcm` analog audio to standard `.wav` for muxing and easy export with the following command:
 
 `ffmpeg -f s16le -ar 44.1k -ac 2 -i input.pcm output_file.wav`
+
+Change `-ac 2` to `-ac 5.1` for surround audio tracks.
 
 
 ## Help 
