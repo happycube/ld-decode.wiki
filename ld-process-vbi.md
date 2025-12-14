@@ -1,3 +1,17 @@
+# This wiki is depreciated!
+
+> [!IMPORTANT]
+> This ld-decode wiki page has moved; please use the following link to access the new page:
+> 
+> [Follow this link to access new version of this page](https://happycube.github.io/ld-decode-docs/Tools/ld-process-vbi.html)
+
+The entire wiki has been moved to a GitHub pages site:
+[ld-decode documentation](https://happycube.github.io/ld-decode-docs/)
+
+The reason for this change is to both modernize the documentation and make it possible for anyone to update, change and correct the documentation through the standard GitHub PR mechanisms.  If you are interested in contributing to the documentation please see the instructions available from the [ld-decode documentation GitHub](https://github.com/happycube/ld-decode-docs)
+
+The original wiki page below will be available until 2025-12-20. Do not update this wiki.
+
 ## ld-process-vbi
 
 This application detects and extracts metadata from the vertical blanking interval for each field in an input TBC file, and adds the metadata into the TBC's JSON metadata file (or, with `--output-json`, to a new JSON file).

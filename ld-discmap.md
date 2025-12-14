@@ -1,3 +1,17 @@
+# This wiki is depreciated!
+
+> [!IMPORTANT]
+> This ld-decode wiki page has moved; please use the following link to access the new page:
+> 
+> [Follow this link to access new version of this page](https://happycube.github.io/ld-decode-docs/Tools/ld-discmap.html)
+
+The entire wiki has been moved to a GitHub pages site:
+[ld-decode documentation](https://happycube.github.io/ld-decode-docs/)
+
+The reason for this change is to both modernize the documentation and make it possible for anyone to update, change and correct the documentation through the standard GitHub PR mechanisms.  If you are interested in contributing to the documentation please see the instructions available from the [ld-decode documentation GitHub](https://github.com/happycube/ld-decode-docs)
+
+The original wiki page below will be available until 2025-12-20. Do not update this wiki.
+
 ## ld-discmap
 This application scans through the metadata for a .tbc file and attempts to correct metadata and video data to ensure the .tbc contains the correct amount of frames, in the right order, without duplication.  The application also pads the .tbc with dummy (black) frames when one or more frames are missing.
 

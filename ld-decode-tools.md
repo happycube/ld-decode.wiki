@@ -1,3 +1,17 @@
+# This wiki is depreciated!
+
+> [!IMPORTANT]
+> This ld-decode wiki page has moved; please use the following link to access the new page:
+> 
+> [Follow this link to access new version of this page](https://happycube.github.io/ld-decode-docs/Tools/ld-decode.html)
+
+The entire wiki has been moved to a GitHub pages site:
+[ld-decode documentation](https://happycube.github.io/ld-decode-docs/)
+
+The reason for this change is to both modernize the documentation and make it possible for anyone to update, change and correct the documentation through the standard GitHub PR mechanisms.  If you are interested in contributing to the documentation please see the instructions available from the [ld-decode documentation GitHub](https://github.com/happycube/ld-decode-docs)
+
+The original wiki page below will be available until 2025-12-20. Do not update this wiki.
+
 # ld-decode-tools
 ld-decode-tools is a suite of applications for processing the .tbc output from ld-decode.  The tools enable various processing of the LaserDisc including VBI, 40-bit FM code, White-Flag, dropout detection/correction and comb filtering.  The ld-decode-tools use a JSON based metadata file to store and communicate information about the .tbc.  Details of the JSON format can be found on the [JSON Metadata format](https://github.com/happycube/ld-decode/wiki/JSON-Metadata-format) wiki pages.
 

@@ -1,3 +1,17 @@
+# This wiki is depreciated!
+
+> [!IMPORTANT]
+> This ld-decode wiki page has moved; please use the following link to access the new page:
+> 
+> [Follow this link to access new version of this page](https://happycube.github.io/ld-decode-docs/How-to-guides/Disc-images-to-download.html)
+
+The entire wiki has been moved to a GitHub pages site:
+[ld-decode documentation](https://happycube.github.io/ld-decode-docs/)
+
+The reason for this change is to both modernize the documentation and make it possible for anyone to update, change and correct the documentation through the standard GitHub PR mechanisms.  If you are interested in contributing to the documentation please see the instructions available from the [ld-decode documentation GitHub](https://github.com/happycube/ld-decode-docs)
+
+The original wiki page below will be available until 2025-12-20. Do not update this wiki.
+
 Disc images that have been captured with the DomesdayDuplicator (suitable for decoding with ld-decode) can be uploaded to the Internet Archive for preservation and storage.  Links to such disc images are included on this page.
 
 When downloading from the IA site please ensure that you use either the FLAC or torrent option as IA may interpret (and transcode) the file as audio into mp3 or similar (lossy compression is not recommended for RF captures).

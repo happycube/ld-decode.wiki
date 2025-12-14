@@ -1,3 +1,17 @@
+# This wiki is depreciated!
+
+> [!IMPORTANT]
+> This ld-decode wiki page has moved; please use the following link to access the new page:
+> 
+> [Follow this link to access new version of this page](https://happycube.github.io/ld-decode-docs/Development/File-formats.html)
+
+The entire wiki has been moved to a GitHub pages site:
+[ld-decode documentation](https://happycube.github.io/ld-decode-docs/)
+
+The reason for this change is to both modernize the documentation and make it possible for anyone to update, change and correct the documentation through the standard GitHub PR mechanisms.  If you are interested in contributing to the documentation please see the instructions available from the [ld-decode documentation GitHub](https://github.com/happycube/ld-decode-docs)
+
+The original wiki page below will be available until 2025-12-20. Do not update this wiki.
+
 # ld-decode.py
 
 The ld-decode.py application accepts FM RF captures input in '10-bit packed' format. This is a bit-stream of 10-bit unsigned integers produced by the Domesday Duplicator's capture GUI (typically with the .lds file extension).  The input bit-stream is expected to be the raw LaserDisc RF captured at 40 Million Samples Per Second (MSPS) with each sample being 10-bits.
