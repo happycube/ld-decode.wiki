@@ -3,10 +3,10 @@
 > [!IMPORTANT]
 > This ld-decode wiki page has moved; please use the following link to access the new page:
 > 
-> [Follow this link to access new version of this page](https://happycube.github.io/ld-decode-docs/Hardware/Domesday-Duplicator.html)
+> [Follow this link to access new version of this page](https://github.com/simoninns/DomesdayDuplicator)
 
 The entire wiki has been moved to a GitHub pages site:
-[ld-decode documentation](https://happycube.github.io/ld-decode-docs/)
+[ld-decode documentation](https://happycube.github.io/ld-decode)
 
-The reason for this change is to both modernize the documentation and make it possible for anyone to update, change and correct the documentation through the standard GitHub PR mechanisms.  If you are interested in contributing to the documentation please see the instructions available from the [ld-decode documentation GitHub](https://github.com/happycube/ld-decode-docs)
+The reason for this change is to both modernize the documentation and make it possible for anyone to update, change and correct the documentation through the standard GitHub PR mechanisms.  If you are interested in contributing to the documentation please see the instructions available from the [ld-decode documentation GitHub](https://github.com/happycube/ld-decode)
 
