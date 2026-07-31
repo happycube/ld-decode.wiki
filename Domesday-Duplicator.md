@@ -6,7 +6,7 @@
 > [Follow this link to access new version of this page](https://github.com/simoninns/DomesdayDuplicator)
 
 The entire wiki has been moved to a GitHub pages site:
-[ld-decode documentation](https://happycube.github.io/ld-decode)
+[ld-decode documentation](https://happycube.github.io/ld-decode/)
 
-The reason for this change is to both modernize the documentation and make it possible for anyone to update, change and correct the documentation through the standard GitHub PR mechanisms.  If you are interested in contributing to the documentation please see the instructions available from the [ld-decode documentation GitHub](https://github.com/happycube/ld-decode)
+The reason for this change is to both modernize the documentation and make it possible for anyone to update, change and correct the documentation through the standard GitHub PR mechanisms.  If you are interested in contributing to the documentation please see the instructions available from the [ld-decode documentation GitHub](https://happycube.github.io/ld-decode/)
 
